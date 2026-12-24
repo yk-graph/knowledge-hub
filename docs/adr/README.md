@@ -1,0 +1,10 @@
+# Architecture Decision Records
+
+One file per decision, written with `/write-adr`. When a decision changes, add a new ADR and mark the old one as superseded. If an ADR recorded the intent wrongly, add a dated correction note to it.
+
+| ADR                                         | Title                                     | Status   |
+| ------------------------------------------- | ----------------------------------------- | -------- |
+| [0001](0001-web-and-api-in-one-app.md)      | Web and API in one app                    | Accepted |
+| [0002](0002-video-compression-on-lambda.md) | Video compression on AWS Lambda           | Accepted |
+| [0003](0003-next-js.md)                     | Next.js for the web app                   | Accepted |
+| [0004](0004-host-on-the-mac-mini.md)        | Host the app and database on the Mac mini | Accepted |

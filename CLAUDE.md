@@ -1,0 +1,41 @@
+# KnowledgeHub
+
+A web app where restaurant staff find the current, valid version of their store's knowledge (work manuals), and improve it together. Read docs/product.md before working on a feature.
+
+## Commands
+
+- Install: `pnpm install`
+- Format: `pnpm format` (check: `pnpm format:check`)
+- Docs check: `pnpm docs:check` (links, paths, ADR index)
+
+## Structure
+
+- `apps/web`: the screens and the API in one Next.js app ([ADR 0001](docs/adr/0001-web-and-api-in-one-app.md)). Business rules live in `src/server/`, apart from the screens.
+- `apps/video-compressor`: an AWS Lambda function that only compresses videos ([ADR 0002](docs/adr/0002-video-compression-on-lambda.md)).
+- `apps/web` and PostgreSQL run on the owner's Mac mini ([ADR 0004](docs/adr/0004-host-on-the-mac-mini.md)).
+- Add `packages/` only when both apps need the same code.
+
+## Not decided yet
+
+Do not decide the items under "Open" in docs/product.md and docs/architecture.md on your own, or write code that assumes an answer. Ask, then record the answer with `/write-adr`.
+
+## Conventions
+
+- For browser checks, start your own server on port 4230, never on the owner's dev port 4220 (docs/ports.md).
+- Write everything in the repository in English: code, docs, commit messages, pull requests. Talk to the owner in Japanese.
+- Say "knowledge", never "manual". The app was called KnowledgeShare before; Figma file names still use it.
+- Do not write code comments unless the code cannot explain itself.
+- Branches: `<type>/<name>` (`feature`, `bugfix`, `chore`, `docs`, `refactor`, `test`) from `develop`, with pull requests to `develop`.
+- Commit messages: one Conventional Commits title line. Do not mention Claude or AI in commits or pull requests.
+- Choose services with a free tier that covers the use. Ask before adding anything that costs money.
+- Dependency versions live in the `catalog` of pnpm-workspace.yaml.
+- Show evidence when reporting work as done: the command and its result, or a screenshot.
+
+## Workflow
+
+Details: docs/workflow.md.
+
+1. `/write-spec <feature>`, then implement in a fresh session.
+2. `/write-adr` for technical decisions.
+3. `/verify`, `/review-against-spec <feature>`, and `/code-review`.
+4. `/pr`. The owner merges.

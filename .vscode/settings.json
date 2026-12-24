@@ -1,0 +1,32 @@
+{
+  // ===== Formatting =====
+  // Format on save, using the rules in .prettierrc
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  // Prettier does not support Prisma schema files, so use the Prisma extension
+  "[prisma]": {
+    "editor.defaultFormatter": "Prisma.prisma"
+  },
+
+  // ===== ESLint =====
+  // Apply ESLint auto-fixes on manual save
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  // Find the ESLint config of each app in the monorepo
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+
+  // ===== Tailwind CSS =====
+  // Treat CSS files as Tailwind CSS to support directives such as @theme and @apply
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  // Enable class name completion inside cn() and cva()
+  "tailwindCSS.classFunctions": ["cn", "cva"],
+
+  // ===== Git =====
+  // Do not commit all changes when nothing is staged
+  "git.enableSmartCommit": false,
+  // Ask before committing directly to these branches
+  "git.branchProtection": ["main", "staging", "develop"]
+}

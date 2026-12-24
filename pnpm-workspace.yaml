@@ -1,0 +1,8 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+catalogMode: strict
+
+catalog:
+  prettier: ^3.10.1
