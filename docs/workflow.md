@@ -5,7 +5,7 @@
 1. **Define**: `/write-spec <feature>` interviews you and writes the spec. Read it yourself before going on.
 2. **Build**: in a fresh session, `Read docs/specs/<feature>/spec.md and implement it`. One pull request per line of `tasks.md` if there is one.
 3. **Check**: tests, then `/verify` to use the change in the running app.
-4. **Review**: `/review-against-spec <feature>` finds missing requirements, `/code-review` finds bugs. Fix what affects correctness and leave the rest.
+4. **Review**: `/review-against-spec <feature>` finds missing requirements, `/code-review` finds bugs, `/security-review` finds vulnerabilities. Fix what affects correctness or security and leave the rest.
 5. **Ship**: `/pr`. Merge it yourself after CI passes.
 
 | Task                  | Start at                                  |
@@ -27,9 +27,27 @@ After correcting Claude twice on the same thing, add a line to `CLAUDE.md` or a 
 | Always                    | Reading `.env` files and deleting Docker volumes are denied                      |
 | Pull request              | CI runs format, docs, lint, typecheck, and test (the last three once they exist) |
 
+## Security checks
+
+Each check can miss something, so they are used together. Tests are what protects one store's data from another, because reviews by AI do not give the same result every time.
+
+| When                                                                        | Check                    | What it does                                                                                               | How it runs                 |
+| --------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------- |
+| While Claude writes code                                                    | security-guidance plugin | Finds risky code in each change and has Claude fix it, using `.claude/claude-security-guidance.md`         | Automatic                   |
+| With each feature                                                           | Permission tests         | Prove that another store's account, a lower role, and a signed-out visitor are refused                     | Listed in the spec, then CI |
+| Before each pull request                                                    | `/security-review`       | Reviews the changes on the branch once                                                                     | By hand                     |
+| Always                                                                      | Dependabot alerts        | Reports known vulnerabilities in dependencies                                                              | Automatic                   |
+| Before the first store starts, and after large changes to sign-in or access | Claude Security plugin   | Scans the whole app and suggests patches. It uses a lot of the plan's usage, so not for every pull request | `/claude-security`          |
+
 ## Parallel work
 
 `claude --worktree <name>` gives a session its own checkout, and copies the files in `.worktreeinclude`. It branches from the default branch, so `develop` must be the default branch on GitHub. `/code-review` also compares with the default branch and reads `REVIEW.md` from it.
+
+## Setting up the security checks
+
+- [ ] Install the plugin once per clone: `claude plugin install security-guidance@claude-plugins-official --scope project`. Commit the line it adds to `.claude/settings.json`.
+- [ ] Turn on Dependabot alerts in the repository settings on GitHub.
+- [ ] Before the first store starts: `claude plugin install claude-security@claude-plugins-official`, then scan the whole app. On the Pro plan, turn on Dynamic workflows in `/config` first.
 
 ## Setting up the apps
 
