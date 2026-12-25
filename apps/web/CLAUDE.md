@@ -8,7 +8,7 @@ The whole app except video compression: the screens and the API, in one deployme
 
 | Path                        | What                                                                                        |
 | --------------------------- | ------------------------------------------------------------------------------------------- |
-| `prisma/`                   | Schema and migrations                                                                       |
+| `prisma/`                   | Contract (the schema) and migrations                                                        |
 | `src/server/<feature>/`     | Business rules, permission checks, and database access (`knowledge`, `requests`, `members`) |
 | `src/server/lib/`           | Clients for outside services: LLM gateway, R2, Lambda, mail                                 |
 | `src/components/ui/`        | shadcn/ui components only                                                                   |

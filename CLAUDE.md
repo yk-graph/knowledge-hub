@@ -5,9 +5,10 @@ A web app where restaurant staff find the current, valid version of their store'
 ## Commands
 
 - Install: `pnpm install`
+- Database (needs Docker): `pnpm db:up`, `pnpm db:down`, `pnpm db:migrate`, and `pnpm prisma <command>` for the Prisma CLI
 - Dev server: `pnpm dev` (port 4220, for the owner)
 - Server for browser checks: `pnpm start:check` (builds, then serves on port 4230)
-- Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
+- Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test` (needs the database), `pnpm build`
 - Format: `pnpm format` (check: `pnpm format:check`)
 - Docs check: `pnpm docs:check` (links, paths, ADR index)
 

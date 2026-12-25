@@ -10,9 +10,10 @@ A web app where restaurant staff search for and find the current version of thei
 ## Setup
 
 1. Install pnpm, then run `pnpm install`. pnpm downloads the right Node.js.
-2. Run `pnpm dev` and open http://127.0.0.1:4220.
-3. On GitHub, set `develop` as the default branch ([why](docs/workflow.md#parallel-work)).
-4. Open the repository in Claude Code, trust the folder, and approve the Figma MCP server. Hooks need Claude Code 2.1.295 or later.
+2. Start Docker, then run `cp apps/web/.env.example apps/web/.env`, `pnpm db:up`, and `pnpm db:migrate`.
+3. Run `pnpm dev` and open http://127.0.0.1:4220.
+4. On GitHub, set `develop` as the default branch ([why](docs/workflow.md#parallel-work)).
+5. Open the repository in Claude Code, trust the folder, and approve the Figma MCP server. Hooks need Claude Code 2.1.295 or later.
 
 ## Documents
 
