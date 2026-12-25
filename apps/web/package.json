@@ -6,6 +6,7 @@
     "dev": "next dev --hostname 127.0.0.1 --port 4220",
     "build": "next build",
     "start:check": "next build && next start --hostname 127.0.0.1 --port 4230",
+    "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
@@ -18,6 +19,8 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   }
