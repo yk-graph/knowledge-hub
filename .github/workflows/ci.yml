@@ -24,5 +24,12 @@ jobs:
       - run: pnpm docs:check
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: cp apps/web/.env.example apps/web/.env
+      - run: pnpm prisma migration check
+      - name: Check that the emitted contract is up to date
+        run: |
+          pnpm prisma contract emit
+          git diff --exit-code
+      - run: pnpm db:up
       - run: pnpm test
       - run: pnpm build
