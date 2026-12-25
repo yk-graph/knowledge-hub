@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter web dev",
+    "db:up": "docker compose --file docker/compose.dev.yml up --detach --wait",
+    "db:down": "docker compose --file docker/compose.dev.yml down",
     "start:check": "pnpm --filter web start:check",
     "build": "pnpm --filter web build",
     "lint": "pnpm --recursive --if-present run lint",
