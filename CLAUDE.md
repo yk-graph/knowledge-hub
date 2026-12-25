@@ -5,6 +5,9 @@ A web app where restaurant staff find the current, valid version of their store'
 ## Commands
 
 - Install: `pnpm install`
+- Dev server: `pnpm dev` (port 4220, for the owner)
+- Server for browser checks: `pnpm start:check` (builds, then serves on port 4230)
+- Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
 - Format: `pnpm format` (check: `pnpm format:check`)
 - Docs check: `pnpm docs:check` (links, paths, ADR index)
 
@@ -21,7 +24,7 @@ Do not decide the items under "Open" in docs/product.md and docs/architecture.md
 
 ## Conventions
 
-- For browser checks, start your own server on port 4230, never on the owner's dev port 4220 (docs/ports.md).
+- For browser checks, start your own server on port 4230 with `pnpm start:check`, never on the owner's dev port 4220 (docs/ports.md).
 - Write everything in the repository in English: code, docs, commit messages, pull requests. Talk to the owner in Japanese.
 - Say "knowledge", never "manual". The app was called KnowledgeShare before; Figma file names still use it.
 - Do not write code comments unless the code cannot explain itself.

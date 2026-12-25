@@ -40,13 +40,13 @@ There is no `staging` branch or environment until the app is about to be used by
 
 ## What runs automatically
 
-| When                      | What                                                                             |
-| ------------------------- | -------------------------------------------------------------------------------- |
-| After Claude edits a file | Prettier formats it                                                              |
-| Before Claude finishes    | The docs check, and `lint` and `typecheck` once they exist, must pass            |
-| Editing a migration       | Blocked if it is already merged into `develop`                                   |
-| Always                    | Reading `.env` files and deleting Docker volumes are denied                      |
-| Pull request              | CI runs format, docs, lint, typecheck, and test (the last three once they exist) |
+| When                      | What                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| After Claude edits a file | Prettier formats it                                         |
+| Before Claude finishes    | The docs check, `lint`, and `typecheck` must pass           |
+| Editing a migration       | Blocked if it is already merged into `develop`              |
+| Always                    | Reading `.env` files and deleting Docker volumes are denied |
+| Pull request              | CI runs format, docs, lint, typecheck, test, and build      |
 
 ## Security checks
 
@@ -74,9 +74,9 @@ Each check can miss something, so they are used together. Tests are what protect
 
 `apps/web`:
 
-- [ ] Create the Next.js app (App Router, TypeScript, Tailwind CSS, `src/`), keeping `apps/web/CLAUDE.md`.
-- [ ] Add the `lint`, `typecheck`, and `test` scripts to the root `package.json`. The hook and CI pick them up.
-- [ ] Add ESLint rules for the boundary in `apps/web/CLAUDE.md`.
+- [x] Create the Next.js app (App Router, TypeScript, Tailwind CSS, `src/`), keeping `apps/web/CLAUDE.md`.
+- [x] Add the `lint`, `typecheck`, and `test` scripts to the root `package.json`. The hook and CI pick them up.
+- [x] Add ESLint rules for the boundary in `apps/web/CLAUDE.md`.
 - [ ] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and the same database as a CI service when tests need it.
 - [ ] Before the first deployment: Dockerfile, `docker/compose.prod.yml`, a workflow that deploys `main`, and the tunnel hostname.
 - [ ] Before a store starts using the app: the staging branch and environment, and the daily backup with an off-site copy.
