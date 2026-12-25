@@ -12,5 +12,10 @@ export default defineConfig([
     plugins: { local: { rules: { boundaries } } },
     rules: { 'local/boundaries': 'error' },
   },
-  globalIgnores(['.next/**', 'next-env.d.ts']),
+  globalIgnores([
+    '.next/**',
+    'next-env.d.ts',
+    'prisma/contract.d.ts',
+    'prisma/migrations/snapshots/**',
+  ]),
 ])

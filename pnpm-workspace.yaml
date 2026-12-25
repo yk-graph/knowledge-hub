@@ -5,20 +5,31 @@ packages:
 catalogMode: strict
 
 catalog:
+  '@prisma/orm-extension-pgvector': ~8.0.1
+  '@prisma/orm-family-sql': ~8.0.1
+  '@prisma/orm-framework': ~8.0.1
+  '@prisma/orm-postgres': ~8.0.1
+  '@prisma/orm-target-postgres': ~8.0.1
+  '@prisma/orm-toolchain': ~8.0.1
   '@tailwindcss/turbopack': ^4.3.3
   '@types/node': ^24.0.0
+  '@types/pg': ^8.23.1
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
   eslint: ^10.17.0
   eslint-config-next: 16.5.3
   next: 16.5.3
+  pg: ^8.23.1
   prettier: ^3.10.1
+  prisma: ~8.0.1
   react: 19.3.1
   react-dom: 19.3.1
   tailwindcss: ^4.3.3
+  temporal-polyfill: ^1.0.9
   typescript: ^6.0.3
   vitest: ^5.1.2
 
 allowBuilds:
+  esbuild: false
   sharp: false
   unrs-resolver: false
