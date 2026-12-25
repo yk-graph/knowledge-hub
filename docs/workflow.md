@@ -17,6 +17,27 @@
 
 After correcting Claude twice on the same thing, add a line to `CLAUDE.md` or a rule. If it must never happen, use a hook, a deny rule, or CI.
 
+## Branches and deployment
+
+| Branch          | What it is                                                     |
+| --------------- | -------------------------------------------------------------- |
+| `<type>/<name>` | One change, from `develop`, merged into `develop` through a PR |
+| `develop`       | Everything finished so far, checked by running it locally      |
+| `main`          | Production. Merging `develop` into `main` deploys it           |
+
+There is no `staging` branch or environment until the app is about to be used by a store ([ADR 0006](adr/0006-no-staging-before-launch.md)). Automatic deployment starts once the deploy workflow exists.
+
+## Order of work
+
+1. Next.js app with lint, typecheck, and tests in CI.
+2. PostgreSQL with pgvector in Docker, connected with Prisma 8, including the trial in [ADR 0005](adr/0005-prisma-8.md).
+3. shadcn/ui and the design tokens from Figma, with basic components only. Components of one feature are built with that feature.
+4. Decide how sign-in is built, in parallel with 1 to 3.
+5. Tables for accounts, stores, and knowledge.
+6. Sign-in.
+7. First deployment to the Mac mini, while the app is still small.
+8. Browse and the knowledge page, then one feature at a time.
+
 ## What runs automatically
 
 | When                      | What                                                                             |
@@ -46,7 +67,7 @@ Each check can miss something, so they are used together. Tests are what protect
 ## Setting up the security checks
 
 - [ ] Install the plugin once per clone: `claude plugin install security-guidance@claude-plugins-official --scope project`. Commit the line it adds to `.claude/settings.json`.
-- [ ] Turn on Dependabot alerts in the repository settings on GitHub.
+- [x] Turn on Dependabot alerts in the repository settings on GitHub.
 - [ ] Before the first store starts: `claude plugin install claude-security@claude-plugins-official`, then scan the whole app. On the Pro plan, turn on Dynamic workflows in `/config` first.
 
 ## Setting up the apps
@@ -57,7 +78,8 @@ Each check can miss something, so they are used together. Tests are what protect
 - [ ] Add the `lint`, `typecheck`, and `test` scripts to the root `package.json`. The hook and CI pick them up.
 - [ ] Add ESLint rules for the boundary in `apps/web/CLAUDE.md`.
 - [ ] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and the same database as a CI service when tests need it.
-- [ ] Before the first deployment: Dockerfile, `docker/compose.stg.yml` and `docker/compose.prod.yml`, deploy workflows, tunnel hostnames, and the daily backup with an off-site copy.
+- [ ] Before the first deployment: Dockerfile, `docker/compose.prod.yml`, a workflow that deploys `main`, and the tunnel hostname.
+- [ ] Before a store starts using the app: the staging branch and environment, and the daily backup with an off-site copy.
 - [ ] Add the shadcn/ui skill with `npx skills add shadcn/ui`.
 - [ ] Run `/run-skill-generator` once the app starts, so `/verify` knows how to launch it.
 - [ ] Add `e2e/` with browser tests for sign-in, search, and approving a request, as those features are built.

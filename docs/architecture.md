@@ -23,13 +23,16 @@ flowchart LR
 - A web app for phone, tablet, and laptop browsers. No native app.
 - Developed by one person, on services whose free tier is enough.
 - Tailwind CSS, shadcn/ui, and Lucide for the UI.
-- PostgreSQL with Prisma, and pgvector for search.
+- PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
+- Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
 - AI (chat, embeddings, transcription) through the owner's LLM gateway on a Mac mini, called over its API with a key. When only the gateway is down, everything except search and AI drafts keeps working.
 
 ## Open
 
-- Where backups are copied to. Cloudflare R2 is the proposal.
+- How sign-in is built: Better Auth or our own code. Email and password with stateful sessions is decided. Better Auth is the proposal, after a small trial with Prisma 8.
+- How production is backed up, and where backups are copied to. Cloudflare R2 is the proposal.
+- The details of opening the Mac mini to the internet safely. ADR 0004 uses Cloudflare Tunnel, as the owner's other apps do.
 
 Record each decision with `/write-adr`, then move it out of this list.
 
@@ -37,4 +40,7 @@ Record each decision with `/write-adr`, then move it out of this list.
 
 - Video compression trial with real videos: does Mediabunny work on Lambda, how long does one video take, and does it fit the free tier.
 - Transcription trial with videos recorded in a noisy kitchen.
+- Voice input trial on a real iPhone and Android phone, in a noisy kitchen and in each language, including the translation to English.
+- Search threshold trial with real knowledge and 20 to 30 likely questions.
+- Time how long rewriting with AI takes on the Mac mini.
 - Install Whisper on the LLM gateway.

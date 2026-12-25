@@ -8,3 +8,5 @@ One file per decision, written with `/write-adr`. When a decision changes, add a
 | [0002](0002-video-compression-on-lambda.md) | Video compression on AWS Lambda           | Accepted |
 | [0003](0003-next-js.md)                     | Next.js for the web app                   | Accepted |
 | [0004](0004-host-on-the-mac-mini.md)        | Host the app and database on the Mac mini | Accepted |
+| [0005](0005-prisma-8.md)                    | Prisma 8 for database access              | Accepted |
+| [0006](0006-no-staging-before-launch.md)    | No staging before launch                  | Accepted |
