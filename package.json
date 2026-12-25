@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "pnpm --filter web dev",
+    "start:check": "pnpm --filter web start:check",
+    "build": "pnpm --filter web build",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "docs:check": "node scripts/check-docs.mjs"
