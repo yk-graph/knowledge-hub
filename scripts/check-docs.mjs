@@ -1,13 +1,14 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 
-const root = path.resolve(import.meta.dirname, '..')
+const root = realpathSync(path.resolve(import.meta.dirname, '..'))
 const errors = []
 
 const listMarkdown = (dir) =>
   readdirSync(path.join(root, dir), { recursive: true })
     .filter((file) => file.endsWith('.md') && !file.startsWith('worktrees'))
     .map((file) => path.join(dir, file))
+    .filter((file) => realpathSync(path.join(root, file)) === path.join(root, file))
 
 const packageDocs = ['apps', 'packages']
   .filter((dir) => existsSync(path.join(root, dir)))
