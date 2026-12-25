@@ -41,4 +41,4 @@ Details: docs/workflow.md.
 1. `/write-spec <feature>`, then implement in a fresh session.
 2. `/write-adr` for technical decisions.
 3. `/verify`, `/review-against-spec <feature>`, `/code-review`, and `/security-review`.
-4. `/pr`. The owner merges.
+4. `/pr`. The owner merges and deletes the remote branch. After the merge, delete the local branch too.

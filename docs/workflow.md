@@ -6,7 +6,7 @@
 2. **Build**: in a fresh session, `Read docs/specs/<feature>/spec.md and implement it`. One pull request per line of `tasks.md` if there is one.
 3. **Check**: tests, then `/verify` to use the change in the running app.
 4. **Review**: `/review-against-spec <feature>` finds missing requirements, `/code-review` finds bugs, `/security-review` finds vulnerabilities. Fix what affects correctness or security and leave the rest.
-5. **Ship**: `/pr`. Merge it yourself after CI passes.
+5. **Ship**: `/pr`. Merge it yourself after CI passes, then delete the branch on GitHub and locally.
 
 | Task                  | Start at                                  |
 | --------------------- | ----------------------------------------- |
