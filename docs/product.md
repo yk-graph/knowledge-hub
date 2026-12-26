@@ -30,7 +30,7 @@ One person has one account with a membership per store (one per company for owne
 - **Archive**: clearly marked, reachable from bookmarks, never in employees' search results.
 - **Search**: two ways, Ask first and Browse second. See [Finding knowledge](#finding-knowledge).
 - **Creating**: anyone in the store creates knowledge from voice, photos, or text, with none of the three ahead of the others. AI drafts the text and the author checks it before publishing. Voice recordings are turned into text with Whisper and deleted once the text exists. Photos are read for the text in them, such as a paper manual, a notice, or a handwritten note, up to 5 at a time. Photos of things or work are not a way to start, but can be attached to a section. Neither are videos: they are attached to a section later.
-- **Drafts**: a new item can be saved as a draft and published later. A version is `draft`, `active`, or `archived`.
+- **Drafts**: a new item can be saved as a draft and published later. Only the person who created a draft can see it. A version is `draft`, `active`, or `archived`.
 - **Media**: videos and voice recordings are up to 1 minute, everywhere. Videos are compressed to 720p with their sound, and stored with photos in Cloudflare R2. The author sees "processing" until compression is done. Videos are not transcribed in the MVP. A weekly job deletes photos and videos that nothing uses.
 - **View counts**: visible to anyone who can see the item, counted by the app's own records. Views by super admins are left out of usage numbers.
 - **Access logs**: who viewed which page and when, and daily totals per page, for super admins only. A day follows the store's local time. Everything is kept in the MVP, with no way to delete it. Google Analytics is not used after sign-in.
@@ -68,7 +68,7 @@ The MVP also includes password reset, restoring archived knowledge, suspending c
 ## Open
 
 - The screen for creating knowledge: authors never write Markdown, and AI and the input screen shape it (proposal). Whether the LLM gateway's model can read text in photos is not tested yet.
-- Drafts: they are stored only when the author saves, and others do not see them before publishing (proposals).
+- Drafts: they are stored only when the author saves (proposal).
 - What the weekly job counts as unused: it leaves alone files less than a day old, and files attached to a saved draft or an old version (proposals).
 - How long access logs are kept, and whether people are unlinked from old logs. To be decided within about a year of the launch.
 - The values of the similarity thresholds A and B. They are set after a trial with real knowledge and questions.

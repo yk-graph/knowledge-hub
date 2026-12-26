@@ -15,6 +15,7 @@ Several companies and stores share one database. The worst failure is a user see
 - Makes anything public other than the service introduction page, sign-in, password reset, and accepting an invitation.
 - Checks a role only in the UI. Seeing the history, restoring a version, and managing categories and members need a store manager, owner, or super admin. Adding stores needs a super admin.
 - Still gives access through a disabled membership.
+- Shows or changes a draft for anyone but the person who created it.
 - Shows who viewed which page to anyone but a super admin, or archived knowledge in an employee's search results.
 - Lets the video compressor's report endpoint work without checking its shared secret.
 - Issues an R2 upload URL without checking that the user may post to the store, with a key chosen by the client, or with a long expiry.
