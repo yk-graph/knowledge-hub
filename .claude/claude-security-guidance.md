@@ -8,12 +8,12 @@ Several companies and stores share one database. The worst failure is a user see
 
 ## Report when a change
 
-- Queries knowledge, categories, requests, media, search, bookmarks, or confirmations without limiting them to the stores in the session's active memberships.
+- Queries knowledge, categories, media, search, or bookmarks without limiting them to the stores in the session's active memberships.
 - Uses a store, user, or role from the client (body, query string, form field, header) without checking it against the session.
 - Loads a record by ID and returns or changes it without checking that it belongs to an allowed store.
 - Adds a Server Action or route handler that does not check the session itself. A check in a layout, a page, or `src/proxy.ts` is not enough.
 - Makes anything public other than the service introduction page, sign-in, password reset, and accepting an invitation.
-- Checks a role only in the UI. Approving or rejecting requests and managing categories and members need a store manager, owner, or super admin. Adding stores needs a super admin.
+- Checks a role only in the UI. Seeing the history, restoring a version, and managing categories and members need a store manager, owner, or super admin. Adding stores needs a super admin.
 - Still gives access through a disabled membership.
 - Shows who viewed which page to anyone but a super admin, or archived knowledge in an employee's search results.
 - Lets the video compressor's report endpoint work without checking its shared secret.
