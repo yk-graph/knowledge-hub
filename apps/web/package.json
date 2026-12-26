@@ -8,20 +8,33 @@
     "start:check": "next build && next start --hostname 127.0.0.1 --port 4230",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "contract:emit": "prisma contract emit",
+    "migration:check": "prisma migration check",
+    "db:migrate": "prisma db migrate"
   },
   "dependencies": {
+    "@prisma/orm-extension-pgvector": "catalog:",
+    "@prisma/orm-family-sql": "catalog:",
+    "@prisma/orm-framework": "catalog:",
+    "@prisma/orm-postgres": "catalog:",
+    "@prisma/orm-target-postgres": "catalog:",
+    "@prisma/orm-toolchain": "catalog:",
     "next": "catalog:",
+    "pg": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "temporal-polyfill": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "catalog:",
     "@types/node": "catalog:",
+    "@types/pg": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
+    "prisma": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

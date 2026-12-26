@@ -10,7 +10,7 @@ const root = checkoutOf(path.dirname(filePath))
 if (!root) process.exit(0)
 
 const relativePath = relativeTo(root, filePath)
-if (!/(^|\/)prisma\/migrations\//.test(relativePath)) process.exit(0)
+if (!/(^|\/)prisma\/migrations\/(?!app\/refs\/)/.test(relativePath)) process.exit(0)
 
 const merged = run(root, 'git', ['cat-file', '-e', `origin/develop:${relativePath}`])
 if (merged.status === 0) {

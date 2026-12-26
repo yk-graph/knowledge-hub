@@ -1,0 +1,30 @@
+name: knowledge-hub-dev
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: knowledge-hub-db-dev
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:4229:5432'
+    environment:
+      POSTGRES_USER: knowledge_hub
+      POSTGRES_PASSWORD: knowledge_hub
+      POSTGRES_DB: knowledge_hub
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U knowledge_hub -d knowledge_hub']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  postgres-data:
+    name: knowledge-hub-dev-postgres-data

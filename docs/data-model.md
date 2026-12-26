@@ -1,6 +1,6 @@
 # Data model
 
-The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). Once the Prisma schema exists, it describes what is built.
+The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract.prisma` describes what is built. No tables yet.
 
 | Group                       | Tables                                                                      |
 | --------------------------- | --------------------------------------------------------------------------- |

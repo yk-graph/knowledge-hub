@@ -30,7 +30,7 @@ There is no `staging` branch or environment until the app is about to be used by
 ## Order of work
 
 1. Next.js app with lint, typecheck, and tests in CI.
-2. PostgreSQL with pgvector in Docker, connected with Prisma 8, including the trial in [ADR 0005](adr/0005-prisma-8.md).
+2. PostgreSQL with pgvector in Docker, connected with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)).
 3. shadcn/ui and the design tokens from Figma, with basic components only. Components of one feature are built with that feature.
 4. Decide how sign-in is built, in parallel with 1 to 3.
 5. Tables for accounts, stores, and knowledge.
@@ -40,13 +40,13 @@ There is no `staging` branch or environment until the app is about to be used by
 
 ## What runs automatically
 
-| When                      | What                                                        |
-| ------------------------- | ----------------------------------------------------------- |
-| After Claude edits a file | Prettier formats it                                         |
-| Before Claude finishes    | The docs check, `lint`, and `typecheck` must pass           |
-| Editing a migration       | Blocked if it is already merged into `develop`              |
-| Always                    | Reading `.env` files and deleting Docker volumes are denied |
-| Pull request              | CI runs format, docs, lint, typecheck, test, and build      |
+| When                      | What                                                               |
+| ------------------------- | ------------------------------------------------------------------ |
+| After Claude edits a file | Prettier formats it                                                |
+| Before Claude finishes    | The docs check, `lint`, and `typecheck` must pass                  |
+| Editing a migration       | Blocked if it is already merged into `develop`                     |
+| Always                    | Reading `.env` files and deleting Docker volumes are denied        |
+| Pull request              | CI runs format, docs, lint, typecheck, migrations, test, and build |
 
 ## Security checks
 
@@ -77,7 +77,7 @@ Each check can miss something, so they are used together. Tests are what protect
 - [x] Create the Next.js app (App Router, TypeScript, Tailwind CSS, `src/`), keeping `apps/web/CLAUDE.md`.
 - [x] Add the `lint`, `typecheck`, and `test` scripts to the root `package.json`. The hook and CI pick them up.
 - [x] Add ESLint rules for the boundary in `apps/web/CLAUDE.md`.
-- [ ] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and the same database as a CI service when tests need it.
+- [x] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and start the same database in CI.
 - [ ] Before the first deployment: Dockerfile, `docker/compose.prod.yml`, a workflow that deploys `main`, and the tunnel hostname.
 - [ ] Before a store starts using the app: the staging branch and environment, and the daily backup with an off-site copy.
 - [ ] Add the shadcn/ui skill with `npx skills add shadcn/ui`.

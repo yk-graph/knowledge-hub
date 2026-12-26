@@ -1,1 +1,7 @@
 * text=auto eol=lf
+
+**/prisma/contract.json linguist-generated
+**/prisma/contract.d.ts linguist-generated
+**/prisma/migrations/**/ops.json linguist-generated
+**/prisma/migrations/**/migration.json linguist-generated
+**/prisma/migrations/snapshots/** linguist-generated
