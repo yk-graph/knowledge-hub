@@ -14,12 +14,16 @@
     "db:migrate": "prisma db migrate"
   },
   "dependencies": {
+    "@base-ui/react": "catalog:",
     "@prisma/orm-extension-pgvector": "catalog:",
     "@prisma/orm-family-sql": "catalog:",
     "@prisma/orm-framework": "catalog:",
     "@prisma/orm-postgres": "catalog:",
     "@prisma/orm-target-postgres": "catalog:",
     "@prisma/orm-toolchain": "catalog:",
+    "class-variance-authority": "catalog:",
+    "cn": "catalog:",
+    "lucide-react": "catalog:",
     "next": "catalog:",
     "pg": "catalog:",
     "react": "catalog:",

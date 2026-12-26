@@ -80,6 +80,7 @@ Each check can miss something, so they are used together. Tests are what protect
 - [x] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and start the same database in CI.
 - [ ] Before the first deployment: Dockerfile, `docker/compose.prod.yml`, a workflow that deploys `main`, and the tunnel hostname.
 - [ ] Before a store starts using the app: the staging branch and environment, and the daily backup with an off-site copy.
+- [x] Set up shadcn/ui with the colors, text sizes, and radius from Figma, and add the basic components.
 - [ ] Add the shadcn/ui skill with `npx skills add shadcn/ui`.
 - [ ] Run `/run-skill-generator` once the app starts, so `/verify` knows how to launch it.
 - [ ] Add `e2e/` with browser tests for sign-in, search, and approving a request, as those features are built.
