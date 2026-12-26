@@ -1,8 +1,8 @@
 #!/usr/bin/env -S node
+import type { Contract as End } from '../../snapshots/08cd4bffe76046029ea570316333f5bd2517a656c4c6d44aabf1c1a466fcf460/contract';
+import endContract from '../../snapshots/08cd4bffe76046029ea570316333f5bd2517a656c4c6d44aabf1c1a466fcf460/contract.json' with { type: 'json' };
 import type { Contract as Start } from '../../snapshots/906d1c831f080f4f2de7658a635aba0795a567b4512a913b4aff18dd836a01d2/contract';
 import startContract from '../../snapshots/906d1c831f080f4f2de7658a635aba0795a567b4512a913b4aff18dd836a01d2/contract.json' with { type: 'json' };
-import type { Contract as End } from '../../snapshots/9e3eb6181882c09e765d5d10cf22ba4943d9f1c53af42cb7c9a44a645ebbaffa/contract';
-import endContract from '../../snapshots/9e3eb6181882c09e765d5d10cf22ba4943d9f1c53af42cb7c9a44a645ebbaffa/contract.json' with { type: 'json' };
 import {
   Migration,
   MigrationCLI,
@@ -34,7 +34,7 @@ export default class M extends Migration<Start, End> {
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('id_token', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('password', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('provider_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
@@ -48,7 +48,7 @@ export default class M extends Migration<Start, End> {
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('user_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('user_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -61,7 +61,7 @@ export default class M extends Migration<Start, End> {
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('is_default', 'bool', {
             notNull: true,
             default: lit(false),
@@ -69,7 +69,7 @@ export default class M extends Migration<Start, End> {
           }),
           col('name', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('position', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
-          col('store_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('store_id', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
@@ -82,12 +82,13 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'companies',
         columns: [
+          col('code', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('name', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('status', 'text', {
             notNull: true,
@@ -106,6 +107,10 @@ export default class M extends Migration<Start, End> {
         constraints: [
           primaryKey(['id']),
           checkExpression(
+            'companies_code_format_ac6675b6',
+            sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`,
+          ),
+          checkExpression(
             'companies_status_check_697c26d8',
             sql`"status" IN ('active', 'suspended')`,
           ),
@@ -118,7 +123,7 @@ export default class M extends Migration<Start, End> {
           col('accepted_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('company_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('company_id', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
@@ -129,10 +134,10 @@ export default class M extends Migration<Start, End> {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
-          col('invited_by', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('invited_by', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('role', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('store_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('store_id', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
           col('token_hash', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
@@ -163,22 +168,22 @@ export default class M extends Migration<Start, End> {
           col('archived_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('archived_by', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
-          col('category_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('archived_by', 'text', { codecRef: { codecId: 'pg/text@1' } }),
+          col('category_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('created_by', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
-          col('current_version_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('created_by', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('current_version_id', 'text', { codecRef: { codecId: 'pg/text@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('status', 'text', {
             notNull: true,
             default: lit('draft'),
             codecRef: { codecId: 'pg/text@1' },
           }),
-          col('store_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('store_id', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
@@ -190,6 +195,10 @@ export default class M extends Migration<Start, End> {
           checkExpression(
             'knowledge_items_active_has_version_97a8aebf',
             sql`status <> 'active' OR current_version_id IS NOT NULL`,
+          ),
+          checkExpression(
+            'knowledge_items_id_format_d36b903e',
+            sql`id ~ '^[a-z0-9-]+_[a-z0-9-]+_[0-9]{4}$'`,
           ),
           checkExpression(
             'knowledge_items_status_check_ee326507',
@@ -212,15 +221,15 @@ export default class M extends Migration<Start, End> {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
           col('heading', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('position', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
-          col('section_key', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('section_key', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('version_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('version_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -228,20 +237,20 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'knowledge_versions',
         columns: [
-          col('base_version_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('base_version_id', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('created_by', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('created_by', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('description', 'text', {
             notNull: true,
             default: lit(''),
             codecRef: { codecId: 'pg/text@1' },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
-          col('item_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('item_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('locale', 'text', {
             notNull: true,
             default: lit('en'),
@@ -250,7 +259,7 @@ export default class M extends Migration<Start, End> {
           col('published_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('restored_from_version_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('restored_from_version_id', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('status', 'text', {
             notNull: true,
             default: lit('draft'),
@@ -280,7 +289,7 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'memberships',
         columns: [
-          col('company_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('company_id', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
@@ -289,20 +298,20 @@ export default class M extends Migration<Start, End> {
           col('ended_at', 'timestamptz(3)', {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('role', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('status', 'text', {
             notNull: true,
             default: lit('active'),
             codecRef: { codecId: 'pg/text@1' },
           }),
-          col('store_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('store_id', 'int4', { codecRef: { codecId: 'pg/int4@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('user_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('user_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
         ],
         constraints: [
           primaryKey(['id']),
@@ -329,12 +338,12 @@ export default class M extends Migration<Start, End> {
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('current_membership_id', 'uuid', { codecRef: { codecId: 'pg/uuid@1' } }),
+          col('current_membership_id', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('expires_at', 'timestamptz(3)', {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('ip_address', 'text', { codecRef: { codecId: 'pg/text@1' } }),
           col('token', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('updated_at', 'timestamptz(3)', {
@@ -343,7 +352,7 @@ export default class M extends Migration<Start, End> {
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
           col('user_agent', 'text', { codecRef: { codecId: 'pg/text@1' } }),
-          col('user_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('user_id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
         ],
         constraints: [primaryKey(['id'])],
       }),
@@ -351,13 +360,14 @@ export default class M extends Migration<Start, End> {
         schema: 'public',
         table: 'stores',
         columns: [
-          col('company_id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('code', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
+          col('company_id', 'int4', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('created_at', 'timestamptz(3)', {
             notNull: true,
             default: fn(sql`now()`),
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'SERIAL', { notNull: true, codecRef: { codecId: 'pg/int4@1' } }),
           col('name', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('status', 'text', {
             notNull: true,
@@ -373,6 +383,10 @@ export default class M extends Migration<Start, End> {
         ],
         constraints: [
           primaryKey(['id']),
+          checkExpression(
+            'stores_code_format_ac6675b6',
+            sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`,
+          ),
           checkExpression('stores_status_check_697c26d8', sql`"status" IN ('active', 'suspended')`),
         ],
       }),
@@ -392,7 +406,7 @@ export default class M extends Migration<Start, End> {
             default: lit(false),
             codecRef: { codecId: 'pg/bool@1' },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('is_super_admin', 'bool', {
             notNull: true,
             default: lit(false),
@@ -425,7 +439,7 @@ export default class M extends Migration<Start, End> {
             notNull: true,
             codecRef: { codecId: 'pg/timestamptz-date@1', typeParams: { precision: 3 } },
           }),
-          col('id', 'uuid', { notNull: true, codecRef: { codecId: 'pg/uuid@1' } }),
+          col('id', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('identifier', 'text', { notNull: true, codecRef: { codecId: 'pg/text@1' } }),
           col('updated_at', 'timestamptz(3)', {
             notNull: true,
@@ -453,6 +467,12 @@ export default class M extends Migration<Start, End> {
         table: 'categories',
         constraint: 'categories_store_id_name_key',
         columns: ['store_id', 'name'],
+      }),
+      this.addUnique({
+        schema: 'public',
+        table: 'companies',
+        constraint: 'companies_code_key',
+        columns: ['code'],
       }),
       this.addUnique({
         schema: 'public',
@@ -495,6 +515,12 @@ export default class M extends Migration<Start, End> {
         table: 'sessions',
         constraint: 'sessions_token_key',
         columns: ['token'],
+      }),
+      this.addUnique({
+        schema: 'public',
+        table: 'stores',
+        constraint: 'stores_company_id_code_key',
+        columns: ['company_id', 'code'],
       }),
       this.addUnique({
         schema: 'public',

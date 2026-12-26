@@ -1,7 +1,7 @@
 // use prisma-8
 model Category {
-  id        Uuid            @id @onCreate(uuid(7))
-  storeId   Uuid            @map("store_id")
+  id        String          @id @onCreate(nanoid(12))
+  storeId   Int             @map("store_id")
   store     Store           @relation(fields: [storeId], references: [id])
   name      String
   position  Int
@@ -24,41 +24,42 @@ enum KnowledgeStatus {
 }
 
 model KnowledgeItem {
-  id               Uuid               @id @onCreate(uuid(7))
-  storeId          Uuid               @map("store_id")
+  id               String             @id
+  storeId          Int                @map("store_id")
   store            Store              @relation(fields: [storeId], references: [id])
-  categoryId       Uuid               @map("category_id")
+  categoryId       String             @map("category_id")
   category         Category           @relation(fields: [categoryId, storeId], references: [id, storeId])
-  currentVersionId Uuid?              @map("current_version_id")
+  currentVersionId String?            @map("current_version_id")
   currentVersion   KnowledgeVersion?  @relation("current", fields: [currentVersionId, id], references: [id, itemId])
   status           KnowledgeStatus    @default(draft)
-  archivedBy       Uuid?              @map("archived_by")
+  archivedBy       String?            @map("archived_by")
   archiver         User?              @relation("archiver", fields: [archivedBy], references: [id])
   archivedAt       DateTime?          @map("archived_at")
-  createdBy        Uuid               @map("created_by")
+  createdBy        String             @map("created_by")
   creator          User               @relation("creator", fields: [createdBy], references: [id])
   +Timestamps
 
   versions         KnowledgeVersion[] @relation("versions")
 
   @@check(expression: sql`status <> 'active' OR current_version_id IS NOT NULL`, name: "knowledge_items_active_has_version")
+  @@check(expression: sql`id ~ '^[a-z0-9-]+_[a-z0-9-]+_[0-9]{4}$'`, name: "knowledge_items_id_format")
   @@map("knowledge_items")
 }
 
 model KnowledgeVersion {
-  id                    Uuid               @id @onCreate(uuid(7))
-  itemId                Uuid               @map("item_id")
+  id                    String             @id @onCreate(nanoid(12))
+  itemId                String             @map("item_id")
   item                  KnowledgeItem      @relation("versions", fields: [itemId], references: [id])
-  baseVersionId         Uuid?              @map("base_version_id")
+  baseVersionId         String?            @map("base_version_id")
   baseVersion           KnowledgeVersion?  @relation("base", fields: [baseVersionId, itemId], references: [id, itemId])
-  restoredFromVersionId Uuid?              @map("restored_from_version_id")
+  restoredFromVersionId String?            @map("restored_from_version_id")
   restoredFromVersion   KnowledgeVersion?  @relation("restored", fields: [restoredFromVersionId, itemId], references: [id, itemId])
   versionNo             Int?               @map("version_no")
   status                KnowledgeStatus    @default(draft)
   title                 String
   description           String             @default("")
   locale                String             @default("en")
-  createdBy             Uuid               @map("created_by")
+  createdBy             String             @map("created_by")
   creator               User               @relation(fields: [createdBy], references: [id])
   publishedAt           DateTime?          @map("published_at")
   +Timestamps
@@ -73,10 +74,10 @@ model KnowledgeVersion {
 }
 
 model KnowledgeSection {
-  id         Uuid             @id @onCreate(uuid(7))
-  versionId  Uuid             @map("version_id")
+  id         String           @id @onCreate(nanoid(12))
+  versionId  String           @map("version_id")
   version    KnowledgeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
-  sectionKey Uuid             @map("section_key") @onCreate(uuid(7))
+  sectionKey String           @map("section_key") @onCreate(nanoid(12))
   position   Int
   heading    String
   body       String           @default("")

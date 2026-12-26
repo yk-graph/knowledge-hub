@@ -179,7 +179,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -241,7 +241,7 @@
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -325,7 +325,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -353,7 +353,7 @@
               "storeId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -433,6 +433,13 @@
           },
           "Company": {
             "fields": {
+              "code": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -446,7 +453,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -525,6 +532,9 @@
             },
             "storage": {
               "fields": {
+                "code": {
+                  "column": "code"
+                },
                 "createdAt": {
                   "column": "created_at"
                 },
@@ -563,7 +573,7 @@
               "companyId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -597,14 +607,14 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "invitedBy": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -624,7 +634,7 @@
               "storeId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -753,14 +763,14 @@
               "archivedBy": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "categoryId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -777,21 +787,21 @@
               "createdBy": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "currentVersionId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -811,7 +821,7 @@
               "storeId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -993,7 +1003,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1007,7 +1017,7 @@
               "sectionKey": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1024,7 +1034,7 @@
               "versionId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -1083,7 +1093,7 @@
               "baseVersionId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1100,7 +1110,7 @@
               "createdBy": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1114,14 +1124,14 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
               "itemId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1145,7 +1155,7 @@
               "restoredFromVersionId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1323,7 +1333,7 @@
               "companyId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -1350,7 +1360,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1383,7 +1393,7 @@
               "storeId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -1400,7 +1410,7 @@
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -1506,7 +1516,7 @@
               "currentMembershipId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1523,7 +1533,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1561,7 +1571,7 @@
               "userId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               }
@@ -1636,10 +1646,17 @@
           },
           "Store": {
             "fields": {
+              "code": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "companyId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -1656,7 +1673,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -1765,6 +1782,9 @@
             },
             "storage": {
               "fields": {
+                "code": {
+                  "column": "code"
+                },
                 "companyId": {
                   "column": "company_id"
                 },
@@ -1827,7 +1847,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -1969,7 +1989,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/uuid@1",
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -2072,8 +2092,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "id_token": {
@@ -2122,8 +2142,8 @@
                   }
                 },
                 "user_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -2188,8 +2208,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "is_default": {
@@ -2212,8 +2232,8 @@
                   "nullable": false
                 },
                 "store_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": false
                 },
                 "updated_at": {
@@ -2292,12 +2312,22 @@
             "companies": {
               "checks": [
                 {
+                  "expression": "code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16",
+                  "name": "companies_code_format_ac6675b6",
+                  "prefix": "companies_code_format"
+                },
+                {
                   "expression": "\"status\" IN ('active', 'suspended')",
                   "name": "companies_status_check_697c26d8",
                   "prefix": "companies_status_check"
                 }
               ],
               "columns": {
+                "code": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "created_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -2311,8 +2341,12 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
                 "name": {
@@ -2363,7 +2397,13 @@
                   "id"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "code"
+                  ]
+                }
+              ]
             },
             "invitations": {
               "checks": [
@@ -2393,8 +2433,8 @@
                   }
                 },
                 "company_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": true
                 },
                 "created_at": {
@@ -2423,13 +2463,13 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "invited_by": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "role": {
@@ -2444,8 +2484,8 @@
                   }
                 },
                 "store_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": true
                 },
                 "token_hash": {
@@ -2583,6 +2623,11 @@
                   "prefix": "knowledge_items_active_has_version"
                 },
                 {
+                  "expression": "id ~ '^[a-z0-9-]+_[a-z0-9-]+_[0-9]{4}$'",
+                  "name": "knowledge_items_id_format_d36b903e",
+                  "prefix": "knowledge_items_id_format"
+                },
+                {
                   "expression": "\"status\" IN ('draft', 'active', 'archived')",
                   "name": "knowledge_items_status_check_ee326507",
                   "prefix": "knowledge_items_status_check"
@@ -2598,13 +2643,13 @@
                   }
                 },
                 "archived_by": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "category_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "created_at": {
@@ -2620,18 +2665,18 @@
                   }
                 },
                 "created_by": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "current_version_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "status": {
@@ -2650,8 +2695,8 @@
                   }
                 },
                 "store_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": false
                 },
                 "updated_at": {
@@ -2848,8 +2893,8 @@
                   "nullable": false
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "position": {
@@ -2858,8 +2903,8 @@
                   "nullable": false
                 },
                 "section_key": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "updated_at": {
@@ -2875,8 +2920,8 @@
                   }
                 },
                 "version_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -2947,8 +2992,8 @@
               ],
               "columns": {
                 "base_version_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "created_at": {
@@ -2964,8 +3009,8 @@
                   }
                 },
                 "created_by": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "description": {
@@ -2978,13 +3023,13 @@
                   "nullable": false
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "item_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "locale": {
@@ -3005,8 +3050,8 @@
                   }
                 },
                 "restored_from_version_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "status": {
@@ -3214,8 +3259,8 @@
               ],
               "columns": {
                 "company_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": false
                 },
                 "created_at": {
@@ -3239,8 +3284,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "role": {
@@ -3270,8 +3315,8 @@
                   }
                 },
                 "store_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": true
                 },
                 "updated_at": {
@@ -3287,8 +3332,8 @@
                   }
                 },
                 "user_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -3419,8 +3464,8 @@
                   }
                 },
                 "current_membership_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": true
                 },
                 "expires_at": {
@@ -3432,8 +3477,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "ip_address": {
@@ -3464,8 +3509,8 @@
                   "nullable": true
                 },
                 "user_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 }
               },
@@ -3545,15 +3590,25 @@
             "stores": {
               "checks": [
                 {
+                  "expression": "code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16",
+                  "name": "stores_code_format_ac6675b6",
+                  "prefix": "stores_code_format"
+                },
+                {
                   "expression": "\"status\" IN ('active', 'suspended')",
                   "name": "stores_status_check_697c26d8",
                   "prefix": "stores_status_check"
                 }
               ],
               "columns": {
+                "code": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "company_id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
                   "nullable": false
                 },
                 "created_at": {
@@ -3569,8 +3624,12 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
                 "name": {
@@ -3650,6 +3709,12 @@
               "uniques": [
                 {
                   "columns": [
+                    "company_id",
+                    "code"
+                  ]
+                },
+                {
+                  "columns": [
                     "id",
                     "company_id"
                   ]
@@ -3690,8 +3755,8 @@
                   "nullable": false
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "is_super_admin": {
@@ -3768,8 +3833,8 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/uuid@1",
-                  "dataType": "pg/uuid",
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "identifier": {
@@ -3860,10 +3925,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "edf50f9de984533c697a74089c7bf57fdaf1c9842ad63081df1ffbec01c91b60"
+    "storageHash": "08cd4bffe76046029ea570316333f5bd2517a656c4c6d44aabf1c1a466fcf460"
   },
   "execution": {
-    "executionHash": "200a6c6669b545f29c18d923d5896c836e900795c47b6c92dc315bd033ffdab3",
+    "executionHash": "6e251a9a6808f7f7c36948b9a52ee75192099b873ccc96bad3fc1ceba8e05682",
     "mutations": {
       "defaults": [
         {
@@ -3893,8 +3958,11 @@
         },
         {
           "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
+            "id": "nanoid",
+            "kind": "generator",
+            "params": {
+              "size": 12
+            }
           },
           "ref": {
             "entry": "categories",
@@ -3913,17 +3981,6 @@
           "ref": {
             "entry": "categories",
             "field": "updated_at",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "companies",
-            "field": "id",
             "namespace": "public"
           }
         },
@@ -3967,17 +4024,6 @@
           }
         },
         {
-          "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "knowledge_items",
-            "field": "id",
-            "namespace": "public"
-          }
-        },
-        {
           "onUpdate": {
             "id": "timestampNow",
             "kind": "generator",
@@ -3993,8 +4039,11 @@
         },
         {
           "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
+            "id": "nanoid",
+            "kind": "generator",
+            "params": {
+              "size": 12
+            }
           },
           "ref": {
             "entry": "knowledge_sections",
@@ -4004,8 +4053,11 @@
         },
         {
           "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
+            "id": "nanoid",
+            "kind": "generator",
+            "params": {
+              "size": 12
+            }
           },
           "ref": {
             "entry": "knowledge_sections",
@@ -4029,8 +4081,11 @@
         },
         {
           "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
+            "id": "nanoid",
+            "kind": "generator",
+            "params": {
+              "size": 12
+            }
           },
           "ref": {
             "entry": "knowledge_versions",
@@ -4103,17 +4158,6 @@
           }
         },
         {
-          "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "stores",
-            "field": "id",
-            "namespace": "public"
-          }
-        },
-        {
           "onUpdate": {
             "id": "timestampNow",
             "kind": "generator",
@@ -4129,8 +4173,11 @@
         },
         {
           "onCreate": {
-            "id": "uuidv7",
-            "kind": "generator"
+            "id": "nanoid",
+            "kind": "generator",
+            "params": {
+              "size": 8
+            }
           },
           "ref": {
             "entry": "users",

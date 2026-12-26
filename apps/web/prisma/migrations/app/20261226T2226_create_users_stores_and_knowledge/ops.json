@@ -28,7 +28,7 @@
     "execute": [
       {
         "description": "create table \"accounts\"",
-        "sql": "CREATE TABLE \"public\".\"accounts\" (\n  \"access_token\" text,\n  \"access_token_expires_at\" timestamptz(3),\n  \"account_id\" text NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"id_token\" text,\n  \"password\" text,\n  \"provider_id\" text NOT NULL,\n  \"refresh_token\" text,\n  \"refresh_token_expires_at\" timestamptz(3),\n  \"scope\" text,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"accounts\" (\n  \"access_token\" text,\n  \"access_token_expires_at\" timestamptz(3),\n  \"account_id\" text NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"id_token\" text,\n  \"password\" text,\n  \"provider_id\" text NOT NULL,\n  \"refresh_token\" text,\n  \"refresh_token_expires_at\" timestamptz(3),\n  \"scope\" text,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_id\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -77,7 +77,7 @@
     "execute": [
       {
         "description": "create table \"categories\"",
-        "sql": "CREATE TABLE \"public\".\"categories\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"is_default\" bool DEFAULT false NOT NULL,\n  \"name\" text NOT NULL,\n  \"position\" int4 NOT NULL,\n  \"store_id\" uuid NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"categories\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"is_default\" bool DEFAULT false NOT NULL,\n  \"name\" text NOT NULL,\n  \"position\" int4 NOT NULL,\n  \"store_id\" int4 NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -126,7 +126,7 @@
     "execute": [
       {
         "description": "create table \"companies\"",
-        "sql": "CREATE TABLE \"public\".\"companies\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"name\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"suspended_at\" timestamptz(3),\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"companies_status_check_697c26d8\" CHECK (\"status\" IN ('active', 'suspended'))\n)",
+        "sql": "CREATE TABLE \"public\".\"companies\" (\n  \"code\" text NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"suspended_at\" timestamptz(3),\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"companies_code_format_ac6675b6\" CHECK (code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16),\n  CONSTRAINT \"companies_status_check_697c26d8\" CHECK (\"status\" IN ('active', 'suspended'))\n)",
         "params": []
       }
     ],
@@ -175,7 +175,7 @@
     "execute": [
       {
         "description": "create table \"invitations\"",
-        "sql": "CREATE TABLE \"public\".\"invitations\" (\n  \"accepted_at\" timestamptz(3),\n  \"company_id\" uuid,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"invited_by\" uuid NOT NULL,\n  \"role\" text NOT NULL,\n  \"store_id\" uuid,\n  \"token_hash\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"invitations_role_check_39f0a834\" CHECK (\"role\" IN ('super_admin', 'owner', 'manager', 'employee')),\n  CONSTRAINT \"invitations_store_matches_role_698626d1\" CHECK ((role IN ('super_admin', 'owner')) = (store_id IS NULL)),\n  CONSTRAINT \"invitations_super_admin_has_no_company_f29dd3f2\" CHECK ((role = 'super_admin') = (company_id IS NULL))\n)",
+        "sql": "CREATE TABLE \"public\".\"invitations\" (\n  \"accepted_at\" timestamptz(3),\n  \"company_id\" int4,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"invited_by\" text NOT NULL,\n  \"role\" text NOT NULL,\n  \"store_id\" int4,\n  \"token_hash\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"invitations_role_check_39f0a834\" CHECK (\"role\" IN ('super_admin', 'owner', 'manager', 'employee')),\n  CONSTRAINT \"invitations_store_matches_role_698626d1\" CHECK ((role IN ('super_admin', 'owner')) = (store_id IS NULL)),\n  CONSTRAINT \"invitations_super_admin_has_no_company_f29dd3f2\" CHECK ((role = 'super_admin') = (company_id IS NULL))\n)",
         "params": []
       }
     ],
@@ -224,7 +224,7 @@
     "execute": [
       {
         "description": "create table \"knowledge_items\"",
-        "sql": "CREATE TABLE \"public\".\"knowledge_items\" (\n  \"archived_at\" timestamptz(3),\n  \"archived_by\" uuid,\n  \"category_id\" uuid NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"created_by\" uuid NOT NULL,\n  \"current_version_id\" uuid,\n  \"id\" uuid NOT NULL,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  \"store_id\" uuid NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"knowledge_items_active_has_version_97a8aebf\" CHECK (status <> 'active' OR current_version_id IS NOT NULL),\n  CONSTRAINT \"knowledge_items_status_check_ee326507\" CHECK (\"status\" IN ('draft', 'active', 'archived'))\n)",
+        "sql": "CREATE TABLE \"public\".\"knowledge_items\" (\n  \"archived_at\" timestamptz(3),\n  \"archived_by\" text,\n  \"category_id\" text NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"created_by\" text NOT NULL,\n  \"current_version_id\" text,\n  \"id\" text NOT NULL,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  \"store_id\" int4 NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"knowledge_items_active_has_version_97a8aebf\" CHECK (status <> 'active' OR current_version_id IS NOT NULL),\n  CONSTRAINT \"knowledge_items_id_format_d36b903e\" CHECK (id ~ '^[a-z0-9-]+_[a-z0-9-]+_[0-9]{4}$'),\n  CONSTRAINT \"knowledge_items_status_check_ee326507\" CHECK (\"status\" IN ('draft', 'active', 'archived'))\n)",
         "params": []
       }
     ],
@@ -273,7 +273,7 @@
     "execute": [
       {
         "description": "create table \"knowledge_sections\"",
-        "sql": "CREATE TABLE \"public\".\"knowledge_sections\" (\n  \"body\" text DEFAULT '' NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"heading\" text NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"position\" int4 NOT NULL,\n  \"section_key\" uuid NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"version_id\" uuid NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"knowledge_sections\" (\n  \"body\" text DEFAULT '' NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"heading\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"position\" int4 NOT NULL,\n  \"section_key\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"version_id\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -322,7 +322,7 @@
     "execute": [
       {
         "description": "create table \"knowledge_versions\"",
-        "sql": "CREATE TABLE \"public\".\"knowledge_versions\" (\n  \"base_version_id\" uuid,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"created_by\" uuid NOT NULL,\n  \"description\" text DEFAULT '' NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"item_id\" uuid NOT NULL,\n  \"locale\" text DEFAULT 'en' NOT NULL,\n  \"published_at\" timestamptz(3),\n  \"restored_from_version_id\" uuid,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"version_no\" int4,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"knowledge_versions_published_a343f653\" CHECK ((status = 'draft') = (published_at IS NULL) AND (status = 'draft') = (version_no IS NULL)),\n  CONSTRAINT \"knowledge_versions_status_check_ee326507\" CHECK (\"status\" IN ('draft', 'active', 'archived'))\n)",
+        "sql": "CREATE TABLE \"public\".\"knowledge_versions\" (\n  \"base_version_id\" text,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"created_by\" text NOT NULL,\n  \"description\" text DEFAULT '' NOT NULL,\n  \"id\" text NOT NULL,\n  \"item_id\" text NOT NULL,\n  \"locale\" text DEFAULT 'en' NOT NULL,\n  \"published_at\" timestamptz(3),\n  \"restored_from_version_id\" text,\n  \"status\" text DEFAULT 'draft' NOT NULL,\n  \"title\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"version_no\" int4,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"knowledge_versions_published_a343f653\" CHECK ((status = 'draft') = (published_at IS NULL) AND (status = 'draft') = (version_no IS NULL)),\n  CONSTRAINT \"knowledge_versions_status_check_ee326507\" CHECK (\"status\" IN ('draft', 'active', 'archived'))\n)",
         "params": []
       }
     ],
@@ -371,7 +371,7 @@
     "execute": [
       {
         "description": "create table \"memberships\"",
-        "sql": "CREATE TABLE \"public\".\"memberships\" (\n  \"company_id\" uuid NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"ended_at\" timestamptz(3),\n  \"id\" uuid NOT NULL,\n  \"role\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"store_id\" uuid,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_id\" uuid NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"memberships_owner_has_no_store_2d596fb1\" CHECK ((role = 'owner') = (store_id IS NULL)),\n  CONSTRAINT \"memberships_role_check_cc3406db\" CHECK (\"role\" IN ('owner', 'manager', 'employee')),\n  CONSTRAINT \"memberships_status_check_39370351\" CHECK (\"status\" IN ('active', 'disabled'))\n)",
+        "sql": "CREATE TABLE \"public\".\"memberships\" (\n  \"company_id\" int4 NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"ended_at\" timestamptz(3),\n  \"id\" text NOT NULL,\n  \"role\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"store_id\" int4,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_id\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"memberships_owner_has_no_store_2d596fb1\" CHECK ((role = 'owner') = (store_id IS NULL)),\n  CONSTRAINT \"memberships_role_check_cc3406db\" CHECK (\"role\" IN ('owner', 'manager', 'employee')),\n  CONSTRAINT \"memberships_status_check_39370351\" CHECK (\"status\" IN ('active', 'disabled'))\n)",
         "params": []
       }
     ],
@@ -420,7 +420,7 @@
     "execute": [
       {
         "description": "create table \"sessions\"",
-        "sql": "CREATE TABLE \"public\".\"sessions\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"current_membership_id\" uuid,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"ip_address\" text,\n  \"token\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_agent\" text,\n  \"user_id\" uuid NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"sessions\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"current_membership_id\" text,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"ip_address\" text,\n  \"token\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"user_agent\" text,\n  \"user_id\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -469,7 +469,7 @@
     "execute": [
       {
         "description": "create table \"stores\"",
-        "sql": "CREATE TABLE \"public\".\"stores\" (\n  \"company_id\" uuid NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"name\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"timezone\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"stores_status_check_697c26d8\" CHECK (\"status\" IN ('active', 'suspended'))\n)",
+        "sql": "CREATE TABLE \"public\".\"stores\" (\n  \"code\" text NOT NULL,\n  \"company_id\" int4 NOT NULL,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"name\" text NOT NULL,\n  \"status\" text DEFAULT 'active' NOT NULL,\n  \"timezone\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"stores_code_format_ac6675b6\" CHECK (code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16),\n  CONSTRAINT \"stores_status_check_697c26d8\" CHECK (\"status\" IN ('active', 'suspended'))\n)",
         "params": []
       }
     ],
@@ -518,7 +518,7 @@
     "execute": [
       {
         "description": "create table \"users\"",
-        "sql": "CREATE TABLE \"public\".\"users\" (\n  \"avatar_key\" text,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"email_verified\" bool DEFAULT false NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"is_super_admin\" bool DEFAULT false NOT NULL,\n  \"name\" text NOT NULL,\n  \"preferred_locale\" text DEFAULT 'en' NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"users\" (\n  \"avatar_key\" text,\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"email_verified\" bool DEFAULT false NOT NULL,\n  \"id\" text NOT NULL,\n  \"is_super_admin\" bool DEFAULT false NOT NULL,\n  \"name\" text NOT NULL,\n  \"preferred_locale\" text DEFAULT 'en' NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -567,7 +567,7 @@
     "execute": [
       {
         "description": "create table \"verifications\"",
-        "sql": "CREATE TABLE \"public\".\"verifications\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"identifier\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"value\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "sql": "CREATE TABLE \"public\".\"verifications\" (\n  \"created_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"expires_at\" timestamptz(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"identifier\" text NOT NULL,\n  \"updated_at\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"value\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
         "params": []
       }
     ],
@@ -727,6 +727,54 @@
           "\"public\".\"categories\"",
           "u",
           "[\"store_id\",\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.companies.companies_code_key",
+    "label": "Add unique constraint on \"companies\" (code)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "companies_code_key",
+        "table": "companies"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"companies_code_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "companies_code_key",
+          "public",
+          "\"public\".\"companies\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"companies_code_key\" on \"companies\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"companies_code_key\"",
+        "sql": "ALTER TABLE \"public\".\"companies\" ADD CONSTRAINT \"companies_code_key\" UNIQUE (\"code\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"companies_code_key\" exists on (code)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "companies_code_key",
+          "public",
+          "\"public\".\"companies\"",
+          "u",
+          "[\"code\"]"
         ]
       }
     ]
@@ -1063,6 +1111,54 @@
           "\"public\".\"sessions\"",
           "u",
           "[\"token\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.stores.stores_company_id_code_key",
+    "label": "Add unique constraint on \"stores\" (company_id, code)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "stores_company_id_code_key",
+        "table": "stores"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"stores_company_id_code_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "stores_company_id_code_key",
+          "public",
+          "\"public\".\"stores\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"stores_company_id_code_key\" on \"stores\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"stores_company_id_code_key\"",
+        "sql": "ALTER TABLE \"public\".\"stores\" ADD CONSTRAINT \"stores_company_id_code_key\" UNIQUE (\"company_id\", \"code\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"stores_company_id_code_key\" exists on (company_id, code)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "stores_company_id_code_key",
+          "public",
+          "\"public\".\"stores\"",
+          "u",
+          "[\"company_id\",\"code\"]"
         ]
       }
     ]

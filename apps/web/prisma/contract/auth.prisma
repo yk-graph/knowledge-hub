@@ -1,6 +1,6 @@
 // use prisma-8
 model User {
-  id              Uuid         @id @onCreate(uuid(7))
+  id              String       @id @onCreate(nanoid(8))
   email           String       @unique
   emailVerified   Boolean      @default(false) @map("email_verified")
   name            String
@@ -17,8 +17,8 @@ model User {
 }
 
 model Account {
-  id                    Uuid      @id @onCreate(uuid(7))
-  userId                Uuid      @map("user_id")
+  id                    String    @id @onCreate(uuid(7))
+  userId                String    @map("user_id")
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   providerId            String    @map("provider_id")
   accountId             String    @map("account_id")
@@ -36,10 +36,10 @@ model Account {
 }
 
 model Session {
-  id                  Uuid        @id @onCreate(uuid(7))
-  userId              Uuid        @map("user_id")
+  id                  String      @id @onCreate(uuid(7))
+  userId              String      @map("user_id")
   user                User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  currentMembershipId Uuid?       @map("current_membership_id")
+  currentMembershipId String?     @map("current_membership_id")
   currentMembership   Membership? @relation(fields: [currentMembershipId], references: [id], onDelete: SetNull)
   token               String      @unique
   expiresAt           DateTime    @map("expires_at")
@@ -51,7 +51,7 @@ model Session {
 }
 
 model Verification {
-  id         Uuid     @id @onCreate(uuid(7))
+  id         String   @id @onCreate(uuid(7))
   identifier String
   value      String
   expiresAt  DateTime @map("expires_at")

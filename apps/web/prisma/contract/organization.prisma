@@ -6,7 +6,8 @@ enum OrganizationStatus {
 }
 
 model Company {
-  id          Uuid               @id @onCreate(uuid(7))
+  id          Int                @id @default(autoincrement())
+  code        String             @unique
   name        String
   status      OrganizationStatus @default(active)
   suspendedAt DateTime?          @map("suspended_at")
@@ -15,13 +16,15 @@ model Company {
   stores      Store[]
   memberships Membership[]
 
+  @@check(expression: sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`, name: "companies_code_format")
   @@map("companies")
 }
 
 model Store {
-  id          Uuid               @id @onCreate(uuid(7))
-  companyId   Uuid               @map("company_id")
+  id          Int                @id @default(autoincrement())
+  companyId   Int                @map("company_id")
   company     Company            @relation(fields: [companyId], references: [id])
+  code        String
   name        String
   status      OrganizationStatus @default(active)
   timezone    String
@@ -32,6 +35,8 @@ model Store {
   items       KnowledgeItem[]
 
   @@unique([id, companyId])
+  @@unique([companyId, code])
+  @@check(expression: sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`, name: "stores_code_format")
   @@map("stores")
 }
 
@@ -49,12 +54,12 @@ enum MembershipStatus {
 }
 
 model Membership {
-  id        Uuid             @id @onCreate(uuid(7))
-  userId    Uuid             @map("user_id")
+  id        String           @id @onCreate(uuid(7))
+  userId    String           @map("user_id")
   user      User             @relation(fields: [userId], references: [id])
-  companyId Uuid             @map("company_id")
+  companyId Int              @map("company_id")
   company   Company          @relation(fields: [companyId], references: [id])
-  storeId   Uuid?            @map("store_id")
+  storeId   Int?             @map("store_id")
   store     Store?           @relation(fields: [storeId, companyId], references: [id, companyId])
   role      MembershipRole
   status    MembershipStatus @default(active)
@@ -76,14 +81,14 @@ enum InvitationRole {
 }
 
 model Invitation {
-  id         Uuid           @id @onCreate(uuid(7))
+  id         String         @id @onCreate(uuid(7))
   email      String
-  companyId  Uuid?          @map("company_id")
+  companyId  Int?           @map("company_id")
   company    Company?       @relation(fields: [companyId], references: [id])
-  storeId    Uuid?          @map("store_id")
+  storeId    Int?           @map("store_id")
   store      Store?         @relation(fields: [storeId, companyId], references: [id, companyId])
   role       InvitationRole
-  invitedBy  Uuid           @map("invited_by")
+  invitedBy  String         @map("invited_by")
   inviter    User           @relation(fields: [invitedBy], references: [id])
   tokenHash  String         @unique @map("token_hash")
   expiresAt  DateTime       @map("expires_at")
