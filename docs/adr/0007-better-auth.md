@@ -37,6 +37,7 @@ When building sign-in:
 
 - Turn off public sign-up.
 - Take the client's address only from the header Cloudflare sets (`advanced.ipAddress.ipAddressHeaders`), and test that a made-up `X-Forwarded-For` does not get around the rate limit.
+- Our IDs are UUIDs, so set `advanced.database.generateId` to `'uuid'`. Declare `current_membership_id` with `references` to `memberships`, or the adapter refuses the column because it is not text.
 - Update `better-auth` and `@prisma/orm-better-auth` together. The adapter supports 1.7 only, so moving to 1.8 waits for it.
 - pnpm warns that Better Auth wants Prisma 7 or older. This comes from the bundled adapter, which we do not use.
 
