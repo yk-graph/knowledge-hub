@@ -32,4 +32,4 @@ There is no code yet, so starting on 8 avoids a later migration from 7.
 
 - If something essential turns out not to work, go back to Prisma 7, which is maintained for eighteen months after the release of 8.
 - It is new, so there are few examples, and libraries may not support it yet. This affects how sign-in is built.
-- The schema is `apps/web/prisma/contract.prisma`. Its emitted files and the migrations are committed, and CI fails when they do not match.
+- The schema is in `apps/web/prisma/contract/`, one file per area. Its emitted files and the migrations are committed, and CI fails when they do not match.
