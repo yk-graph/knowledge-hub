@@ -1,6 +1,6 @@
 # Data model
 
-The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract.prisma` describes what is built. No tables yet.
+The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract.prisma` describes what is built: the first three groups below. The media, personal state, and search tables, `access_logs`, and `knowledge_list` come with the features that need them.
 
 | Group                     | Tables                                                                      |
 | ------------------------- | --------------------------------------------------------------------------- |
@@ -26,3 +26,15 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 - `users`, `accounts`, `sessions`, and `verifications` follow Better Auth's official schema. `users` and `sessions` also have our own columns: `is_super_admin`, `preferred_locale`, `avatar_key` (Better Auth's `image`), and `current_membership_id`.
 - `accounts` also has the six columns Better Auth needs for sign-in with other services, empty in the MVP: `access_token`, `refresh_token`, `id_token`, `access_token_expires_at`, `refresh_token_expires_at`, and `scope`.
 - People who leave are soft-deleted by disabling the membership.
+
+## What the database refuses
+
+These hold even when the app has a bug. `apps/web/src/server/lib/schema.test.ts` tests the main ones.
+
+- Two `active` versions of one item, or an `active` item without a current version.
+- A current, base, or restored version that belongs to another item.
+- A published version without `version_no` and `published_at`, or a draft with them.
+- An item in another store's category, or two default categories in one store.
+- A membership or invitation whose store belongs to another company.
+- An owner with a store, or a manager or employee without one. A super admin invitation has no company.
+- Two memberships of one person in the same store, or two as owner of the same company.
