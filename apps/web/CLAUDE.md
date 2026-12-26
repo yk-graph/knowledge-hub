@@ -19,7 +19,7 @@ The whole app except video compression: the screens and the API, in one deployme
 
 This keeps it possible to move the API out later ([ADR 0001](../../docs/adr/0001-web-and-api-in-one-app.md)).
 
-- `src/server/` never imports React, Next.js, components, or anything in `src/app/`. It receives plain values, including the signed-in account, and returns plain values.
+- `src/server/` never imports React, Next.js, components, or anything in `src/app/`. It receives plain values, including the signed-in user, and returns plain values.
 - Approval, versions, confirmations, and permissions are decided only in `src/server/`. A screen may hide a button, but the server decides.
 - Only `src/server/` imports Prisma. Components and routes never do.
 - Client Components never import `src/server/`.

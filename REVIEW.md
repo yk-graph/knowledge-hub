@@ -13,7 +13,7 @@ Style, naming, and refactoring suggestions are Nit at most.
 
 ## Always check
 
-- New endpoints and server actions have a test that another store's account is refused.
+- New endpoints and server actions have a test that a user from another store is refused.
 - Confirmations belong to a version, so updated knowledge is unconfirmed for everyone.
 
 - `src/server/` in `apps/web` imports nothing from the UI or the framework.

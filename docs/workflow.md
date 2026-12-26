@@ -33,7 +33,7 @@ There is no `staging` branch or environment until the app is about to be used by
 2. PostgreSQL with pgvector in Docker, connected with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)).
 3. shadcn/ui and the design tokens from Figma, with basic components only. Components of one feature are built with that feature.
 4. Better Auth for sign-in, tried with Prisma 8 ([ADR 0007](adr/0007-better-auth.md)).
-5. Tables for accounts, stores, and knowledge.
+5. Tables for users, stores, and knowledge.
 6. Sign-in.
 7. First deployment to the Mac mini, while the app is still small.
 8. Browse and the knowledge page, then one feature at a time.
@@ -55,7 +55,7 @@ Each check can miss something, so they are used together. Tests are what protect
 | When                                                                        | Check                    | What it does                                                                                               | How it runs                 |
 | --------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------- | --------------------------- |
 | While Claude writes code                                                    | security-guidance plugin | Finds risky code in each change and has Claude fix it, using `.claude/claude-security-guidance.md`         | Automatic                   |
-| With each feature                                                           | Permission tests         | Prove that another store's account, a lower role, and a signed-out visitor are refused                     | Listed in the spec, then CI |
+| With each feature                                                           | Permission tests         | Prove that a user from another store, a lower role, and a signed-out visitor are refused                   | Listed in the spec, then CI |
 | Before each pull request                                                    | `/security-review`       | Reviews the changes on the branch once                                                                     | By hand                     |
 | Always                                                                      | Dependabot alerts        | Reports known vulnerabilities in dependencies                                                              | Automatic                   |
 | Before the first store starts, and after large changes to sign-in or access | Claude Security plugin   | Scans the whole app and suggests patches. It uses a lot of the plan's usage, so not for every pull request | `/claude-security`          |

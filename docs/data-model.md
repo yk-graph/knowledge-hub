@@ -4,7 +4,7 @@ The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/De
 
 | Group                       | Tables                                                                      |
 | --------------------------- | --------------------------------------------------------------------------- |
-| Accounts and sign-in        | `accounts`, `sessions`, `password_resets`                                   |
+| Users and sign-in           | `users`, `accounts`, `sessions`, `verifications`                            |
 | Companies and memberships   | `companies`, `stores`, `memberships`, `invitations`                         |
 | Knowledge                   | `knowledge_items`, `knowledge_versions`, `knowledge_sections`, `categories` |
 | Media                       | `media_assets`, `knowledge_media`, `media_transcripts`                      |
@@ -21,4 +21,7 @@ The view `knowledge_list` joins items with the title of their valid version. Acc
 - Media links are in `knowledge_media`, never as URLs in the text. The app carries them over to a new version.
 - Confirmed means a `knowledge_confirmations` row exists for the account and the valid version. There is no `isConfirmed` column.
 - There are no tables for links between knowledge, no start date, and no key that follows a section across versions.
+- A person is a row in `users`, and other tables point to it with `user_id`. `accounts` holds the ways to sign in, such as the password, as Better Auth defines it ([ADR 0007](adr/0007-better-auth.md)).
+- `users`, `accounts`, `sessions`, and `verifications` follow Better Auth's official schema. `users` and `sessions` also have our own columns: `is_super_admin`, `preferred_locale`, `avatar_key` (Better Auth's `image`), and `current_membership_id`.
+- `accounts` also has the six columns Better Auth needs for sign-in with other services, empty in the MVP: `access_token`, `refresh_token`, `id_token`, `access_token_expires_at`, `refresh_token_expires_at`, and `scope`.
 - People who leave are soft-deleted by disabling the membership.

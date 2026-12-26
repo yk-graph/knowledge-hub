@@ -40,9 +40,10 @@ When building sign-in:
 - Update `better-auth` and `@prisma/orm-better-auth` together. The adapter supports 1.7 only, so moving to 1.8 waits for it.
 - pnpm warns that Better Auth wants Prisma 7 or older. This comes from the bundled adapter, which we do not use.
 
-Better Auth's tables differ from the ER diagram. Agree on these with the owner and update the diagram before creating the tables:
+The tables follow Better Auth's official schema, agreed on 2026-12-26. The ER diagram changed as follows:
 
-- The password hash moves from `accounts` to a table of its own, one row per way to sign in.
-- A general table for one-time tokens replaces `password_resets`. Used tokens are deleted, so there is no `used_at`.
+- `accounts` became `users`, because Better Auth calls the person a user, and `account_id` became `user_id` in the other tables.
+- `accounts` now holds the ways to sign in, one row each. The password hash moved there.
+- `verifications`, a general table for one-time tokens, replaces `password_resets`. Used tokens are deleted, so there is no `used_at`.
 - `sessions` stores the token itself, not a hash. The cookie is signed with a secret kept outside the database, so the token alone is not enough to sign in.
 - Ended sessions are deleted, so `sessions` has no `revoked_at`.
