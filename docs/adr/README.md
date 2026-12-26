@@ -10,3 +10,4 @@ One file per decision, written with `/write-adr`. When a decision changes, add a
 | [0004](0004-host-on-the-mac-mini.md)        | Host the app and database on the Mac mini | Accepted |
 | [0005](0005-prisma-8.md)                    | Prisma 8 for database access              | Accepted |
 | [0006](0006-no-staging-before-launch.md)    | No staging before launch                  | Accepted |
+| [0007](0007-better-auth.md)                 | Better Auth for sign-in                   | Accepted |
