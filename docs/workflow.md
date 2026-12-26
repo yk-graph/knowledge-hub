@@ -32,7 +32,7 @@ There is no `staging` branch or environment until the app is about to be used by
 1. Next.js app with lint, typecheck, and tests in CI.
 2. PostgreSQL with pgvector in Docker, connected with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)).
 3. shadcn/ui and the design tokens from Figma, with basic components only. Components of one feature are built with that feature.
-4. Decide how sign-in is built, in parallel with 1 to 3.
+4. Better Auth for sign-in, tried with Prisma 8 ([ADR 0007](adr/0007-better-auth.md)).
 5. Tables for accounts, stores, and knowledge.
 6. Sign-in.
 7. First deployment to the Mac mini, while the app is still small.

@@ -24,13 +24,13 @@ flowchart LR
 - Developed by one person, on services whose free tier is enough.
 - Tailwind CSS, shadcn/ui on Base UI (its default), and Lucide for the UI.
 - PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
+- Better Auth for sign-in, with email, password, and sessions in our own database ([ADR 0007](adr/0007-better-auth.md)).
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
 - AI (chat, embeddings, transcription) through the owner's LLM gateway on a Mac mini, called over its API with a key. When only the gateway is down, everything except search and AI drafts keeps working.
 
 ## Open
 
-- How sign-in is built: Better Auth or our own code. Email and password with stateful sessions is decided. Better Auth is the proposal, after a small trial with Prisma 8.
 - How production is backed up, and where backups are copied to. Cloudflare R2 is the proposal.
 - The details of opening the Mac mini to the internet safely. ADR 0004 uses Cloudflare Tunnel, as the owner's other apps do.
 
