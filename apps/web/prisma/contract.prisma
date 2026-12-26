@@ -1,8 +1,260 @@
 // use prisma-8
-
 capabilities {
   +postgres18
   +postgresDriver
 }
 
-extension vector {}
+extension vector {
+}
+
+model mixin Timestamps {
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @onUpdate(now()) @map("updated_at")
+}
+
+model User {
+  id              Uuid         @id @onCreate(uuid(7))
+  email           String       @unique
+  emailVerified   Boolean      @default(false) @map("email_verified")
+  name            String
+  isSuperAdmin    Boolean      @default(false) @map("is_super_admin")
+  preferredLocale String       @default("en") @map("preferred_locale")
+  avatarKey       String?      @map("avatar_key")
+  +Timestamps
+
+  accounts        Account[]
+  sessions        Session[]
+  memberships     Membership[]
+
+  @@map("users")
+}
+
+model Account {
+  id                    Uuid      @id @onCreate(uuid(7))
+  userId                Uuid      @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId            String    @map("provider_id")
+  accountId             String    @map("account_id")
+  password              String?
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  +Timestamps
+
+  @@unique([providerId, accountId])
+  @@map("accounts")
+}
+
+model Session {
+  id                  Uuid        @id @onCreate(uuid(7))
+  userId              Uuid        @map("user_id")
+  user                User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentMembershipId Uuid?       @map("current_membership_id")
+  currentMembership   Membership? @relation(fields: [currentMembershipId], references: [id], onDelete: SetNull)
+  token               String      @unique
+  expiresAt           DateTime    @map("expires_at")
+  ipAddress           String?     @map("ip_address")
+  userAgent           String?     @map("user_agent")
+  +Timestamps
+
+  @@map("sessions")
+}
+
+model Verification {
+  id         Uuid     @id @onCreate(uuid(7))
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  +Timestamps
+
+  @@index([identifier])
+  @@map("verifications")
+}
+
+enum organization_status {
+  @@type("pg/text@1")
+  active = "active"
+  suspended = "suspended"
+}
+
+model Company {
+  id          Uuid                @id @onCreate(uuid(7))
+  name        String
+  status      organization_status @default(active)
+  suspendedAt DateTime?           @map("suspended_at")
+  +Timestamps
+
+  stores      Store[]
+  memberships Membership[]
+
+  @@map("companies")
+}
+
+model Store {
+  id          Uuid                @id @onCreate(uuid(7))
+  companyId   Uuid                @map("company_id")
+  company     Company             @relation(fields: [companyId], references: [id])
+  name        String
+  status      organization_status @default(active)
+  timezone    String
+  +Timestamps
+
+  memberships Membership[]
+  categories  Category[]
+  items       KnowledgeItem[]
+
+  @@unique([id, companyId])
+  @@map("stores")
+}
+
+enum membership_role {
+  @@type("pg/text@1")
+  owner = "owner"
+  manager = "manager"
+  employee = "employee"
+}
+
+enum membership_status {
+  @@type("pg/text@1")
+  active = "active"
+  disabled = "disabled"
+}
+
+model Membership {
+  id        Uuid              @id @onCreate(uuid(7))
+  userId    Uuid              @map("user_id")
+  user      User              @relation(fields: [userId], references: [id])
+  companyId Uuid              @map("company_id")
+  company   Company           @relation(fields: [companyId], references: [id])
+  storeId   Uuid?             @map("store_id")
+  store     Store?            @relation(fields: [storeId, companyId], references: [id, companyId])
+  role      membership_role
+  status    membership_status @default(active)
+  endedAt   DateTime?         @map("ended_at")
+  +Timestamps
+
+  @@unique([userId, storeId])
+  @@index([userId, companyId], unique: true, where: sql`store_id IS NULL`, name: "memberships_one_owner")
+  @@check(expression: sql`(role = 'owner') = (store_id IS NULL)`, name: "memberships_owner_has_no_store")
+  @@map("memberships")
+}
+
+enum invitation_role {
+  @@type("pg/text@1")
+  super_admin = "super_admin"
+  owner = "owner"
+  manager = "manager"
+  employee = "employee"
+}
+
+model Invitation {
+  id         Uuid            @id @onCreate(uuid(7))
+  email      String
+  companyId  Uuid?           @map("company_id")
+  company    Company?        @relation(fields: [companyId], references: [id])
+  storeId    Uuid?           @map("store_id")
+  store      Store?          @relation(fields: [storeId, companyId], references: [id, companyId])
+  role       invitation_role
+  invitedBy  Uuid            @map("invited_by")
+  inviter    User            @relation(fields: [invitedBy], references: [id])
+  tokenHash  String          @unique @map("token_hash")
+  expiresAt  DateTime        @map("expires_at")
+  acceptedAt DateTime?       @map("accepted_at")
+  +Timestamps
+
+  @@index([email])
+  @@check(expression: sql`(role = 'super_admin') = (company_id IS NULL)`, name: "invitations_super_admin_has_no_company")
+  @@check(expression: sql`(role IN ('super_admin', 'owner')) = (store_id IS NULL)`, name: "invitations_store_matches_role")
+  @@map("invitations")
+}
+
+model Category {
+  id        Uuid            @id @onCreate(uuid(7))
+  storeId   Uuid            @map("store_id")
+  store     Store           @relation(fields: [storeId], references: [id])
+  name      String
+  position  Int
+  isDefault Boolean         @default(false) @map("is_default")
+  +Timestamps
+
+  items     KnowledgeItem[]
+
+  @@unique([id, storeId])
+  @@unique([storeId, name])
+  @@index([storeId], unique: true, where: sql`is_default`, name: "categories_one_default")
+  @@map("categories")
+}
+
+enum knowledge_status {
+  @@type("pg/text@1")
+  draft = "draft"
+  active = "active"
+  archived = "archived"
+}
+
+model KnowledgeItem {
+  id               Uuid               @id @onCreate(uuid(7))
+  storeId          Uuid               @map("store_id")
+  store            Store              @relation(fields: [storeId], references: [id])
+  categoryId       Uuid               @map("category_id")
+  category         Category           @relation(fields: [categoryId, storeId], references: [id, storeId])
+  currentVersionId Uuid?              @map("current_version_id")
+  currentVersion   KnowledgeVersion?  @relation("current", fields: [currentVersionId, id], references: [id, itemId])
+  status           knowledge_status   @default(draft)
+  archivedBy       Uuid?              @map("archived_by")
+  archiver         User?              @relation("archiver", fields: [archivedBy], references: [id])
+  archivedAt       DateTime?          @map("archived_at")
+  createdBy        Uuid               @map("created_by")
+  creator          User               @relation("creator", fields: [createdBy], references: [id])
+  +Timestamps
+
+  versions         KnowledgeVersion[] @relation("versions")
+
+  @@check(expression: sql`status <> 'active' OR current_version_id IS NOT NULL`, name: "knowledge_items_active_has_version")
+  @@map("knowledge_items")
+}
+
+model KnowledgeVersion {
+  id                    Uuid               @id @onCreate(uuid(7))
+  itemId                Uuid               @map("item_id")
+  item                  KnowledgeItem      @relation("versions", fields: [itemId], references: [id])
+  baseVersionId         Uuid?              @map("base_version_id")
+  baseVersion           KnowledgeVersion?  @relation("base", fields: [baseVersionId, itemId], references: [id, itemId])
+  restoredFromVersionId Uuid?              @map("restored_from_version_id")
+  restoredFromVersion   KnowledgeVersion?  @relation("restored", fields: [restoredFromVersionId, itemId], references: [id, itemId])
+  versionNo             Int?               @map("version_no")
+  status                knowledge_status   @default(draft)
+  title                 String
+  description           String             @default("")
+  locale                String             @default("en")
+  createdBy             Uuid               @map("created_by")
+  creator               User               @relation(fields: [createdBy], references: [id])
+  publishedAt           DateTime?          @map("published_at")
+  +Timestamps
+
+  sections              KnowledgeSection[]
+
+  @@unique([id, itemId])
+  @@unique([itemId, versionNo])
+  @@index([itemId], unique: true, where: sql`status = 'active'`, name: "knowledge_versions_one_active")
+  @@check(expression: sql`(status = 'draft') = (published_at IS NULL) AND (status = 'draft') = (version_no IS NULL)`, name: "knowledge_versions_published")
+  @@map("knowledge_versions")
+}
+
+model KnowledgeSection {
+  id         Uuid             @id @onCreate(uuid(7))
+  versionId  Uuid             @map("version_id")
+  version    KnowledgeVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  sectionKey Uuid             @map("section_key") @onCreate(uuid(7))
+  position   Int
+  heading    String
+  body       String           @default("")
+  +Timestamps
+
+  @@unique([versionId, sectionKey])
+  @@unique([versionId, position])
+  @@map("knowledge_sections")
+}
