@@ -1,6 +1,6 @@
 # Product
 
-Summary of the product decisions as of 2026-12-25. Items under "Open" are not decisions.
+Summary of the product decisions as of 2026-12-26. Items under "Open" are not decisions.
 
 ## Purpose
 
@@ -8,12 +8,12 @@ Restaurant staff find current, valid knowledge quickly, and everyone helps it gr
 
 ## Users
 
-| Role          | Can do                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| Super admin   | Everything. The only role that adds stores and sees access logs                                   |
-| Owner         | Everything a store manager can, in every store of the company                                     |
-| Store manager | Manages the store's knowledge, categories, and members; approves requests; sees who has confirmed |
-| Employee      | Searches, reads, confirms, and bookmarks knowledge; requests additions and changes                |
+| Role          | Can do                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Super admin   | Everything. The only role that adds stores and sees access logs                                                              |
+| Owner         | Everything a store manager can, in every store of the company                                                                |
+| Store manager | Manages the store's knowledge, categories, and members; sees the history of a knowledge item and restores an earlier version |
+| Employee      | Searches, reads, bookmarks, adds, and edits knowledge                                                                        |
 
 One person has one account with a membership per store (one per company for owners). Roles can differ by store, and one membership can be disabled without affecting the others.
 
@@ -21,18 +21,18 @@ One person has one account with a membership per store (one per company for owne
 
 - **Knowledge**: the only content type. No guides or collections, and no links between items; a button searches for related knowledge instead. Every item belongs to one store.
 - **Format**: Markdown with a fixed structure. H1 is the title, each H2 is one step or task stored as its own section, H3 is detail inside an H2. Photos and videos attach to an H2.
-- **One valid version**: each item has exactly one valid version, and that version alone explains everything. A partial change still produces a complete new version.
-- **Requests**: anyone in the store can request new knowledge or a change. A change request is for the whole item, never for one section, so one approved request makes one new version. The author may describe only the part to change, and AI drafts the complete version. The app shows additions in green and removals in red, and asks to confirm removals.
-- **Approval**: a request changes nothing until a store manager or higher approves it. On approval the new version is valid at once and the old one is archived. There is no start date.
+- **One valid version**: each item has exactly one valid version, and that version alone explains everything. Changing one section still produces a complete new version, and the old one is archived.
+- **Editing**: anyone in the store edits knowledge section by section, and can add or delete a section. Saving takes effect at once as a new version. There is no review or approval, because it is too much work for a busy manager. Editing does not use AI: text, photos, and videos are saved as entered, in separate fields, without Markdown symbols. Managers are not notified in the MVP. There is no start date.
+- **Two people editing at once**: on saving, the app compares the version the edit started from with the valid one. Changes to different sections are merged without asking. If the same section was changed or deleted, the later save is refused. The app says who changed it and when, asks the person to check with their manager, and offers a button that copies their text.
+- **History**: only store managers and higher see it. It lists who created, updated, or restored each version and when. Restoring copies the old version into a new one, so every version stays. From 1024 px wide, the old and the valid version can be compared side by side.
 - **Duplicates**: when similar knowledge exists, the author chooses between updating it and registering a separate item.
-- **Confirmation**: pressing "confirmed" counts, opening does not. A new version resets everyone to unconfirmed; a category change does not. Managers must see at a glance who has not confirmed.
 - **Categories**: each item has exactly one. Every store has an Uncategorized category that cannot be renamed or deleted, and items of a deleted category move there. New stores start with Uncategorized, Bar, Cashier, Kitchen, Bakery, Dishwashing, Cleaning, and Swing.
 - **Archive**: clearly marked, reachable from bookmarks, never in employees' search results.
 - **Search**: two ways, Ask first and Browse second. See [Finding knowledge](#finding-knowledge).
-- **Input**: video, voice, or text. AI drafts the text and the author checks it before submitting. Voice recordings are deleted once the text exists.
+- **Input of new knowledge**: video, voice, or text. AI drafts the text and the author checks it before saving. Voice recordings are deleted once the text exists.
 - **Media**: videos up to 2 minutes, compressed to 720p, stored with photos in Cloudflare R2. The author sees "processing" until compression is done.
 - **View counts**: visible to anyone who can see the item, counted by the app's own records. Views by super admins are left out of usage numbers.
-- **Access logs**: who viewed which page and when, and daily totals per page, for super admins only. A day follows the store's local time. Logs are separate from confirmations, and Google Analytics is not used after sign-in.
+- **Access logs**: who viewed which page and when, and daily totals per page, for super admins only. A day follows the store's local time. Everything is kept in the MVP, with no way to delete it. Google Analytics is not used after sign-in.
 - **Sign-in**: email and password only in the MVP, with stateful sessions. Only the service introduction page is public.
 - **Language**: the UI and knowledge are in English first. Only Ask accepts questions in other languages in the MVP. Phase 2 may add Korean, Japanese, and Spanish, so the structure must allow it.
 
@@ -41,8 +41,8 @@ One person has one account with a membership per store (one per company for owne
 ### Ask
 
 - A question in everyday words, by voice or text, returns matching knowledge with RAG search. It searches registered text only, not raw transcripts.
-- Voice: choose English, Korean, Japanese, or Spanish (English by default), speak, and see the text appear live through the browser's Web Speech API. The text can be edited, or rewritten with AI and undone.
-- A question in another language is translated to English when searching, without a separate button. Results stay in English.
+- Voice: choose English, Korean, Japanese, or Spanish (English by default), speak, and see the text appear live through the browser's Web Speech API. The text can be edited, or rewritten with AI and undone. The chosen language is remembered in a cookie set by the server, for about a year. On phones without the Web Speech API, the microphone is hidden.
+- A question in another language is translated to English when searching, without a separate button, and the original is shown under it. Results stay in English.
 - Results are split by similarity. At or above threshold A they are "results", with a count. From B up to A they are listed below as "Might be related". Below B they are not shown. The thresholds are settings, because they will be tuned.
 - When only related knowledge is found, say that there was no exact match. When nothing is found, offer to create the knowledge.
 - The results page shows the question as text, without an input field.
@@ -50,30 +50,29 @@ One person has one account with a membership per store (one per company for owne
 ### Browse
 
 - A list filtered with SQL only, without AI. Conditions are URL query parameters.
-- Filters: name (fuzzy), category, and not confirmed. Order: newest update (default), oldest update, or editor name.
-- Each row shows the author's photo and name and the update date. People who left keep their name, with initials instead of the photo.
+- Filters: name (fuzzy) and category. Order: newest update (default), oldest update, or editor name.
+- Each row shows the photo and name of the person who made the valid version, and the date it was published. People who left keep their name, with initials instead of the photo.
 
 ### Knowledge page
 
 - Each section shows its heading, media, text, and then a "Find related knowledge" button at the bottom right. The button searches with the knowledge title and the heading, and leaves out the open item.
-- "Suggest a change" and the confirm button are side by side at the end of the page, not fixed to the screen.
+- Each section has an "Edit" button, and "Add a section" is at the end of the page.
 
 The header shows the current store. People with several stores switch there.
 
 ## MVP scope
 
-The MVP also includes password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: reminders, native apps, OAuth sign-in, and copying knowledge between stores.
+The MVP also includes password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: a button to confirm having read knowledge, undo right after saving, reminders, native apps, OAuth sign-in, and copying knowledge between stores.
 
 ## Open
 
-- Authors never write Markdown; AI and the input screen shape it (proposal).
-- How long access logs are kept, and whether people are unlinked from old logs. On hold.
-- Ask in other languages: keep the original question under the English one, and remember the chosen language in the browser (proposals).
-- On phones without the Web Speech API: hide the microphone and offer text only (proposal).
-- The author shown in lists is the author of the valid version, and the update date is the day it became valid (proposal).
+- The screen for creating knowledge: authors never write Markdown, and AI and the input screen shape it (proposal). How to add an H3 there and when editing.
+- How long access logs are kept, and whether people are unlinked from old logs. To be decided within about a year of the launch.
 - The values of the similarity thresholds A and B. They are set after a trial with real knowledge and questions.
 
 ## Design references
+
+The first three may still show approval and confirmation, which were removed. This file wins.
 
 - [User stories](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=4-2)
 - [Permissions](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=4-312)

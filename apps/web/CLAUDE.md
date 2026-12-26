@@ -6,21 +6,21 @@ The whole app except video compression: the screens and the API, in one deployme
 
 ## Where code goes
 
-| Path                        | What                                                                                        |
-| --------------------------- | ------------------------------------------------------------------------------------------- |
-| `prisma/`                   | Contract (the schema) and migrations                                                        |
-| `src/server/<feature>/`     | Business rules, permission checks, and database access (`knowledge`, `requests`, `members`) |
-| `src/server/lib/`           | Clients for outside services: LLM gateway, R2, Lambda, mail                                 |
-| `src/components/ui/`        | shadcn/ui components only                                                                   |
-| `src/components/<feature>/` | Components of one feature                                                                   |
-| `src/app/`                  | Routes, pages, and Server Actions. They read the request, call `src/server/`, and respond   |
+| Path                        | What                                                                                          |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| `prisma/`                   | Contract (the schema) and migrations                                                          |
+| `src/server/<feature>/`     | Business rules, permission checks, and database access (`knowledge`, `categories`, `members`) |
+| `src/server/lib/`           | Clients for outside services: LLM gateway, R2, Lambda, mail                                   |
+| `src/components/ui/`        | shadcn/ui components only                                                                     |
+| `src/components/<feature>/` | Components of one feature                                                                     |
+| `src/app/`                  | Routes, pages, and Server Actions. They read the request, call `src/server/`, and respond     |
 
 ## Boundary between screens and rules
 
 This keeps it possible to move the API out later ([ADR 0001](../../docs/adr/0001-web-and-api-in-one-app.md)).
 
-- `src/server/` never imports React, Next.js, components, or anything in `src/app/`. It receives plain values, including the signed-in account, and returns plain values.
-- Approval, versions, confirmations, and permissions are decided only in `src/server/`. A screen may hide a button, but the server decides.
+- `src/server/` never imports React, Next.js, components, or anything in `src/app/`. It receives plain values, including the signed-in user, and returns plain values.
+- Versions, conflicts between edits, and permissions are decided only in `src/server/`. A screen may hide a button, but the server decides.
 - Only `src/server/` imports Prisma. Components and routes never do.
 - Client Components never import `src/server/`.
 - Tests for `src/server/` run without starting the app.
