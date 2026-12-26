@@ -16,7 +16,7 @@ model Category {
   @@map("categories")
 }
 
-enum knowledge_status {
+enum KnowledgeStatus {
   @@type("pg/text@1")
   draft = "draft"
   active = "active"
@@ -31,7 +31,7 @@ model KnowledgeItem {
   category         Category           @relation(fields: [categoryId, storeId], references: [id, storeId])
   currentVersionId Uuid?              @map("current_version_id")
   currentVersion   KnowledgeVersion?  @relation("current", fields: [currentVersionId, id], references: [id, itemId])
-  status           knowledge_status   @default(draft)
+  status           KnowledgeStatus    @default(draft)
   archivedBy       Uuid?              @map("archived_by")
   archiver         User?              @relation("archiver", fields: [archivedBy], references: [id])
   archivedAt       DateTime?          @map("archived_at")
@@ -54,7 +54,7 @@ model KnowledgeVersion {
   restoredFromVersionId Uuid?              @map("restored_from_version_id")
   restoredFromVersion   KnowledgeVersion?  @relation("restored", fields: [restoredFromVersionId, itemId], references: [id, itemId])
   versionNo             Int?               @map("version_no")
-  status                knowledge_status   @default(draft)
+  status                KnowledgeStatus    @default(draft)
   title                 String
   description           String             @default("")
   locale                String             @default("en")

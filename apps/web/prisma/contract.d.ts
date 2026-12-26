@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'9e3eb6181882c09e765d5d10cf22ba4943d9f1c53af42cb7c9a44a645ebbaffa'>;
+  StorageHashBase<'edf50f9de984533c697a74089c7bf57fdaf1c9842ad63081df1ffbec01c91b60'>;
 export type ExecutionHash =
   ExecutionHashBase<'200a6c6669b545f29c18d923d5896c836e900795c47b6c92dc315bd033ffdab3'>;
 export type ProfileHash =
@@ -1927,23 +1927,23 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
-            readonly invitation_role: {
+            readonly InvitationRole: {
               readonly kind: 'valueSet';
               readonly values: readonly ['super_admin', 'owner', 'manager', 'employee'];
             };
-            readonly knowledge_status: {
+            readonly KnowledgeStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly ['draft', 'active', 'archived'];
             };
-            readonly membership_role: {
+            readonly MembershipRole: {
               readonly kind: 'valueSet';
               readonly values: readonly ['owner', 'manager', 'employee'];
             };
-            readonly membership_status: {
+            readonly MembershipStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly ['active', 'disabled'];
             };
-            readonly organization_status: {
+            readonly OrganizationStatus: {
               readonly kind: 'valueSet';
               readonly values: readonly ['active', 'suspended'];
             };
@@ -3166,7 +3166,7 @@ type ContractBase = Omit<
           };
         };
         readonly enum: {
-          readonly invitation_role: {
+          readonly InvitationRole: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'super_admin'; readonly value: 'super_admin' },
@@ -3175,7 +3175,7 @@ type ContractBase = Omit<
               { readonly name: 'employee'; readonly value: 'employee' },
             ];
           };
-          readonly knowledge_status: {
+          readonly KnowledgeStatus: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'draft'; readonly value: 'draft' },
@@ -3183,7 +3183,7 @@ type ContractBase = Omit<
               { readonly name: 'archived'; readonly value: 'archived' },
             ];
           };
-          readonly membership_role: {
+          readonly MembershipRole: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'owner'; readonly value: 'owner' },
@@ -3191,14 +3191,14 @@ type ContractBase = Omit<
               { readonly name: 'employee'; readonly value: 'employee' },
             ];
           };
-          readonly membership_status: {
+          readonly MembershipStatus: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'active'; readonly value: 'active' },
               { readonly name: 'disabled'; readonly value: 'disabled' },
             ];
           };
-          readonly organization_status: {
+          readonly OrganizationStatus: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'active'; readonly value: 'active' },
@@ -3207,27 +3207,27 @@ type ContractBase = Omit<
           };
         };
         readonly enumMemberTypes?: {
-          readonly invitation_role: readonly [
+          readonly InvitationRole: readonly [
             { readonly name: 'super_admin'; readonly value: 'super_admin' },
             { readonly name: 'owner'; readonly value: 'owner' },
             { readonly name: 'manager'; readonly value: 'manager' },
             { readonly name: 'employee'; readonly value: 'employee' },
           ];
-          readonly knowledge_status: readonly [
+          readonly KnowledgeStatus: readonly [
             { readonly name: 'draft'; readonly value: 'draft' },
             { readonly name: 'active'; readonly value: 'active' },
             { readonly name: 'archived'; readonly value: 'archived' },
           ];
-          readonly membership_role: readonly [
+          readonly MembershipRole: readonly [
             { readonly name: 'owner'; readonly value: 'owner' },
             { readonly name: 'manager'; readonly value: 'manager' },
             { readonly name: 'employee'; readonly value: 'employee' },
           ];
-          readonly membership_status: readonly [
+          readonly MembershipStatus: readonly [
             { readonly name: 'active'; readonly value: 'active' },
             { readonly name: 'disabled'; readonly value: 'disabled' },
           ];
-          readonly organization_status: readonly [
+          readonly OrganizationStatus: readonly [
             { readonly name: 'active'; readonly value: 'active' },
             { readonly name: 'suspended'; readonly value: 'suspended' },
           ];

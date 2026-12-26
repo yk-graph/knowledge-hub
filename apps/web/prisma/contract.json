@@ -57,7 +57,7 @@
     "namespaces": {
       "public": {
         "enum": {
-          "invitation_role": {
+          "InvitationRole": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -78,7 +78,7 @@
               }
             ]
           },
-          "knowledge_status": {
+          "KnowledgeStatus": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -95,7 +95,7 @@
               }
             ]
           },
-          "membership_role": {
+          "MembershipRole": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -112,7 +112,7 @@
               }
             ]
           },
-          "membership_status": {
+          "MembershipStatus": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -125,7 +125,7 @@
               }
             ]
           },
-          "organization_status": {
+          "OrganizationStatus": {
             "codecId": "pg/text@1",
             "members": [
               {
@@ -465,7 +465,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "organization_status",
+                  "entityName": "OrganizationStatus",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -616,7 +616,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "invitation_role",
+                  "entityName": "InvitationRole",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -803,7 +803,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "knowledge_status",
+                  "entityName": "KnowledgeStatus",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -1157,7 +1157,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "knowledge_status",
+                  "entityName": "KnowledgeStatus",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -1362,7 +1362,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "membership_role",
+                  "entityName": "MembershipRole",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -1375,7 +1375,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "membership_status",
+                  "entityName": "MembershipStatus",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -1675,7 +1675,7 @@
                 },
                 "valueSet": {
                   "entityKind": "enum",
-                  "entityName": "organization_status",
+                  "entityName": "OrganizationStatus",
                   "namespaceId": "public",
                   "plane": "domain"
                 }
@@ -2330,7 +2330,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "organization_status",
+                    "entityName": "OrganizationStatus",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -2438,7 +2438,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "invitation_role",
+                    "entityName": "InvitationRole",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -2644,7 +2644,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "knowledge_status",
+                    "entityName": "KnowledgeStatus",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -3019,7 +3019,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "knowledge_status",
+                    "entityName": "KnowledgeStatus",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -3249,7 +3249,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "membership_role",
+                    "entityName": "MembershipRole",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -3264,7 +3264,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "membership_status",
+                    "entityName": "MembershipStatus",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -3588,7 +3588,7 @@
                   "nullable": false,
                   "valueSet": {
                     "entityKind": "valueSet",
-                    "entityName": "organization_status",
+                    "entityName": "OrganizationStatus",
                     "namespaceId": "public",
                     "plane": "storage"
                   }
@@ -3815,7 +3815,7 @@
             }
           },
           "valueSet": {
-            "invitation_role": {
+            "InvitationRole": {
               "kind": "valueSet",
               "values": [
                 "super_admin",
@@ -3824,7 +3824,7 @@
                 "employee"
               ]
             },
-            "knowledge_status": {
+            "KnowledgeStatus": {
               "kind": "valueSet",
               "values": [
                 "draft",
@@ -3832,7 +3832,7 @@
                 "archived"
               ]
             },
-            "membership_role": {
+            "MembershipRole": {
               "kind": "valueSet",
               "values": [
                 "owner",
@@ -3840,14 +3840,14 @@
                 "employee"
               ]
             },
-            "membership_status": {
+            "MembershipStatus": {
               "kind": "valueSet",
               "values": [
                 "active",
                 "disabled"
               ]
             },
-            "organization_status": {
+            "OrganizationStatus": {
               "kind": "valueSet",
               "values": [
                 "active",
@@ -3860,7 +3860,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "9e3eb6181882c09e765d5d10cf22ba4943d9f1c53af42cb7c9a44a645ebbaffa"
+    "storageHash": "edf50f9de984533c697a74089c7bf57fdaf1c9842ad63081df1ffbec01c91b60"
   },
   "execution": {
     "executionHash": "200a6c6669b545f29c18d923d5896c836e900795c47b6c92dc315bd033ffdab3",

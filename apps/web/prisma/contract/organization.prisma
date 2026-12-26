@@ -1,15 +1,15 @@
 // use prisma-8
-enum organization_status {
+enum OrganizationStatus {
   @@type("pg/text@1")
   active = "active"
   suspended = "suspended"
 }
 
 model Company {
-  id          Uuid                @id @onCreate(uuid(7))
+  id          Uuid               @id @onCreate(uuid(7))
   name        String
-  status      organization_status @default(active)
-  suspendedAt DateTime?           @map("suspended_at")
+  status      OrganizationStatus @default(active)
+  suspendedAt DateTime?          @map("suspended_at")
   +Timestamps
 
   stores      Store[]
@@ -19,11 +19,11 @@ model Company {
 }
 
 model Store {
-  id          Uuid                @id @onCreate(uuid(7))
-  companyId   Uuid                @map("company_id")
-  company     Company             @relation(fields: [companyId], references: [id])
+  id          Uuid               @id @onCreate(uuid(7))
+  companyId   Uuid               @map("company_id")
+  company     Company            @relation(fields: [companyId], references: [id])
   name        String
-  status      organization_status @default(active)
+  status      OrganizationStatus @default(active)
   timezone    String
   +Timestamps
 
@@ -35,30 +35,30 @@ model Store {
   @@map("stores")
 }
 
-enum membership_role {
+enum MembershipRole {
   @@type("pg/text@1")
   owner = "owner"
   manager = "manager"
   employee = "employee"
 }
 
-enum membership_status {
+enum MembershipStatus {
   @@type("pg/text@1")
   active = "active"
   disabled = "disabled"
 }
 
 model Membership {
-  id        Uuid              @id @onCreate(uuid(7))
-  userId    Uuid              @map("user_id")
-  user      User              @relation(fields: [userId], references: [id])
-  companyId Uuid              @map("company_id")
-  company   Company           @relation(fields: [companyId], references: [id])
-  storeId   Uuid?             @map("store_id")
-  store     Store?            @relation(fields: [storeId, companyId], references: [id, companyId])
-  role      membership_role
-  status    membership_status @default(active)
-  endedAt   DateTime?         @map("ended_at")
+  id        Uuid             @id @onCreate(uuid(7))
+  userId    Uuid             @map("user_id")
+  user      User             @relation(fields: [userId], references: [id])
+  companyId Uuid             @map("company_id")
+  company   Company          @relation(fields: [companyId], references: [id])
+  storeId   Uuid?            @map("store_id")
+  store     Store?           @relation(fields: [storeId, companyId], references: [id, companyId])
+  role      MembershipRole
+  status    MembershipStatus @default(active)
+  endedAt   DateTime?        @map("ended_at")
   +Timestamps
 
   @@unique([userId, storeId])
@@ -67,7 +67,7 @@ model Membership {
   @@map("memberships")
 }
 
-enum invitation_role {
+enum InvitationRole {
   @@type("pg/text@1")
   super_admin = "super_admin"
   owner = "owner"
@@ -76,18 +76,18 @@ enum invitation_role {
 }
 
 model Invitation {
-  id         Uuid            @id @onCreate(uuid(7))
+  id         Uuid           @id @onCreate(uuid(7))
   email      String
-  companyId  Uuid?           @map("company_id")
-  company    Company?        @relation(fields: [companyId], references: [id])
-  storeId    Uuid?           @map("store_id")
-  store      Store?          @relation(fields: [storeId, companyId], references: [id, companyId])
-  role       invitation_role
-  invitedBy  Uuid            @map("invited_by")
-  inviter    User            @relation(fields: [invitedBy], references: [id])
-  tokenHash  String          @unique @map("token_hash")
-  expiresAt  DateTime        @map("expires_at")
-  acceptedAt DateTime?       @map("accepted_at")
+  companyId  Uuid?          @map("company_id")
+  company    Company?       @relation(fields: [companyId], references: [id])
+  storeId    Uuid?          @map("store_id")
+  store      Store?         @relation(fields: [storeId, companyId], references: [id, companyId])
+  role       InvitationRole
+  invitedBy  Uuid           @map("invited_by")
+  inviter    User           @relation(fields: [invitedBy], references: [id])
+  tokenHash  String         @unique @map("token_hash")
+  expiresAt  DateTime       @map("expires_at")
+  acceptedAt DateTime?      @map("accepted_at")
   +Timestamps
 
   @@index([email])
