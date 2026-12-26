@@ -5,9 +5,14 @@ import { db } from './db'
 const { User, Company, Store, Membership, Invitation, Category, KnowledgeItem, KnowledgeVersion } =
   db.orm.public
 
-const createStore = async (name: string) => {
-  const company = await Company.create({ name: `${name} company` })
-  const store = await Store.create({ companyId: company.id, name, timezone: 'America/Vancouver' })
+const createStore = async (companyCode: string, code: string) => {
+  const company = await Company.create({ code: companyCode, name: companyCode })
+  const store = await Store.create({
+    companyId: company.id,
+    code,
+    name: code,
+    timezone: 'America/Vancouver',
+  })
   const category = await Category.create({
     storeId: store.id,
     name: 'Uncategorized',
@@ -17,8 +22,13 @@ const createStore = async (name: string) => {
   return { companyId: company.id, storeId: store.id, categoryId: category.id }
 }
 
+let itemNumber = 0
+
+const nextItemId = () => `cmarket_main-st_${String(++itemNumber).padStart(4, '0')}`
+
 const createItem = async () => {
   const item = await KnowledgeItem.create({
+    id: nextItemId(),
     storeId: main.storeId,
     categoryId: main.categoryId,
     createdBy: userId,
@@ -44,8 +54,8 @@ let other: Awaited<ReturnType<typeof createStore>>
 beforeAll(async () => {
   const user = await User.create({ email: 'tanaka@example.com', name: 'Tanaka' })
   userId = user.id
-  main = await createStore('Main Street')
-  other = await createStore('Downtown')
+  main = await createStore('cmarket', 'main-st')
+  other = await createStore('blenz', 'downtown')
 })
 
 afterAll(() => db.close())
@@ -96,6 +106,7 @@ test('refuses a published version without a number and date', async () => {
 test("refuses another store's category", async () => {
   await expect(
     KnowledgeItem.create({
+      id: nextItemId(),
       storeId: main.storeId,
       categoryId: other.categoryId,
       createdBy: userId,
@@ -156,3 +167,46 @@ test('refuses a super admin invitation that names a company', async () => {
     }),
   ).rejects.toEqual(violates('invitations_super_admin_has_no_company'))
 })
+
+test('gives users an 8-character ID', () => {
+  expect(userId).toMatch(/^[\w-]{8}$/)
+})
+
+test('refuses a company code that is already taken', async () => {
+  await expect(Company.create({ code: 'cmarket', name: 'Another' })).rejects.toEqual(
+    violates('companies_code_key'),
+  )
+})
+
+test('refuses the same store code in one company, but not in another', async () => {
+  const store = { code: 'downtown', name: 'Downtown', timezone: 'America/Vancouver' }
+
+  await Store.create({ ...store, companyId: main.companyId })
+
+  await expect(Store.create({ ...store, companyId: main.companyId })).rejects.toEqual(
+    violates('stores_company_id_code_key'),
+  )
+})
+
+test.each(['Main', 'main_st', '-main', 'main street', 'a-code-of-17-char'])(
+  'refuses the store code "%s"',
+  async (code) => {
+    await expect(
+      Store.create({ code, companyId: main.companyId, name: code, timezone: 'America/Vancouver' }),
+    ).rejects.toEqual(violates('stores_code_format'))
+  },
+)
+
+test.each(['cmarket_main-st_1', 'cmarket_main-st_10000', 'cmarket_0001'])(
+  'refuses the knowledge ID "%s"',
+  async (id) => {
+    await expect(
+      KnowledgeItem.create({
+        id,
+        storeId: main.storeId,
+        categoryId: main.categoryId,
+        createdBy: userId,
+      }),
+    ).rejects.toEqual(violates('knowledge_items_id_format'))
+  },
+)
