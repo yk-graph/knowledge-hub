@@ -8,7 +8,8 @@ if (existsSync('.env')) process.loadEnvFile('.env')
 
 export default definePrismaConfig({
   orm: ormConfig({
-    contract: './prisma/contract.prisma',
+    contract: './prisma/contract/*.prisma',
+    output: './prisma',
     migrations: { dir: './prisma/migrations' },
     extensions: [pgvector],
     db: { connection: process.env.DATABASE_URL! },

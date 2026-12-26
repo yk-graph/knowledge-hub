@@ -1,0 +1,62 @@
+// use prisma-8
+model User {
+  id              Uuid         @id @onCreate(uuid(7))
+  email           String       @unique
+  emailVerified   Boolean      @default(false) @map("email_verified")
+  name            String
+  isSuperAdmin    Boolean      @default(false) @map("is_super_admin")
+  preferredLocale String       @default("en") @map("preferred_locale")
+  avatarKey       String?      @map("avatar_key")
+  +Timestamps
+
+  accounts        Account[]
+  sessions        Session[]
+  memberships     Membership[]
+
+  @@map("users")
+}
+
+model Account {
+  id                    Uuid      @id @onCreate(uuid(7))
+  userId                Uuid      @map("user_id")
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  providerId            String    @map("provider_id")
+  accountId             String    @map("account_id")
+  password              String?
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  +Timestamps
+
+  @@unique([providerId, accountId])
+  @@map("accounts")
+}
+
+model Session {
+  id                  Uuid        @id @onCreate(uuid(7))
+  userId              Uuid        @map("user_id")
+  user                User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  currentMembershipId Uuid?       @map("current_membership_id")
+  currentMembership   Membership? @relation(fields: [currentMembershipId], references: [id], onDelete: SetNull)
+  token               String      @unique
+  expiresAt           DateTime    @map("expires_at")
+  ipAddress           String?     @map("ip_address")
+  userAgent           String?     @map("user_agent")
+  +Timestamps
+
+  @@map("sessions")
+}
+
+model Verification {
+  id         Uuid     @id @onCreate(uuid(7))
+  identifier String
+  value      String
+  expiresAt  DateTime @map("expires_at")
+  +Timestamps
+
+  @@index([identifier])
+  @@map("verifications")
+}
