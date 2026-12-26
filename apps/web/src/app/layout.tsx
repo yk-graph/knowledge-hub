@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
+import { Figtree } from 'next/font/google'
 
 import './globals.css'
+
+const figtree = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-figtree' })
 
 export const metadata: Metadata = {
   title: 'KnowledgeHub',
@@ -9,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className={`${figtree.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )
