@@ -1,6 +1,6 @@
 # Data model
 
-The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract.prisma` describes what is built. No tables yet.
+The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract/` describes what is built: the first three groups below. The media, personal state, and search tables, `access_logs`, and `knowledge_list` come with the features that need them.
 
 | Group                     | Tables                                                                      |
 | ------------------------- | --------------------------------------------------------------------------- |
@@ -26,3 +26,33 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 - `users`, `accounts`, `sessions`, and `verifications` follow Better Auth's official schema. `users` and `sessions` also have our own columns: `is_super_admin`, `preferred_locale`, `avatar_key` (Better Auth's `image`), and `current_membership_id`.
 - `accounts` also has the six columns Better Auth needs for sign-in with other services, empty in the MVP: `access_token`, `refresh_token`, `id_token`, `access_token_expires_at`, `refresh_token_expires_at`, and `scope`.
 - People who leave are soft-deleted by disabling the membership.
+
+## IDs
+
+IDs that people see are short or readable. The rest are UUID version 7, stored as text ([ADR 0007](adr/0007-better-auth.md)).
+
+| Table                                                                        | ID                                             |
+| ---------------------------------------------------------------------------- | ---------------------------------------------- |
+| `users`                                                                      | Nano ID, 8 characters                          |
+| `accounts`, `sessions`, `verifications`, `memberships`, `invitations`        | UUID version 7                                 |
+| `companies`, `stores`                                                        | A number counting up from 1                    |
+| `categories`, `knowledge_versions`, `knowledge_sections` (and `section_key`) | Nano ID, 12 characters                         |
+| `knowledge_items`                                                            | Company code, store code, and a 4-digit number |
+
+- `companies.code` and `stores.code` are chosen freely, such as `cmarket` and `main-st`: up to 16 lowercase letters, numbers, and hyphens. A company code is unique. A store code is unique within its company.
+- A code never changes once it is set, because knowledge IDs and URLs contain it. The app must refuse the change. The database does not.
+- A knowledge ID looks like `cmarket_main-st_0001`. The app takes the store's highest number and adds one, from 0001 to 9999. If two people create knowledge at the same moment, the database refuses the second ID and the app tries the next number.
+- Knowledge that was published is archived, never deleted, so its number is not used again.
+
+## What the database refuses
+
+These hold even when the app has a bug. `apps/web/src/server/lib/schema.test.ts` tests the main ones.
+
+- Two `active` versions of one item, or an `active` item without a current version.
+- A current, base, or restored version that belongs to another item.
+- A published version without `version_no` and `published_at`, or a draft with them.
+- An item in another store's category, or two default categories in one store.
+- A membership or invitation whose store belongs to another company.
+- An owner with a store, or a manager or employee without one. A super admin invitation has no company.
+- A code or a knowledge ID in the wrong format, or a code that is already taken.
+- Two memberships of one person in the same store, or two as owner of the same company.
