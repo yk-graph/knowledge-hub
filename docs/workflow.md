@@ -83,7 +83,7 @@ Each check can miss something, so they are used together. Tests are what protect
 - [x] Set up shadcn/ui with the colors, text sizes, and radius from Figma, and add the basic components.
 - [ ] Add the shadcn/ui skill with `npx skills add shadcn/ui`.
 - [ ] Run `/run-skill-generator` once the app starts, so `/verify` knows how to launch it.
-- [ ] Add `e2e/` with browser tests for sign-in, search, and approving a request, as those features are built.
+- [ ] Add `e2e/` with browser tests for sign-in, search, and editing knowledge, as those features are built.
 
 `apps/video-compressor`:
 
