@@ -7,7 +7,7 @@ The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/De
 | Users and sign-in         | `users`, `accounts`, `sessions`, `verifications`                            |
 | Companies and memberships | `companies`, `stores`, `memberships`, `invitations`                         |
 | Knowledge                 | `knowledge_items`, `knowledge_versions`, `knowledge_sections`, `categories` |
-| Media                     | `media_assets`, `knowledge_media`, `media_transcripts`                      |
+| Media                     | `media_assets`, `knowledge_media`                                           |
 | Personal state            | `bookmarks`                                                                 |
 | Search                    | `search_chunks`                                                             |
 
@@ -16,7 +16,8 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 ## Rules
 
 - `knowledge_items` keeps its ID across updates and points to the valid version. Title and description live only in `knowledge_versions`.
-- One `knowledge_sections` row is one H2, including its H3 text. A new version stores every section again, changed or not.
+- One `knowledge_sections` row is one H2 and its text. A new version stores every section again, changed or not.
+- `knowledge_items` and `knowledge_versions` have a `status` of `draft`, `active`, or `archived`. An item that was never published has no `current_version_id`, and its version has no `version_no` or `published_at`.
 - Any change to title, description, text, or media creates a version. A category change does not.
 - Media links are in `knowledge_media`, never as URLs in the text. The app carries them over to a new version.
 - `knowledge_sections.section_key` identifies a section across versions, even when its heading changes. It is used to detect two people editing the same section, and to show the history of a section.
