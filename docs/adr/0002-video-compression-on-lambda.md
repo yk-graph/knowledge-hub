@@ -18,6 +18,8 @@ Compress on AWS Lambda with Mediabunny (`@mediabunny/server`), and pass the vide
 5. The Lambda tells `apps/web` it is done, and the video becomes viewable.
 6. The original is deleted after compression and transcription have both finished, because transcription uses its audio.
 
+Changed on 2026-12-26: videos are up to 1 minute, and are not transcribed in the MVP. The original is deleted once compression has finished. The compressed video keeps its sound, so it can still be transcribed later.
+
 ## Alternatives considered
 
 | Option                          | Why not chosen              |

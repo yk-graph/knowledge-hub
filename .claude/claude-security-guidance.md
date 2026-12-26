@@ -20,6 +20,6 @@ Several companies and stores share one database. The worst failure is a user see
 - Issues an R2 upload URL without checking that the user may post to the store, with a key chosen by the client, or with a long expiry.
 - Sends the LLM gateway key, or R2 or AWS keys, to the browser or the logs.
 - Logs passwords, session tokens, reset tokens, or request bodies that contain them.
-- Renders knowledge text, transcripts, or AI output as HTML without sanitizing it.
+- Renders knowledge text, text read from voice or photos, or AI output as HTML without sanitizing it.
 - Builds SQL from strings, including `$queryRawUnsafe` and `$executeRawUnsafe`. Search and list filters are the likely places.
 - Adds an endpoint or Server Action for store data without a test that a user from another store is refused.
