@@ -22,7 +22,7 @@ flowchart LR
 
 - A web app for phone, tablet, and laptop browsers. No native app.
 - Developed by one person, on services whose free tier is enough.
-- Tailwind CSS, shadcn/ui, and Lucide for the UI.
+- Tailwind CSS, shadcn/ui on Base UI (its default), and Lucide for the UI.
 - PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
