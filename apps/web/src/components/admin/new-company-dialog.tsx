@@ -3,10 +3,7 @@
 import { Plus } from 'lucide-react'
 import { useActionState } from 'react'
 
-import {
-  createCompanyAction,
-  type CompanyFormState,
-} from '@/app/(protected)/admin/companies/actions'
+import { createCompanyAction, type CompanyFormState } from '@/actions/companies'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
