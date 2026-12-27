@@ -1,30 +1,22 @@
 import { hashPassword } from 'better-auth/crypto'
 
+import {
+  superAdminErrorOf,
+  superAdminSchema,
+  type SuperAdminError,
+  type SuperAdminInput,
+} from '../../validation/super-admin.ts'
 import { db } from '../lib/db.ts'
-import { isEmail, normalizeEmail } from '../lib/email.ts'
 import { isUniqueViolation } from '../lib/errors.ts'
 
-const PASSWORD_LENGTH = { min: 8, max: 128 }
+type Result = { ok: true; email: string } | { ok: false; error: SuperAdminError | 'email_taken' }
 
-type Result =
-  | { ok: true; email: string }
-  | { ok: false; error: 'name_missing' | 'email_invalid' | 'password_length' | 'email_taken' }
+export const createSuperAdmin = async (input: SuperAdminInput): Promise<Result> => {
+  const parsed = superAdminSchema.safeParse(input)
+  if (!parsed.success) return { ok: false, error: superAdminErrorOf(parsed.error) }
 
-export const createSuperAdmin = async (input: {
-  name: string
-  email: string
-  password: string
-}): Promise<Result> => {
-  const name = input.name.trim()
-  const email = normalizeEmail(input.email)
-  const { length } = input.password
-
-  if (!name) return { ok: false, error: 'name_missing' }
-  if (!isEmail(email)) return { ok: false, error: 'email_invalid' }
-  if (length < PASSWORD_LENGTH.min || length > PASSWORD_LENGTH.max)
-    return { ok: false, error: 'password_length' }
-
-  const password = await hashPassword(input.password)
+  const { name, email } = parsed.data
+  const password = await hashPassword(parsed.data.password)
 
   try {
     await db.transaction(async (tx) => {

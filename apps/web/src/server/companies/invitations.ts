@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto'
 
+import { emailSchema } from '../../validation/email'
 import { db } from '../lib/db'
-import { isEmail, normalizeEmail } from '../lib/email'
 import { MailError, sendMail } from '../lib/mail'
 import { assertSuperAdmin } from '../users/permissions'
 import type { SignedInUser } from '../users/session'
@@ -77,9 +77,9 @@ export const inviteOwner = async (
 ): Promise<Result> => {
   assertSuperAdmin(user)
 
-  const email = normalizeEmail(input)
-  if (!isEmail(email)) return { ok: false, error: 'email_invalid' }
-  return sendInvitation(user, code, email)
+  const email = emailSchema.safeParse(input)
+  if (!email.success) return { ok: false, error: 'email_invalid' }
+  return sendInvitation(user, code, email.data)
 }
 
 export const resendOwnerInvitation = async (
