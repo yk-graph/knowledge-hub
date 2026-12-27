@@ -16,6 +16,7 @@ flowchart LR
 ```
 
 - `apps/web` holds the screens and the API in one Next.js app ([ADR 0001](adr/0001-web-and-api-in-one-app.md), [ADR 0003](adr/0003-next-js.md)).
+- Page addresses: public pages, `/admin` for super admins, `/manage/<company>/<store>` for owners and store managers, and `/<company>/<store>` for the knowledge of a store ([ADR 0009](adr/0009-page-addresses.md)).
 - `apps/video-compressor` compresses videos ([ADR 0002](adr/0002-video-compression-on-lambda.md)).
 - `apps/web` and PostgreSQL run on the Mac mini with Docker Compose ([ADR 0004](adr/0004-host-on-the-mac-mini.md)). When it is down, the whole app is down. Ports: [ports.md](ports.md).
 
