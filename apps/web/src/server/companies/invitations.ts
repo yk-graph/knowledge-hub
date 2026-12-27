@@ -26,7 +26,6 @@ const sendInvitation = async (
   newEmail: string | null,
 ): Promise<Result> => {
   try {
-    // The email is sent inside the transaction, so a failed email leaves the earlier link working.
     return await db.transaction<Result>(async (tx) => {
       const { Company, Invitation, Membership } = tx.orm.public
 

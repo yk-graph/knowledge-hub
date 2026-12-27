@@ -29,7 +29,6 @@ export function AdminMenu({ onNavigate }: { onNavigate?: () => void }) {
       toast.add({ title: 'Could not log out. Try again.' })
       return
     }
-    // A full load, because the router keeps pages from before the session changed.
     window.location.replace('/login')
   }
 

@@ -34,12 +34,10 @@ export function LoginForm() {
       setPending(false)
       return
     }
-    // A full load, because the router keeps pages from before the session changed.
     window.location.replace('/admin/companies')
   }
 
   return (
-    // Without "post", a form sent before the page is ready would put the password in the URL.
     <form method="post" onSubmit={logIn} className="flex flex-col gap-6">
       {error && (
         <Alert variant="destructive">
