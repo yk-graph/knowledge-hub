@@ -4,9 +4,8 @@ import Link from 'next/link'
 import { NewCompanyDialog } from '@/components/admin/new-company-dialog'
 import { OwnerBadge } from '@/components/admin/owner-badge'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import { requireSuperAdmin } from '@/lib/session'
 import { listCompanies, type CompanySummary } from '@/server/companies/companies'
-
-import { requireSuperAdmin } from '../session'
 
 export const instant = false
 

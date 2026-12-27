@@ -1,8 +1,7 @@
 import { Shield } from 'lucide-react'
 
 import { ComingSoon } from '@/components/admin/coming-soon'
-
-import { requireSuperAdmin } from '../session'
+import { requireSuperAdmin } from '@/lib/session'
 
 export const instant = false
 

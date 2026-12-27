@@ -2,8 +2,7 @@ import type { Metadata } from 'next'
 
 import { AdminMenu, AdminMenuSheet } from '@/components/admin/admin-menu'
 import { Toaster } from '@/components/ui/toast'
-
-import { requireSuperAdmin } from './session'
+import { requireSuperAdmin } from '@/lib/session'
 
 export const instant = false
 

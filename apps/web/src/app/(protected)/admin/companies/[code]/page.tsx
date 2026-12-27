@@ -6,9 +6,8 @@ import { OwnerBadge } from '@/components/admin/owner-badge'
 import { InviteOwnerDialog, ResendInviteButton } from '@/components/admin/owner-invitation'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { formatDate } from '@/lib/format-date'
+import { requireSuperAdmin } from '@/lib/session'
 import { getCompany, type Owner } from '@/server/companies/companies'
-
-import { requireSuperAdmin } from '../../session'
 
 export const instant = false
 
