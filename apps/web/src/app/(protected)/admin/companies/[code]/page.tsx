@@ -2,21 +2,15 @@ import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { OwnerBadge } from '@/components/admin/owner-badge'
+import { InvitationBadge } from '@/components/invitation-badge'
 import { InviteOwnerDialog, ResendInviteButton } from '@/components/admin/owner-invitation'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { formatDate } from '@/lib/format-date'
+import { initialsOf } from '@/lib/initials'
 import { requireSuperAdmin } from '@/lib/session'
 import { getCompany, type Owner } from '@/server/companies/companies'
 
 export const instant = false
-
-const initialsOf = (name: string) =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join('')
 
 const ownerDetail = (owner: Exclude<Owner, { status: 'not_invited' }>) => {
   switch (owner.status) {
@@ -55,7 +49,7 @@ function OwnerCard({ owner, code }: { owner: Owner; code: string }) {
       <div className="flex min-w-0 flex-1 basis-50 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-x-2">
           <p className="min-w-0 font-semibold break-words">{name}</p>
-          <OwnerBadge status={owner.status} />
+          <InvitationBadge status={owner.status} />
         </div>
         <p className="text-sm break-words text-muted-foreground">{ownerDetail(owner)}</p>
       </div>
