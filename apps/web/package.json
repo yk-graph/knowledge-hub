@@ -11,7 +11,8 @@
     "test": "vitest run",
     "contract:emit": "prisma contract emit",
     "migration:check": "prisma migration check",
-    "db:migrate": "prisma db migrate"
+    "db:migrate": "prisma db migrate",
+    "admin:create": "node scripts/create-super-admin.ts"
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
