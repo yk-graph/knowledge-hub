@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1 --port 4220",
     "build": "next build",
-    "start:check": "next build && next start --hostname 127.0.0.1 --port 4230",
+    "start:check": "next build && APP_URL=http://127.0.0.1:4230 next start --hostname 127.0.0.1 --port 4230",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
