@@ -29,8 +29,9 @@ Do not decide the items under "Open" in docs/product.md and docs/architecture.md
 - For browser checks, start your own server on port 4230 with `pnpm start:check`, never on the owner's dev port 4220 (docs/ports.md).
 - Write everything in the repository in English: code, docs, commit messages, pull requests. Talk to the owner in Japanese.
 - Say "knowledge", never "manual". The app was called KnowledgeShare before; Figma file names still use it.
-- Do not write code comments unless the code cannot explain itself.
+- Do not write code comments, not even to explain why. Put reasons in the spec or an ADR. The only exceptions are directives that tools read, and a trap that someone would otherwise break.
 - Branches: `<type>/<name>` (`feature`, `bugfix`, `chore`, `docs`, `refactor`, `test`) from `develop`, with pull requests to `develop`. Merging `develop` into `main` deploys to production, and only the owner does it.
+- Commits: small, one step each, so the owner can follow the work.
 - Commit messages: one Conventional Commits title line. Do not mention Claude or AI in commits or pull requests.
 - Choose services with a free tier that covers the use. Ask before adding anything that costs money.
 - Dependency versions live in the `catalog` of pnpm-workspace.yaml.
