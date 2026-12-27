@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
 import { db } from '../lib/db'
@@ -6,6 +8,7 @@ import { MailError, sendMail, type Mail } from '../lib/mail'
 import type { SignedInUser } from '../users/session'
 import { createCompany, getCompany, listCompanies } from './companies'
 import { hashToken, inviteOwner, resendOwnerInvitation } from './invitations'
+import { RESERVED_COMPANY_CODES } from './reserved-codes'
 
 vi.mock('../lib/mail', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/mail')>()),
@@ -99,6 +102,25 @@ test('finds no company for an unknown code', async () => {
     ok: false,
     error: 'company_not_found',
   })
+})
+
+test('refuses a code the app uses in its own addresses', async () => {
+  expect(await createCompany(superAdmin, { name: 'Admin', code: 'admin' })).toEqual({
+    ok: false,
+    errors: { code: 'reserved' },
+  })
+  expect(await Company.where({ code: 'admin' }).first()).toBeNull()
+})
+
+test('reserves the first part of every page address', () => {
+  const appFolder = new URL('../../app/', import.meta.url)
+  const firstParts = readdirSync(appFolder, { recursive: true, encoding: 'utf8' })
+    .filter((path) => /(^|\/)(page|route)\.tsx?$/.test(path))
+    .map((path) => path.split('/').filter((part) => !part.startsWith('('))[0]!)
+    .filter((part) => !part.startsWith('[') && !/^(page|route)\.tsx?$/.test(part))
+
+  expect(firstParts).toContain('admin')
+  expect(firstParts.filter((part) => !RESERVED_COMPANY_CODES.has(part))).toEqual([])
 })
 
 test('refuses an empty name and a code that is taken', async () => {

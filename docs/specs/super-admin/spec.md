@@ -35,7 +35,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 8. From 1024 px wide, the pages match Figma: a sidebar with Companies, Activity, Admins, and Log out. Below that, the same menu opens from a button in a top bar, and each company in the list takes two lines.
 9. `/admin/companies` lists companies by name with code, number of stores, owner, and invitation status. Without companies it explains the first step.
-10. "New company" asks for a name and a code. The code follows the rules in [data-model.md](../../data-model.md#ids) and cannot be changed later. After creating, the company's page opens.
+10. "New company" asks for a name and a code. The code follows the rules in [data-model.md](../../data-model.md#ids) and cannot be changed later. Words the app uses in its own addresses are refused ([ADR 0009](../../adr/0009-page-addresses.md)). After creating, the company's page opens.
 11. `/admin/companies/<code>` shows the owner, the invitation, and the stores.
 
 ### Invitations
@@ -56,6 +56,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 - [x] `pnpm admin:create` makes an account that can sign in, and refuses an existing email (test).
 - [x] A signed-out visitor and a user who is not a super admin get no company data from any page or action (tests for `src/server/companies/`, browser check for the pages).
 - [x] Creating a company refuses an empty name, a badly formed code, and a code that is taken, with a message next to the field (test, browser check).
+- [x] Creating a company refuses a code the app uses in its own addresses (test).
 - [x] Inviting, sending again, expiry, and joining give the status in requirement 12 (test).
 - [x] After a failed email, the stored invitations are unchanged (test).
 - [x] The database never contains the token from the email (test).

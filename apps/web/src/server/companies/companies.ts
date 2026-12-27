@@ -2,6 +2,7 @@ import { db } from '../lib/db'
 import { isUniqueViolation } from '../lib/errors'
 import { assertSuperAdmin } from '../users/permissions'
 import type { SignedInUser } from '../users/session'
+import { RESERVED_COMPANY_CODES } from './reserved-codes'
 
 export type Owner =
   | { status: 'not_invited' }
@@ -19,7 +20,7 @@ export type CompanyDetails = {
 
 type CreateResult =
   | { ok: true; code: string }
-  | { ok: false; errors: { name?: 'missing' | 'too_long'; code?: 'format' | 'taken' } }
+  | { ok: false; errors: { name?: 'missing' | 'too_long'; code?: 'format' | 'reserved' | 'taken' } }
 
 const NAME_MAX_LENGTH = 80
 const CODE_MAX_LENGTH = 16
@@ -112,6 +113,7 @@ export const createCompany = async (
   if (!name) errors.name = 'missing'
   else if (name.length > NAME_MAX_LENGTH) errors.name = 'too_long'
   if (code.length > CODE_MAX_LENGTH || !CODE_PATTERN.test(code)) errors.code = 'format'
+  else if (RESERVED_COMPANY_CODES.has(code)) errors.code = 'reserved'
   if (errors.name || errors.code) return { ok: false, errors }
 
   try {

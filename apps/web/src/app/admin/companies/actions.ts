@@ -17,6 +17,7 @@ const companyErrors = {
   name: { missing: 'Enter the company name.', too_long: 'Use up to 80 characters.' },
   code: {
     format: 'Use lowercase letters, numbers, and single hyphens between them, up to 16 characters.',
+    reserved: 'The app uses this word in its own addresses. Choose another code.',
     taken: 'Another company already uses this code.',
   },
 }
