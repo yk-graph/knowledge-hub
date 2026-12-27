@@ -27,6 +27,7 @@ flowchart LR
 - Tailwind CSS, shadcn/ui on Base UI (its default), and Lucide for the UI.
 - PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
 - Better Auth for sign-in, with email, password, and sessions in our own database ([ADR 0007](adr/0007-better-auth.md)).
+- Zod for the rules about input ([ADR 0011](adr/0011-zod.md)).
 - Resend for email, starting with invitations ([ADR 0008](adr/0008-resend.md)).
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.

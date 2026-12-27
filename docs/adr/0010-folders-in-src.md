@@ -18,6 +18,7 @@ In `apps/web/src/`:
 | `components/` | Components                                                                                                |
 | `lib/`        | Small helpers for the screens, such as `session.ts`, which redirects people who may not enter             |
 | `server/`     | Business rules and database access, without Next.js or React ([ADR 0001](0001-web-and-api-in-one-app.md)) |
+| `validation/` | Rules about input ([ADR 0011](0011-zod.md))                                                               |
 
 Helpers in `lib/` that must never reach the browser import `server-only`, which makes the build fail if a Client Component uses them.
 

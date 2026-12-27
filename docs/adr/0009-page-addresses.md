@@ -33,6 +33,6 @@ Addresses follow what a page is for, not the role of the person who opens it.
 
 ## Consequences
 
-- A company code must not be a word the app uses as the first part of an address. `createCompany` refuses the ones in `apps/web/src/server/companies/reserved-codes.ts`, and a test fails when a new top-level page is missing there. Because codes never change, words for likely future pages are reserved too.
+- A company code must not be a word the app uses as the first part of an address. `createCompany` refuses the ones in `apps/web/src/validation/reserved-codes.ts`, and a test fails when a new top-level page is missing there. Because codes never change, words for likely future pages are reserved too.
 - The same conflict exists for store codes under `/manage/<company>/`. Decide how to avoid it before adding a page there that is not a store.
 - Neither the address nor the folder decides access. The server checks the membership for the company and store on every page and action.

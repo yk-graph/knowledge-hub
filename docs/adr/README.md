@@ -14,3 +14,4 @@ One file per decision, written with `/write-adr`. When a decision changes, add a
 | [0008](0008-resend.md)                      | Resend for email                          | Accepted |
 | [0009](0009-page-addresses.md)              | Page addresses by purpose                 | Accepted |
 | [0010](0010-folders-in-src.md)              | Only screens in the app folder            | Accepted |
+| [0011](0011-zod.md)                         | Zod for input rules                       | Accepted |
