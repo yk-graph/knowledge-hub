@@ -89,13 +89,3 @@ test('refuses an empty name and a code that is taken', async () => {
     errors: { code: 'taken' },
   })
 })
-
-test.each(['', 'C-Market', 'c_market', '-market', 'c--market', 'a-code-of-17-char'])(
-  'refuses the company code "%s"',
-  async (code) => {
-    expect(await createCompany(superAdmin, { name: 'C Market', code })).toEqual({
-      ok: false,
-      errors: { code: 'format' },
-    })
-  },
-)

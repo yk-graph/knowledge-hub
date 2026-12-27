@@ -1,8 +1,13 @@
+import {
+  companyErrorsOf,
+  companySchema,
+  type CompanyErrors,
+  type CompanyInput,
+} from '../../validation/company'
 import { db } from '../lib/db'
 import { isUniqueViolation } from '../lib/errors'
 import { assertSuperAdmin } from '../users/permissions'
 import type { SignedInUser } from '../users/session'
-import { RESERVED_COMPANY_CODES } from './reserved-codes'
 
 export type Owner =
   | { status: 'not_invited' }
@@ -20,11 +25,7 @@ export type CompanyDetails = {
 
 type CreateResult =
   | { ok: true; code: string }
-  | { ok: false; errors: { name?: 'missing' | 'too_long'; code?: 'format' | 'reserved' | 'taken' } }
-
-const NAME_MAX_LENGTH = 80
-const CODE_MAX_LENGTH = 16
-const CODE_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
+  | { ok: false; errors: CompanyErrors | { name?: undefined; code: 'taken' } }
 
 const { Company, Invitation } = db.orm.public
 
@@ -103,19 +104,14 @@ export const getCompany = async (
 
 export const createCompany = async (
   user: SignedInUser | null,
-  input: { name: string; code: string },
+  input: CompanyInput,
 ): Promise<CreateResult> => {
   assertSuperAdmin(user)
 
-  const name = input.name.trim()
-  const code = input.code.trim()
-  const errors: Extract<CreateResult, { ok: false }>['errors'] = {}
-  if (!name) errors.name = 'missing'
-  else if (name.length > NAME_MAX_LENGTH) errors.name = 'too_long'
-  if (code.length > CODE_MAX_LENGTH || !CODE_PATTERN.test(code)) errors.code = 'format'
-  else if (RESERVED_COMPANY_CODES.has(code)) errors.code = 'reserved'
-  if (errors.name || errors.code) return { ok: false, errors }
+  const parsed = companySchema.safeParse(input)
+  if (!parsed.success) return { ok: false, errors: companyErrorsOf(parsed.error) }
 
+  const { name, code } = parsed.data
   try {
     await Company.create({ name, code })
   } catch (error) {
