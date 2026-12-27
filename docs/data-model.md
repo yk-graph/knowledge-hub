@@ -41,7 +41,7 @@ IDs that people see are short or readable. The rest are UUID version 7, stored a
 
 - `companies.code` and `stores.code` are chosen freely, such as `cmarket` and `main-st`: up to 16 lowercase letters, numbers, and hyphens. A company code is unique. A store code is unique within its company.
 - A code never changes once it is set, because knowledge IDs and URLs contain it. The app must refuse the change. The database does not.
-- Words the app uses in its own addresses, such as `admin`, cannot be company codes ([ADR 0009](adr/0009-page-addresses.md)). The app refuses them. The database does not.
+- Words the app uses in its own addresses, such as `admin` for companies and `settings` for stores, cannot be codes ([ADR 0009](adr/0009-page-addresses.md)). The app refuses them. The database does not.
 - A knowledge ID looks like `cmarket_main-st_0001`. The app takes the store's highest number and adds one, from 0001 to 9999. If two people create knowledge at the same moment, the database refuses the second ID and the app tries the next number.
 - Knowledge that was published is archived, never deleted, so its number is not used again.
 
