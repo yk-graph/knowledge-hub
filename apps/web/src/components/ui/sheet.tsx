@@ -13,14 +13,28 @@ function SheetTrigger(props: SheetPrimitive.Trigger.Props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-function SheetContent({ className, ...props }: SheetPrimitive.Popup.Props) {
+function SheetClose(props: SheetPrimitive.Close.Props) {
+  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+}
+
+const sides = {
+  left: 'left-0 data-ending-style:-translate-x-full data-starting-style:-translate-x-full',
+  right: 'right-0 data-ending-style:translate-x-full data-starting-style:translate-x-full',
+}
+
+function SheetContent({
+  className,
+  side = 'left',
+  ...props
+}: SheetPrimitive.Popup.Props & { side?: keyof typeof sides }) {
   return (
     <SheetPrimitive.Portal>
       <DialogOverlay />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-60 flex-col bg-background shadow-lg transition-transform duration-200 outline-none data-ending-style:-translate-x-full data-starting-style:-translate-x-full',
+          'fixed inset-y-0 z-50 flex w-60 flex-col bg-background shadow-lg transition-transform duration-200 outline-none',
+          sides[side],
           className,
         )}
         {...props}
@@ -33,4 +47,4 @@ function SheetTitle(props: SheetPrimitive.Title.Props) {
   return <SheetPrimitive.Title data-slot="sheet-title" {...props} />
 }
 
-export { Sheet, SheetContent, SheetTitle, SheetTrigger }
+export { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger }
