@@ -2,7 +2,10 @@
 
 import { useState, useTransition } from 'react'
 
-import { inviteOwnerAction, resendOwnerInvitationAction } from '@/app/admin/companies/actions'
+import {
+  inviteOwnerAction,
+  resendOwnerInvitationAction,
+} from '@/app/(protected)/admin/companies/actions'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
