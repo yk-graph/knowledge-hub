@@ -49,17 +49,17 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ## Acceptance criteria
 
-- [ ] The right password signs in, and a wrong password and an unknown email get the same answer (test).
-- [ ] Sign-up is refused (test).
-- [ ] The rate limit holds when each request has a different made-up `X-Forwarded-For` (test).
-- [ ] After logging out, the old cookie no longer works (test).
-- [ ] `pnpm admin:create` makes an account that can sign in, and refuses an existing email (test).
-- [ ] A signed-out visitor and a user who is not a super admin get no company data from any page or action (tests for `src/server/companies/`, browser check for the pages).
-- [ ] Creating a company refuses an empty name, a badly formed code, and a code that is taken, with a message next to the field (test, browser check).
-- [ ] Inviting, sending again, expiry, and joining give the status in requirement 12 (test).
-- [ ] After a failed email, the stored invitations are unchanged (test).
-- [ ] The database never contains the token from the email (test).
-- [ ] The screens match Figma at 1024 px, and work at 390 px without scrolling sideways (browser check).
+- [x] The right password signs in, and a wrong password and an unknown email get the same answer (test).
+- [x] Sign-up is refused (test).
+- [x] The rate limit holds when each request has a different made-up `X-Forwarded-For` (test).
+- [x] After logging out, the old cookie no longer works (test).
+- [x] `pnpm admin:create` makes an account that can sign in, and refuses an existing email (test).
+- [x] A signed-out visitor and a user who is not a super admin get no company data from any page or action (tests for `src/server/companies/`, browser check for the pages).
+- [x] Creating a company refuses an empty name, a badly formed code, and a code that is taken, with a message next to the field (test, browser check).
+- [x] Inviting, sending again, expiry, and joining give the status in requirement 12 (test).
+- [x] After a failed email, the stored invitations are unchanged (test).
+- [x] The database never contains the token from the email (test).
+- [x] The screens match Figma at 1024 px, and work at 390 px without scrolling sideways (browser check).
 
 ## Edge cases
 

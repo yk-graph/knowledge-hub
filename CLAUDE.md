@@ -6,6 +6,7 @@ A web app where restaurant staff find the current, valid version of their store'
 
 - Install: `pnpm install`
 - Database (needs Docker): `pnpm db:up`, `pnpm db:down`, `pnpm db:migrate`, and `pnpm prisma <command>` for the Prisma CLI
+- First super admin: `pnpm admin:create` asks for a name, email, and password
 - Dev server: `pnpm dev` (port 4220, for the owner)
 - Server for browser checks: `pnpm start:check` (builds, then serves on port 4230)
 - Checks: `pnpm lint`, `pnpm typecheck`, `pnpm test` (needs the database), `pnpm build`
