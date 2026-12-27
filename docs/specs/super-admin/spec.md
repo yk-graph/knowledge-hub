@@ -20,10 +20,10 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ### Sign-in
 
-1. `/login` asks for email and password. On success it opens `/admin/companies`. Any failure shows the same message, whether the email exists or not.
+1. `/login` asks for email and password. On success it opens `/admin/companies`. Any failure shows the same message, whether the email exists or not. The form uses `method="post"`, so the password never ends up in the URL when it is sent before the page is ready.
 2. Nobody can sign up. Accounts are only created on the server.
 3. Repeated attempts are limited per client address. The address comes only from the header Cloudflare sets.
-4. "Log out" ends the session on the server and opens `/login`.
+4. "Log out" ends the session on the server and opens `/login`. Signing in and logging out load the next page in full, because the router keeps pages from before the session changed.
 5. `pnpm admin:create` creates a super admin from a name, an email, and a password typed twice without being shown. It refuses an email that already has an account. This is how the first super admin is made.
 
 ### Access
