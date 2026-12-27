@@ -1,15 +1,11 @@
 import { z } from 'zod'
 
+import { codeSchema } from './code'
 import { RESERVED_COMPANY_CODES } from './reserved-codes'
 
 export const companySchema = z.object({
   name: z.string().trim().min(1, 'missing').max(80, 'too_long'),
-  code: z
-    .string()
-    .trim()
-    .max(16, 'format')
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'format')
-    .refine((code) => !RESERVED_COMPANY_CODES.has(code), 'reserved'),
+  code: codeSchema(RESERVED_COMPANY_CODES),
 })
 
 export type CompanyInput = z.infer<typeof companySchema>
