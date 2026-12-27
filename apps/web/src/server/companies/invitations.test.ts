@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
+import { hashToken } from '../invitations/link'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
 import { MailError, sendMail, type Mail } from '../lib/mail'
 import type { SignedInUser } from '../users/session'
 import { getCompany } from './companies'
-import { hashToken, inviteOwner, resendOwnerInvitation } from './invitations'
+import { inviteOwner, resendOwnerInvitation } from './invitations'
 
 vi.mock('../lib/mail', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/mail')>()),
