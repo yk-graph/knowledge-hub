@@ -21,12 +21,15 @@ In `apps/web/src/`:
 
 Helpers in `lib/` that must never reach the browser import `server-only`, which makes the build fail if a Client Component uses them.
 
+A test sits next to the file it tests, with the same name, such as `invitations.ts` and `invitations.test.ts`. What several tests share is in `apps/web/test/`.
+
 ## Alternatives considered
 
-| Option                                  | Why not chosen                                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Next to the page that uses them         | Code that is not a component sits between the screens                                                  |
-| Session helper and actions in `server/` | They use Next.js for redirects and "not found", and `server/` stays free of it so the API can move out |
+| Option                                          | Why not chosen                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Next to the page that uses them                 | Code that is not a component sits between the screens                                                  |
+| Session helper and actions in `server/`         | They use Next.js for redirects and "not found", and `server/` stays free of it so the API can move out |
+| A separate folder that mirrors `src/` for tests | Every move has to be made twice, and a missing test is harder to notice                                |
 
 ## Consequences
 
