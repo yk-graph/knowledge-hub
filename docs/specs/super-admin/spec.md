@@ -2,7 +2,7 @@
 
 ## Background
 
-Everything starts with an invitation: a super admin creates a company and invites its owner, and the owner invites the rest. Nobody can sign in yet, so this feature also adds sign-in. The screens are in Figma, [06_SuperAdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-5), agreed on 2026-12-27.
+Everything starts with an invitation: a super admin creates a company and invites its owner, and the owner invites the rest. Nobody can sign in yet, so this feature also adds sign-in. The screens are in Figma, [06_AdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-5), agreed on 2026-12-27.
 
 ## Goals
 
