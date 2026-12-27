@@ -27,6 +27,10 @@ export const boundaries = {
       serverImportsFramework:
         'src/server/ must not import "{{source}}". Business rules stay free of React, Next.js, and screens.',
       prismaOutsideServer: 'Only src/server/ may import "{{source}}".',
+      codeInApp:
+        'src/app/ holds only .tsx files and the route handlers in api/. Put this in src/actions/, src/lib/, or src/server/.',
+      validationImports:
+        'src/validation/ must not import "{{source}}". It holds only rules about input, so the server and the browser can share them.',
       clientImportsServer: 'Client Components must not import "{{source}}" from src/server/.',
     },
   },
@@ -46,9 +50,15 @@ export const boundaries = {
       const report = (messageId) =>
         context.report({ node: node.source, messageId, data: { source } })
 
+      if (isInside(file, 'validation')) {
+        const isTest = file.endsWith('.test.ts')
+        const isAllowed = isInside(target, 'validation') || isPackage(source, ['zod'])
+        if (!isAllowed && !isTest) report('validationImports')
+        return
+      }
       if (inServer) {
         const isFramework = isPackage(source, ['react', 'react-dom', 'next'])
-        const isScreen = isInside(target, 'app') || isInside(target, 'components')
+        const isScreen = ['app', 'components', 'actions'].some((dir) => isInside(target, dir))
         if (isFramework || isScreen) report('serverImportsFramework')
         return
       }
@@ -57,6 +67,10 @@ export const boundaries = {
     }
 
     return {
+      Program(node) {
+        if (isInside(file, 'app') && !isInside(file, 'app/api') && !file.endsWith('.tsx'))
+          context.report({ node, messageId: 'codeInApp' })
+      },
       ImportDeclaration: check,
       ImportExpression: check,
       ExportNamedDeclaration: check,

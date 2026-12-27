@@ -8,6 +8,7 @@ flowchart LR
   browser -- uploads originals --> r2[(Cloudflare R2)]
   web --> db[(PostgreSQL on the Mac mini)]
   web --> r2
+  web -- invitations --> resend[Resend]
   web --> llm[LLM gateway on the Mac mini]
   web -- location of the video --> lambda[apps/video-compressor on AWS Lambda]
   lambda -- reads original, writes 720p --> r2
@@ -15,6 +16,7 @@ flowchart LR
 ```
 
 - `apps/web` holds the screens and the API in one Next.js app ([ADR 0001](adr/0001-web-and-api-in-one-app.md), [ADR 0003](adr/0003-next-js.md)).
+- Page addresses: public pages, `/admin` for super admins, `/manage/<company>/<store>` for owners and store managers, and `/<company>/<store>` for the knowledge of a store ([ADR 0009](adr/0009-page-addresses.md)).
 - `apps/video-compressor` compresses videos ([ADR 0002](adr/0002-video-compression-on-lambda.md)).
 - `apps/web` and PostgreSQL run on the Mac mini with Docker Compose ([ADR 0004](adr/0004-host-on-the-mac-mini.md)). When it is down, the whole app is down. Ports: [ports.md](ports.md).
 
@@ -25,6 +27,8 @@ flowchart LR
 - Tailwind CSS, shadcn/ui on Base UI (its default), and Lucide for the UI.
 - PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
 - Better Auth for sign-in, with email, password, and sessions in our own database ([ADR 0007](adr/0007-better-auth.md)).
+- Zod for the rules about input ([ADR 0011](adr/0011-zod.md)).
+- Resend for email, starting with invitations ([ADR 0008](adr/0008-resend.md)).
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
 - AI (chat, embeddings, transcription) through the owner's LLM gateway on a Mac mini, called over its API with a key. When only the gateway is down, everything except search and AI drafts keeps working.
