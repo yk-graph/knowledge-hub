@@ -31,7 +31,8 @@
     "pg": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "temporal-polyfill": "catalog:"
+    "temporal-polyfill": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "catalog:",
