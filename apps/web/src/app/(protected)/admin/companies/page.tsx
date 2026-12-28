@@ -5,12 +5,25 @@ import { NewCompanyDialog } from '@/components/admin/new-company-dialog'
 import { OwnerBadge } from '@/components/admin/owner-badge'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireSuperAdmin } from '@/lib/session'
-import { listCompanies, type CompanySummary } from '@/server/companies/companies'
+import { listCompanies, type CompanySummary, type Owner } from '@/server/companies/companies'
 
 export const instant = false
 
 const columns =
-  'grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-4 px-2 lg:grid-cols-[10rem_6.875rem_3.125rem_minmax(0,1fr)_5.625rem_1.25rem] lg:px-4'
+  'lg:grid lg:grid-cols-[10rem_6.875rem_3.125rem_minmax(0,1fr)_5.625rem_1.25rem] lg:gap-x-4 lg:px-4'
+
+const phoneDetail = (owner: Owner) => {
+  switch (owner.status) {
+    case 'not_invited':
+      return 'No owner · Not invited'
+    case 'invited':
+      return `${owner.email} · Invited`
+    case 'expired':
+      return `${owner.email} · Expired`
+    case 'joined':
+      return `${owner.email} · Joined`
+  }
+}
 
 function CompanyRow({ company }: { company: CompanySummary }) {
   const { code, name, storeCount, owner } = company
@@ -18,18 +31,23 @@ function CompanyRow({ company }: { company: CompanySummary }) {
     <li>
       <Link
         href={`/admin/companies/${code}`}
-        className={`${columns} min-h-16 border-b py-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset`}
+        className={`${columns} flex items-center gap-3 p-3 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset max-lg:rounded-md lg:min-h-16 lg:border-b lg:py-2`}
       >
-        <span className="truncate font-semibold">{name}</span>
-        <span className="hidden truncate text-sm text-muted-foreground lg:block">{code}</span>
-        <span className="hidden text-sm lg:block">{storeCount}</span>
-        <span className="row-start-2 truncate text-sm max-lg:text-muted-foreground lg:row-start-auto">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <span className="font-semibold max-lg:break-words lg:truncate">{name}</span>
+          <span className="text-sm break-words text-muted-foreground lg:hidden">
+            {phoneDetail(owner)}
+          </span>
+        </div>
+        <span className="truncate text-sm text-muted-foreground max-lg:hidden">{code}</span>
+        <span className="text-sm max-lg:hidden">{storeCount}</span>
+        <span className="truncate text-sm max-lg:hidden">
           {owner.status === 'not_invited' ? '—' : owner.email}
         </span>
-        <span className="max-lg:row-span-2 max-lg:row-start-1">
+        <span className="max-lg:hidden">
           <OwnerBadge status={owner.status} />
         </span>
-        <ChevronRight className="size-5 max-lg:row-span-2 max-lg:row-start-1" />
+        <ChevronRight className="size-5 shrink-0 max-lg:text-muted-foreground" />
       </Link>
     </li>
   )
@@ -67,7 +85,7 @@ export default async function CompaniesPage() {
       </div>
       <div>
         <div
-          className={`${columns} border-b pb-2 text-sm font-medium text-muted-foreground max-lg:hidden`}
+          className={`${columns} hidden border-b pb-2 text-sm font-medium text-muted-foreground`}
         >
           <span>Company</span>
           <span>Code</span>
