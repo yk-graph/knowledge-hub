@@ -1,10 +1,11 @@
 'use server'
 
+import { nameErrors } from '@/lib/name-errors'
 import { currentUser } from '@/lib/session'
 import { checkStore, createStore } from '@/server/stores/stores'
 import type { StoreInput } from '@/validation/store'
 
-const nameErrors = { missing: 'Enter the store name.', too_long: 'Use up to 80 characters.' }
+const storeNameErrors = { missing: 'Enter the store name.', ...nameErrors }
 
 const codeErrors = {
   format: () =>
@@ -33,7 +34,7 @@ const save =
     return {
       ok: false,
       errors: {
-        name: name && nameErrors[name],
+        name: name && storeNameErrors[name],
         code: code && codeErrors[code](store.code.trim()),
         timezone: timezone && 'Choose a time zone from the list.',
       },

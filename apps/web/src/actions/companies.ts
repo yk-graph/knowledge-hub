@@ -3,6 +3,7 @@
 import { refresh } from 'next/cache'
 import { redirect } from 'next/navigation'
 
+import { nameErrors } from '@/lib/name-errors'
 import { currentUser } from '@/lib/session'
 import { createCompany } from '@/server/companies/companies'
 import { inviteOwner, resendOwnerInvitation } from '@/server/companies/invitations'
@@ -13,7 +14,7 @@ const text = (form: FormData, name: string) => {
 }
 
 const companyErrors = {
-  name: { missing: 'Enter the company name.', too_long: 'Use up to 80 characters.' },
+  name: { missing: 'Enter the company name.', ...nameErrors },
   code: {
     format: 'Use lowercase letters, numbers, and single hyphens between them, up to 16 characters.',
     reserved: 'The app uses this word in its own addresses. Choose another code.',

@@ -14,10 +14,8 @@ test('trims the name and the code', () => {
   })
 })
 
-test('refuses an empty or a long name', () => {
-  expect(errorsFor({ name: ' ', code: 'cmarket' })).toEqual({ name: 'missing' })
-  expect(errorsFor({ name: 'a'.repeat(80), code: 'cmarket' })).toBeUndefined()
-  expect(errorsFor({ name: 'a'.repeat(81), code: 'cmarket' })).toEqual({ name: 'too_long' })
+test('refuses a name with two spaces in a row', () => {
+  expect(errorsFor({ name: 'Blenz  coffee', code: 'blenz-coffee' })).toEqual({ name: 'spaces' })
 })
 
 test.each(['', 'C-Market', 'c_market', '-market', 'c--market', 'a-code-of-17-char'])(
