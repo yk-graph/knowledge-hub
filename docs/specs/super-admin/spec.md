@@ -38,7 +38,7 @@ Everything starts with an invitation: a super admin creates a company and invite
    - Below 640 px, creating a company and inviting an owner fill the page under the top bar instead of opening a dialog.
    - Buttons under input fields are 48 px high. All others are 40 px high, with a touch area of 48 px.
 9. `/admin/companies` lists companies by name with code, number of stores, owner, and invitation status. Without companies it explains the first step.
-10. "New company" asks for a name and a code. The code follows the rules in [data-model.md](../../data-model.md#ids) and cannot be changed later. Words the app uses in its own addresses are refused ([ADR 0009](../../adr/0009-page-addresses.md)). After creating, the company's page opens.
+10. "New company" asks for a name and a code. The code is filled in from the name ([code from the name](../code-from-name/spec.md)). It follows the rules in [data-model.md](../../data-model.md#ids) and cannot be changed later. Words the app uses in its own addresses are refused ([ADR 0009](../../adr/0009-page-addresses.md)). After creating, the company's page opens.
 11. `/admin/companies/<code>` shows the owner, the invitation, and the stores.
 
 ### Invitations
