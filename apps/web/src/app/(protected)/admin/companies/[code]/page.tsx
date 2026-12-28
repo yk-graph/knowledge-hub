@@ -65,7 +65,7 @@ function OwnerCard({ owner, code }: { owner: Owner; code: string }) {
   )
 }
 
-export default async function CompanyPage({ params }: PageProps<'/admin/companies/[code]'>) {
+export default async function CompanyPage({ params }: { params: Promise<{ code: string }> }) {
   const user = await requireSuperAdmin()
   const company = await getCompany(user, (await params).code)
   if (!company) notFound()
