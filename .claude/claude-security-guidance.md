@@ -13,7 +13,7 @@ Several companies and stores share one database. The worst failure is a user see
 - Loads a record by ID and returns or changes it without checking that it belongs to an allowed store.
 - Adds a Server Action or route handler that does not check the session itself. A check in a layout, a page, or `src/proxy.ts` is not enough.
 - Makes anything public other than the service introduction page, sign-in, password reset, and accepting an invitation.
-- Checks a role only in the UI. Seeing the history, restoring a version, and managing categories and members need a store manager, owner, or super admin. Adding stores needs a super admin.
+- Checks a role only in the UI. Seeing the history, restoring a version, and managing categories and members need a store manager, owner, or super admin. Adding stores, and inviting or removing store managers, needs an owner or super admin.
 - Still gives access through a disabled membership.
 - Shows or changes a draft for anyone but the person who created it.
 - Shows who viewed which page to anyone but a super admin, or archived knowledge in an employee's search results.

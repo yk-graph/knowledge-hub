@@ -19,8 +19,21 @@ new RuleTester().run('boundaries', boundaries, {
       code: "'use client'; import { useState } from 'react'",
     },
     { ...inFile('server/knowledge/list.ts'), code: "import { parse } from 'nextish'" },
+    { ...inFile('app/api/auth/route.ts'), code: 'export const a = 1' },
+    { ...inFile('actions/a.ts'), code: "import { redirect } from 'next/navigation'" },
+    { ...inFile('validation/company.ts'), code: "import { z } from 'zod'" },
+    { ...inFile('validation/company.ts'), code: "import { a } from './reserved-codes'" },
+    { ...inFile('server/a.ts'), code: "import { a } from '../validation/company'" },
+    {
+      ...inFile('components/a.tsx'),
+      code: "'use client'; import { a } from '@/validation/company'",
+    },
   ],
   invalid: [
+    invalid('validation/a.ts', "import { db } from '../server/lib/db'", 'validationImports'),
+    invalid('validation/a.ts', "import { redirect } from 'next/navigation'", 'validationImports'),
+    invalid('app/(protected)/admin/session.ts', 'export const a = 1', 'codeInApp'),
+    invalid('server/lib/a.ts', "import { a } from '@/actions/a'", 'serverImportsFramework'),
     invalid('server/knowledge/list.ts', "import { cache } from 'react'", 'serverImportsFramework'),
     invalid(
       'server/lib/session.ts',

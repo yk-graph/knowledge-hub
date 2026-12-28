@@ -12,7 +12,7 @@ paths:
 
 ## Changing tables
 
-1. Edit `prisma/contract.prisma`.
+1. Edit the file for that area in `prisma/contract/`, such as `knowledge.prisma`. Shared parts are in `base.prisma`. A new `.prisma` file there is picked up without any setting.
 2. `pnpm prisma contract emit` writes `contract.json` and `contract.d.ts`. Never edit them by hand.
 3. `pnpm prisma migration plan --name <name>` writes a migration in `prisma/migrations/app/`. Read its SQL.
 4. After editing its `migration.ts`, run that file with `node` from `apps/web`, which rewrites `ops.json`. Never edit `ops.json` or `migration.json`.

@@ -1,0 +1,102 @@
+// use prisma-8
+enum OrganizationStatus {
+  @@type("pg/text@1")
+  active = "active"
+  suspended = "suspended"
+}
+
+model Company {
+  id          Int                @id @default(autoincrement())
+  code        String             @unique
+  name        String
+  status      OrganizationStatus @default(active)
+  suspendedAt DateTime?          @map("suspended_at")
+  +Timestamps
+
+  stores      Store[]
+  memberships Membership[]
+
+  @@check(expression: sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`, name: "companies_code_format")
+  @@map("companies")
+}
+
+model Store {
+  id          Int                @id @default(autoincrement())
+  companyId   Int                @map("company_id")
+  company     Company            @relation(fields: [companyId], references: [id])
+  code        String
+  name        String
+  status      OrganizationStatus @default(active)
+  timezone    String
+  +Timestamps
+
+  memberships Membership[]
+  categories  Category[]
+  items       KnowledgeItem[]
+
+  @@unique([id, companyId])
+  @@unique([companyId, code])
+  @@check(expression: sql`code ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND length(code) <= 16`, name: "stores_code_format")
+  @@map("stores")
+}
+
+enum MembershipRole {
+  @@type("pg/text@1")
+  owner = "owner"
+  manager = "manager"
+  employee = "employee"
+}
+
+enum MembershipStatus {
+  @@type("pg/text@1")
+  active = "active"
+  disabled = "disabled"
+}
+
+model Membership {
+  id        String           @id @onCreate(uuid(7))
+  userId    String           @map("user_id")
+  user      User             @relation(fields: [userId], references: [id])
+  companyId Int              @map("company_id")
+  company   Company          @relation(fields: [companyId], references: [id])
+  storeId   Int?             @map("store_id")
+  store     Store?           @relation(fields: [storeId, companyId], references: [id, companyId])
+  role      MembershipRole
+  status    MembershipStatus @default(active)
+  endedAt   DateTime?        @map("ended_at")
+  +Timestamps
+
+  @@unique([userId, storeId])
+  @@index([userId, companyId], unique: true, where: sql`store_id IS NULL`, name: "memberships_one_owner")
+  @@check(expression: sql`(role = 'owner') = (store_id IS NULL)`, name: "memberships_owner_has_no_store")
+  @@map("memberships")
+}
+
+enum InvitationRole {
+  @@type("pg/text@1")
+  super_admin = "super_admin"
+  owner = "owner"
+  manager = "manager"
+  employee = "employee"
+}
+
+model Invitation {
+  id         String         @id @onCreate(uuid(7))
+  email      String
+  companyId  Int?           @map("company_id")
+  company    Company?       @relation(fields: [companyId], references: [id])
+  storeId    Int?           @map("store_id")
+  store      Store?         @relation(fields: [storeId, companyId], references: [id, companyId])
+  role       InvitationRole
+  invitedBy  String         @map("invited_by")
+  inviter    User           @relation(fields: [invitedBy], references: [id])
+  tokenHash  String         @unique @map("token_hash")
+  expiresAt  DateTime       @map("expires_at")
+  acceptedAt DateTime?      @map("accepted_at")
+  +Timestamps
+
+  @@index([email])
+  @@check(expression: sql`(role = 'super_admin') = (company_id IS NULL)`, name: "invitations_super_admin_has_no_company")
+  @@check(expression: sql`(role IN ('super_admin', 'owner')) = (store_id IS NULL)`, name: "invitations_store_matches_role")
+  @@map("invitations")
+}
