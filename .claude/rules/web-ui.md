@@ -13,4 +13,4 @@ paths:
 - Employee screens are designed for a phone browser first. Size full-height layouts to the visible area without the address bar (`dvh`), not `vh`.
 - Manager and owner screens must work on phone, tablet, and laptop.
 - The UI is in English. Keep UI text easy to extract, because more languages come in phase 2: no sentences assembled from fragments.
-- Knowledge text allows headings H1 to H3 only. Media belongs to an H2 section, never to the whole knowledge item.
+- Knowledge has only two heading levels: H1 for the title and H2 for a section. Media belongs to an H2 section, never to the whole knowledge item.

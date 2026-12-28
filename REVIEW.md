@@ -16,7 +16,7 @@ Style, naming, and refactoring suggestions are Nit at most.
 - New endpoints and server actions have a test that a user from another store is refused.
 
 - `src/server/` in `apps/web` imports nothing from the UI or the framework.
-- An original video is deleted only after compression, and transcription where there is one, have finished.
+- An original video is deleted only after compression has finished.
 
 ## Do not report
 

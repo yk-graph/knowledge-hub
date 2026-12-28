@@ -31,6 +31,7 @@ flowchart LR
 - Resend for email, starting with invitations ([ADR 0008](adr/0008-resend.md)).
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
+- Questions by voice use the browser's Web Speech API. Voice recordings for creating knowledge use Whisper on the LLM gateway.
 - AI (chat, embeddings, transcription) through the owner's LLM gateway on a Mac mini, called over its API with a key. When only the gateway is down, everything except search and AI drafts keeps working.
 
 ## Open
@@ -43,7 +44,8 @@ Record each decision with `/write-adr`, then move it out of this list.
 ## To do before building on it
 
 - Video compression trial with real videos: does Mediabunny work on Lambda, how long does one video take, and does it fit the free tier.
-- Transcription trial with videos recorded in a noisy kitchen.
+- Transcription trial with voice recordings of up to 1 minute, made in a noisy kitchen.
+- Trial of reading text in photos of paper manuals, notices, and handwritten notes with the LLM gateway's model.
 - Voice input trial on a real iPhone and Android phone, in a noisy kitchen and in each language, including the translation to English.
 - Search threshold trial with real knowledge and 20 to 30 likely questions.
 - Time how long rewriting with AI takes on the Mac mini.

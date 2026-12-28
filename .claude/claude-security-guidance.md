@@ -15,11 +15,12 @@ Several companies and stores share one database. The worst failure is a user see
 - Makes anything public other than the service introduction page, sign-in, password reset, and accepting an invitation.
 - Checks a role only in the UI. Seeing the history, restoring a version, and managing categories and members need a store manager, owner, or super admin. Adding stores, and inviting or removing store managers, needs an owner or super admin.
 - Still gives access through a disabled membership.
+- Shows or changes a draft for anyone but the person who created it.
 - Shows who viewed which page to anyone but a super admin, or archived knowledge in an employee's search results.
 - Lets the video compressor's report endpoint work without checking its shared secret.
 - Issues an R2 upload URL without checking that the user may post to the store, with a key chosen by the client, or with a long expiry.
 - Sends the LLM gateway key, or R2 or AWS keys, to the browser or the logs.
 - Logs passwords, session tokens, reset tokens, or request bodies that contain them.
-- Renders knowledge text, transcripts, or AI output as HTML without sanitizing it.
+- Renders knowledge text, text read from voice or photos, or AI output as HTML without sanitizing it.
 - Builds SQL from strings, including `$queryRawUnsafe` and `$executeRawUnsafe`. Search and list filters are the likely places.
 - Adds an endpoint or Server Action for store data without a test that a user from another store is refused.

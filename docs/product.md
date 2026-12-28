@@ -20,7 +20,7 @@ One person has one account with a membership per store (one per company for owne
 ## Rules
 
 - **Knowledge**: the only content type. No guides or collections, and no links between items; a button searches for related knowledge instead. Every item belongs to one store.
-- **Format**: Markdown with a fixed structure. H1 is the title, each H2 is one step or task stored as its own section, H3 is detail inside an H2. Photos and videos attach to an H2.
+- **Format**: Markdown with a fixed structure. H1 is the title, and each H2 is one step or task stored as its own section. There are no smaller headings: a section that gets long is split in two. Photos and videos attach to an H2.
 - **One valid version**: each item has exactly one valid version, and that version alone explains everything. Changing one section still produces a complete new version, and the old one is archived.
 - **Editing**: anyone in the store edits knowledge section by section, and can add or delete a section. Saving takes effect at once as a new version. There is no review or approval, because it is too much work for a busy manager. Editing does not use AI: text, photos, and videos are saved as entered, in separate fields, without Markdown symbols. Managers are not notified in the MVP. There is no start date.
 - **Two people editing at once**: on saving, the app compares the version the edit started from with the valid one. Changes to different sections are merged without asking. If the same section was changed or deleted, the later save is refused. The app says who changed it and when, asks the person to check with their manager, and offers a button that copies their text.
@@ -29,8 +29,9 @@ One person has one account with a membership per store (one per company for owne
 - **Categories**: each item has exactly one. Every store has an Uncategorized category that cannot be renamed or deleted, and items of a deleted category move there. New stores start with Uncategorized, Bar, Cashier, Kitchen, Bakery, Dishwashing, Cleaning, and Swing.
 - **Archive**: clearly marked, reachable from bookmarks, never in employees' search results.
 - **Search**: two ways, Ask first and Browse second. See [Finding knowledge](#finding-knowledge).
-- **Input of new knowledge**: video, voice, or text. AI drafts the text and the author checks it before saving. Voice recordings are deleted once the text exists.
-- **Media**: videos up to 2 minutes, compressed to 720p, stored with photos in Cloudflare R2. The author sees "processing" until compression is done.
+- **Creating**: anyone in the store creates knowledge from voice, photos, or text, with none of the three ahead of the others. AI drafts the text in English, whatever language is spoken or written on the paper, and the author checks it before publishing. Voice recordings are turned into text with Whisper and deleted once the text exists. Photos are read for the text in them, such as a paper manual, a notice, or a handwritten note, up to 5 at a time. Photos of things or work are not a way to start, but can be attached to a section. Neither are videos: they are attached to a section later.
+- **Drafts**: a new item can be saved as a draft and published later. Editing existing knowledge has no drafts. Only the person who created a draft can see it. A version is `draft`, `active`, or `archived`.
+- **Media**: videos and voice recordings are up to 1 minute, everywhere. Videos are compressed to 720p with their sound, and stored with photos in Cloudflare R2. The author sees "processing" until compression is done. Videos are not transcribed in the MVP. A weekly job deletes photos and videos that nothing uses.
 - **View counts**: visible to anyone who can see the item, counted by the app's own records. Views by super admins are left out of usage numbers.
 - **Access logs**: who viewed which page and when, and daily totals per page, for super admins only. A day follows the store's local time. Everything is kept in the MVP, with no way to delete it. Google Analytics is not used after sign-in.
 - **Sign-in**: email and password only in the MVP, with stateful sessions. Only the service introduction page is public.
@@ -40,7 +41,7 @@ One person has one account with a membership per store (one per company for owne
 
 ### Ask
 
-- A question in everyday words, by voice or text, returns matching knowledge with RAG search. It searches registered text only, not raw transcripts.
+- A question in everyday words, by voice or text, returns matching knowledge with RAG search. It searches registered text only.
 - Voice: choose English, Korean, Japanese, or Spanish (English by default), speak, and see the text appear live through the browser's Web Speech API. The text can be edited, or rewritten with AI and undone. The chosen language is remembered in a cookie set by the server, for about a year. On phones without the Web Speech API, the microphone is hidden.
 - A question in another language is translated to English when searching, without a separate button, and the original is shown under it. Results stay in English.
 - Results are split by similarity. At or above threshold A they are "results", with a count. From B up to A they are listed below as "Might be related". Below B they are not shown. The thresholds are settings, because they will be tuned.
@@ -62,11 +63,13 @@ The header shows the current store. People with several stores switch there.
 
 ## MVP scope
 
-The MVP also includes password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: a button to confirm having read knowledge, undo right after saving, reminders, native apps, OAuth sign-in, and copying knowledge between stores.
+The MVP also includes password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: a button to confirm having read knowledge, transcribing videos, undo right after saving, reminders, native apps, OAuth sign-in, and copying knowledge between stores.
 
 ## Open
 
-- The screen for creating knowledge: authors never write Markdown, and AI and the input screen shape it (proposal). How to add an H3 there and when editing.
+- The screen for creating knowledge: authors never write Markdown, and AI and the input screen shape it (proposal). Whether the LLM gateway's model can read text in photos is not tested yet.
+- Drafts: they are stored only when the author saves (proposal).
+- What the weekly job counts as unused: it leaves alone files less than a day old, and files attached to a saved draft or an old version (proposals).
 - How long access logs are kept, and whether people are unlinked from old logs. To be decided within about a year of the launch.
 - The values of the similarity thresholds A and B. They are set after a trial with real knowledge and questions.
 
