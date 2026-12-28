@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
-import { cookieOf, newAddress, post, signIn } from '../../../test/sign-in'
+import { cookieOf, newAddress, post, signIn } from '../../../utils/tests/sign-in'
 import { db } from '../lib/db'
 import { createSuperAdmin } from './create-super-admin'
 import { getSignedInUser } from './session'
