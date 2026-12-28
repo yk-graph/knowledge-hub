@@ -12,7 +12,9 @@ const emptyClassName = 'rounded-lg border bg-card p-4 text-sm text-muted-foregro
 
 export default async function MembersPage({
   params,
-}: PageProps<'/manage/[company]/[store]/members'>) {
+}: {
+  params: Promise<{ company: string; store: string }>
+}) {
   const codes = await params
   const { user, company, store } = await requireStore(codes.company, codes.store)
   const members = await listMembers(user, company.code, store.code)

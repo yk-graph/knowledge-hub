@@ -39,7 +39,7 @@ const textsFor = ({ role, companyName, storeName, hasAccount }: OpenInvitation) 
   }
 }
 
-export default async function InvitationPage({ params }: PageProps<'/invitations/[token]'>) {
+export default async function InvitationPage({ params }: { params: Promise<{ token: string }> }) {
   await connection()
   const { token } = await params
   const invitation = await findInvitation(token)

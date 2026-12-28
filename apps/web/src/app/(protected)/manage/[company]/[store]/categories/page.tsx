@@ -9,7 +9,9 @@ export const instant = false
 
 export default async function CategoriesPage({
   params,
-}: PageProps<'/manage/[company]/[store]/categories'>) {
+}: {
+  params: Promise<{ company: string; store: string }>
+}) {
   const codes = await params
   const { user, company, store } = await requireStore(codes.company, codes.store)
   const categories = await listCategories(user, company.code, store.code)

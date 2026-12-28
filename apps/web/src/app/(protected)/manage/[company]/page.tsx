@@ -57,7 +57,7 @@ function StoreRow({ company, store }: { company: string; store: StoreSummary }) 
   )
 }
 
-export default async function StoresPage({ params }: PageProps<'/manage/[company]'>) {
+export default async function StoresPage({ params }: { params: Promise<{ company: string }> }) {
   const { user, company } = await requireCompany((await params).company)
   const result = await listStores(user, company.code)
   if (!result) notFound()

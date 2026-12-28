@@ -8,7 +8,13 @@ export const instant = false
 
 export const metadata: Metadata = { title: 'Manage | KnowledgeHub' }
 
-export default async function ManageLayout({ children, params }: LayoutProps<'/manage/[company]'>) {
+export default async function ManageLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Promise<{ company: string }>
+}) {
   const { company } = await requireCompany((await params).company)
   const menu = { code: company.code, name: company.name }
 

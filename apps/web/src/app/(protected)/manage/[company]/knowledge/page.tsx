@@ -5,7 +5,7 @@ import { requireCompany } from '@/lib/session'
 
 export const instant = false
 
-export default async function KnowledgePage({ params }: PageProps<'/manage/[company]/knowledge'>) {
+export default async function KnowledgePage({ params }: { params: Promise<{ company: string }> }) {
   await requireCompany((await params).company)
   return (
     <ComingSoon

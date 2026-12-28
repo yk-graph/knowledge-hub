@@ -10,7 +10,10 @@ export const instant = false
 export default async function StoreLayout({
   children,
   params,
-}: LayoutProps<'/manage/[company]/[store]'>) {
+}: {
+  children: React.ReactNode
+  params: Promise<{ company: string; store: string }>
+}) {
   const codes = await params
   const { company, store } = await requireStore(codes.company, codes.store)
 
