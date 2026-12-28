@@ -1,40 +1,26 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
+import { newCompany, newUser } from '../../../utils/tests/company'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
 import type { SignedInUser } from '../users/session'
 import { createCompany, getCompany, listCompanies } from './companies'
 
-const { User, Company, Store, Membership } = db.orm.public
+const { Company, Store } = db.orm.public
 
 let superAdmin: SignedInUser
 let owner: SignedInUser
-let companyNumber = 0
-
-const newCompany = async () => {
-  const code = `company-${++companyNumber}`
-  expect(await createCompany(superAdmin, { name: `Company ${companyNumber}`, code })).toEqual({
-    ok: true,
-    code,
-  })
-  const { id } = (await Company.where({ code }).first())!
-  return { id, code }
-}
 
 beforeAll(async () => {
-  const create = async (name: string, isSuperAdmin: boolean) => {
-    const user = await User.create({ name, email: `${name}@companies.example`, isSuperAdmin })
-    return { id: user.id, name, email: user.email, isSuperAdmin }
-  }
-  superAdmin = await create('admin', true)
-  owner = await create('owner', false)
+  superAdmin = await newUser('admin', true)
+  owner = await newUser('owner')
 })
 
 afterAll(() => db.close())
 
 test('refuses signed-out visitors and users who are not super admins, even an owner', async () => {
-  const { id, code } = await newCompany()
-  await Membership.create({ userId: owner.id, companyId: id, role: 'owner' })
+  const { code, join } = await newCompany('owners-refused')
+  await join(owner, 'owner')
 
   for (const user of [null, owner]) {
     await expect(listCompanies(user)).rejects.toThrow(ForbiddenError)
@@ -44,8 +30,20 @@ test('refuses signed-out visitors and users who are not super admins, even an ow
   expect(await Company.where({ code: 'new' }).first()).toBeNull()
 })
 
+test('creates a company without stores or an owner', async () => {
+  expect(await createCompany(superAdmin, { name: 'Created', code: 'created' })).toEqual({
+    ok: true,
+    code: 'created',
+  })
+  expect(await getCompany(superAdmin, 'created')).toMatchObject({
+    name: 'Created',
+    owner: { status: 'not_invited' },
+    stores: [],
+  })
+})
+
 test('lists companies by name with their stores and owners', async () => {
-  const { id, code } = await newCompany()
+  const { id, code } = await newCompany('two-stores')
   const store = { companyId: id, timezone: 'America/Vancouver' }
   await Store.create({ ...store, code: 'main-st', name: 'Main Street' })
   await Store.create({ ...store, code: 'downtown', name: 'Downtown' })
@@ -78,7 +76,7 @@ test('refuses a code the app uses in its own addresses', async () => {
 })
 
 test('refuses an empty name and a code that is taken', async () => {
-  const { code } = await newCompany()
+  const { code } = await newCompany('taken')
 
   expect(await createCompany(superAdmin, { name: ' ', code: 'valid' })).toEqual({
     ok: false,
