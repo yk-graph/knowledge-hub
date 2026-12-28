@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { toast } from '@/components/ui/toast'
-import { codeFromName } from '@/lib/store-code'
+import { withName } from '@/lib/code-from-name'
 import { timeZoneTexts } from '@/lib/time-zones'
 import { STORE_TIME_ZONES } from '@/validation/store'
 
@@ -29,7 +29,6 @@ const emptyStore = { name: '', code: '', timezone: STORE_TIME_ZONES[0] as string
 function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => void }) {
   const router = useRouter()
   const [store, setStore] = useState(emptyStore)
-  const [codeEdited, setCodeEdited] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [errors, setErrors] = useState<Errors>({})
   const [pending, startTransition] = useTransition()
@@ -90,13 +89,7 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           <Input
             id="store-name"
             value={store.name}
-            onChange={({ target }) =>
-              setStore({
-                ...store,
-                name: target.value,
-                code: codeEdited ? store.code : codeFromName(target.value),
-              })
-            }
+            onChange={({ target }) => setStore(withName(store, target.value))}
             autoComplete="off"
             aria-invalid={Boolean(errors.name)}
             aria-describedby="store-name-error"
@@ -108,10 +101,7 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           <Input
             id="store-code"
             value={store.code}
-            onChange={({ target }) => {
-              setCodeEdited(target.value !== '')
-              setStore({ ...store, code: target.value })
-            }}
+            onChange={({ target }) => setStore({ ...store, code: target.value })}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
