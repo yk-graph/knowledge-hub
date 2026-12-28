@@ -66,7 +66,7 @@ export function InviteOwnerDialog({ code }: { code: string }) {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button />}>Invite owner</DialogTrigger>
+      <DialogTrigger render={<Button size="lg" />}>Invite owner</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Invite owner</DialogTitle>
@@ -98,7 +98,7 @@ export function ResendInviteButton({ code, expired }: { code: string; expired: b
     })
 
   return (
-    <Button variant={expired ? 'default' : 'outline'} disabled={pending} onClick={resend}>
+    <Button size="lg" variant={expired ? 'default' : 'outline'} disabled={pending} onClick={resend}>
       Resend invite
     </Button>
   )

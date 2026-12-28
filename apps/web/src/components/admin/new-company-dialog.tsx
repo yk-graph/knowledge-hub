@@ -69,7 +69,7 @@ function NewCompanyForm() {
 export function NewCompanyDialog({ first = false }: { first?: boolean }) {
   return (
     <Dialog>
-      <DialogTrigger render={<Button className={first ? 'w-full' : undefined} />}>
+      <DialogTrigger render={<Button size="lg" className={first ? 'w-full' : undefined} />}>
         {!first && <Plus />}
         New company
       </DialogTrigger>
