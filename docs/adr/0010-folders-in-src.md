@@ -22,7 +22,7 @@ In `apps/web/src/`:
 
 Helpers in `lib/` that must never reach the browser import `server-only`, which makes the build fail if a Client Component uses them.
 
-A test sits next to the file it tests, with the same name, such as `invitations.ts` and `invitations.test.ts`. What several tests share is in `apps/web/test/`.
+A test sits next to the file it tests, with the same name, such as `invitations.ts` and `invitations.test.ts`. What several tests share is in `apps/web/test/`, and functions that create test data are in its `factories/` folder.
 
 ## Alternatives considered
 
