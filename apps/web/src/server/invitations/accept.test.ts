@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
-import { endLink, newCompany, newUser } from '../../../test/company'
+import { endLink, newCompany, newUser } from '../../../test/factories/company'
 import { signIn } from '../../../test/sign-in'
 import { db } from '../lib/db'
 import { acceptInvitation, createInvitedAccount, findInvitation } from './accept'

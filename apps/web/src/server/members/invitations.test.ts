@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
-import { endLink, newCompany } from '../../../test/company'
+import { endLink, newCompany } from '../../../test/factories/company'
 import { hashToken } from '../invitations/link'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
