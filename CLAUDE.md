@@ -34,6 +34,7 @@ Do not decide the items under "Open" in docs/product.md and docs/architecture.md
 
 - For browser checks, start your own server on port 4230 with `pnpm start:check`, never on the owner's dev port 4220 (docs/ports.md).
 - Write everything in the repository in English: code, docs, commit messages, pull requests. Talk to the owner in Japanese.
+- Write the props of pages and layouts as plain types, such as `{ params: Promise<{ company: string }> }`. Do not use the global `PageProps` and `LayoutProps` of Next.js, because nothing in the file shows where they come from.
 - Say "knowledge", never "manual". The app was called KnowledgeShare before; Figma file names still use it.
 - Do not write code comments, not even to explain why. Put reasons in the spec or an ADR. The only exceptions are directives that tools read, and a trap that someone would otherwise break.
 - Branches: `<type>/<name>` (`feature`, `bugfix`, `chore`, `docs`, `refactor`, `test`) from `develop`, with pull requests to `develop`. Merging `develop` into `main` deploys to production, and only the owner does it.
