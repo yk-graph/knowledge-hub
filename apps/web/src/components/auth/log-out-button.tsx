@@ -5,7 +5,7 @@ import { logOut } from '@/lib/log-out'
 
 export function LogOutButton() {
   return (
-    <Button variant="outline" onClick={logOut}>
+    <Button variant="outline" size="lg" onClick={logOut}>
       Log out
     </Button>
   )

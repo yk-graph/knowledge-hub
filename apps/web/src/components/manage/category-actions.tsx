@@ -13,7 +13,7 @@ type Category = { id: string; name: string; itemCount: number }
 export function AddCategoryDialog({ place }: { place: Place }) {
   return (
     <TextDialog
-      trigger={<Button />}
+      trigger={<Button size="lg" />}
       triggerLabel={
         <>
           <Plus />
