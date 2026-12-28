@@ -7,7 +7,7 @@ const badges = {
   joined: { label: 'Joined', variant: 'secondary' },
 } as const
 
-export function OwnerBadge({ status }: { status: keyof typeof badges }) {
+export function InvitationBadge({ status }: { status: keyof typeof badges }) {
   const { label, variant } = badges[status]
   return <Badge variant={variant}>{label}</Badge>
 }

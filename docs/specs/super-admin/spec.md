@@ -11,7 +11,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ## Non-goals
 
-- The page where an invited owner sets a password. It comes next. Until then, the link in the email leads to a page that does not exist, so no real owner is invited.
+- The page where an invited owner sets a password. It is part of the [management pages](../manage/spec.md).
 - Password reset, adding super admins on the screen, and the access log. Activity and Admins only say "Coming soon".
 - Suspending, renaming, or deleting a company, and adding stores.
 - Changing the email of an invitation that was sent to the wrong address.
@@ -20,7 +20,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ### Sign-in
 
-1. `/login` asks for email and password. On success it opens `/admin/companies`. Any failure shows the same message, whether the email exists or not. The form uses `method="post"`, so the password never ends up in the URL when it is sent before the page is ready.
+1. `/login` asks for email and password. On success it opens `/home`, which sends a super admin to `/admin/companies`. Any failure shows the same message, whether the email exists or not. The form uses `method="post"`, so the password never ends up in the URL when it is sent before the page is ready.
 2. Nobody can sign up. Accounts are only created on the server.
 3. Repeated attempts are limited per client address. The address comes only from the header Cloudflare sets.
 4. "Log out" ends the session on the server and opens `/login`. Signing in and logging out load the next page in full, because the router keeps pages from before the session changed.
@@ -69,7 +69,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 - Two companies are created with the same code at the same moment: the database refuses the second, and the form says the code is taken.
 - The email is typed with capitals or spaces around it: it is stored in lower case without them.
-- The invited person already has an account, for example as owner of another company: the invitation is sent as usual. Joining is part of the next feature.
+- The invited person already has an account, for example as owner of another company: the invitation is sent as usual, and they join with their password.
 - An owner's membership is disabled: the company has no active owner, so a new one can be invited.
 
 ## Open questions

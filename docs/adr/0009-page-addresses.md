@@ -34,5 +34,6 @@ Addresses follow what a page is for, not the role of the person who opens it.
 ## Consequences
 
 - A company code must not be a word the app uses as the first part of an address. `createCompany` refuses the ones in `apps/web/src/validation/reserved-codes.ts`, and a test fails when a new top-level page is missing there. Because codes never change, words for likely future pages are reserved too.
-- The same conflict exists for store codes under `/manage/<company>/`. Decide how to avoid it before adding a page there that is not a store.
+- The same conflict exists for store codes under `/manage/<company>/`. It is avoided in the same way: adding a store refuses the words in `RESERVED_STORE_CODES`, the form says so, and a test fails when a new page there is missing. Decided on 2026-12-27, after this ADR was written.
+- `/home` is not in the table. It has no content of its own for people who manage something: it sends each person to the right first page after logging in.
 - Neither the address nor the folder decides access. The server checks the membership for the company and store on every page and action.
