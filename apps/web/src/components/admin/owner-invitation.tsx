@@ -3,17 +3,9 @@
 import { useState, useTransition } from 'react'
 
 import { inviteOwnerAction, resendOwnerInvitationAction } from '@/actions/companies'
+import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
+import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -38,7 +30,7 @@ function InviteOwnerForm({ code, onSent }: { code: string; onSent: (email: strin
   }
 
   return (
-    <form method="post" onSubmit={send} noValidate className="flex flex-col gap-6">
+    <form method="post" onSubmit={send} noValidate className="flex flex-col gap-5 sm:gap-6">
       <Field>
         <Label htmlFor="owner-email">Owner’s email</Label>
         <Input
@@ -51,12 +43,12 @@ function InviteOwnerForm({ code, onSent }: { code: string; onSent: (email: strin
         />
         <FieldError id="owner-email-error">{error}</FieldError>
       </Field>
-      <DialogFooter>
+      <PageDialogFooter>
         <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
         <Button type="submit" disabled={pending}>
           Send invite
         </Button>
-      </DialogFooter>
+      </PageDialogFooter>
     </form>
   )
 }
@@ -67,14 +59,10 @@ export function InviteOwnerDialog({ code }: { code: string }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size="lg" />}>Invite owner</DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Invite owner</DialogTitle>
-          <DialogDescription>
-            We email a link to the owner. They open it, set a password, and add the stores. The link
-            works for 7 days.
-          </DialogDescription>
-        </DialogHeader>
+      <PageDialogContent
+        title="Invite owner"
+        description="We email a link to the owner. They open it, set a password, and add the stores. The link works for 7 days."
+      >
         <InviteOwnerForm
           code={code}
           onSent={(email) => {
@@ -82,7 +70,7 @@ export function InviteOwnerDialog({ code }: { code: string }) {
             showSent(email)
           }}
         />
-      </DialogContent>
+      </PageDialogContent>
     </Dialog>
   )
 }

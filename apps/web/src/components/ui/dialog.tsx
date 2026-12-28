@@ -28,10 +28,14 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
   )
 }
 
-function DialogContent({ className, ...props }: DialogPrimitive.Popup.Props) {
+function DialogContent({
+  className,
+  overlayClassName,
+  ...props
+}: DialogPrimitive.Popup.Props & { overlayClassName?: string }) {
   return (
     <DialogPrimitive.Portal>
-      <DialogOverlay />
+      <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
