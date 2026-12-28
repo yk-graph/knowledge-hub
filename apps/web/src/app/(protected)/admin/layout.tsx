@@ -8,7 +8,7 @@ export const instant = false
 
 export const metadata: Metadata = { title: 'Super admin | KnowledgeHub' }
 
-export default async function AdminLayout({ children }: LayoutProps<'/admin'>) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireSuperAdmin()
 
   return (

@@ -50,7 +50,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
         title="This link does not work"
         description="It has expired, or a newer invitation was sent. Ask the person who invited you to send it again."
       >
-        <Button variant="outline" nativeButton={false} render={<Link href="/login" />}>
+        <Button variant="outline" size="lg" nativeButton={false} render={<Link href="/login" />}>
           Go to log in
         </Button>
       </AuthPage>

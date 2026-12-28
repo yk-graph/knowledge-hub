@@ -72,10 +72,10 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           {`It is used in page addresses and in the number of each knowledge, like ${company}_${store.code}_0001.`}
         </p>
         <PageDialogFooter>
-          <Button variant="outline" onClick={() => setConfirming(false)}>
+          <Button variant="outline" size="lg" onClick={() => setConfirming(false)}>
             Back
           </Button>
-          <Button disabled={pending} onClick={add}>
+          <Button size="lg" disabled={pending} onClick={add}>
             Add store
           </Button>
         </PageDialogFooter>
@@ -166,7 +166,7 @@ export function AddStoreDialog({ company, first = false }: { company: string; fi
 
   return (
     <Dialog open={open} onOpenChange={change}>
-      <DialogTrigger render={<Button className={first ? 'w-full' : undefined} />}>
+      <DialogTrigger render={<Button size="lg" className={first ? 'w-full' : undefined} />}>
         {!first && <Plus />}
         Add a store
       </DialogTrigger>

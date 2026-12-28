@@ -1,7 +1,9 @@
+import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 
 import { StoreTabs } from '@/components/manage/store-tabs'
+import { buttonVariants } from '@/components/ui/button'
 import { requireStore } from '@/lib/session'
 import { timeZoneDetail } from '@/lib/time-zones'
 
@@ -21,9 +23,12 @@ export default async function StoreLayout({
     <>
       <Link
         href={`/manage/${company.code}`}
-        className="flex h-12 items-center gap-2 self-start rounded-md pr-4 text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
+        className={cn(
+          buttonVariants({ variant: 'link', size: 'lg' }),
+          'self-start has-[>svg]:pl-0',
+        )}
       >
-        <ChevronLeft className="size-5" />
+        <ChevronLeft />
         Stores
       </Link>
       <div className="flex flex-col gap-1">

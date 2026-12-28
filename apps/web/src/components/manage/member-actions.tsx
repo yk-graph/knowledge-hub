@@ -26,7 +26,7 @@ export function InviteDialog({
 }) {
   return (
     <TextDialog
-      trigger={<Button variant={primary ? 'default' : 'outline'} />}
+      trigger={<Button size="lg" variant={primary ? 'default' : 'outline'} />}
       triggerLabel={
         <>
           <Plus />

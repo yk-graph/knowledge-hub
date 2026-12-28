@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Find the current version of your store's knowledge, and improve it together.",
 }
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${figtree.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>

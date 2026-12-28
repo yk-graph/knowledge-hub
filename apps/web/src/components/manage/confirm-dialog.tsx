@@ -49,8 +49,8 @@ export function ConfirmDialog({
       <PageDialogContent title={title} description={description}>
         <FieldError>{error}</FieldError>
         <PageDialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-          <Button variant="destructive" disabled={pending} onClick={confirm}>
+          <DialogClose render={<Button variant="outline" size="lg" />}>Cancel</DialogClose>
+          <Button variant="destructive" size="lg" disabled={pending} onClick={confirm}>
             {label}
           </Button>
         </PageDialogFooter>
