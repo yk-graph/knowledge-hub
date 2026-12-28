@@ -2,7 +2,7 @@ import { Building2, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 
 import { NewCompanyDialog } from '@/components/admin/new-company-dialog'
-import { OwnerBadge } from '@/components/admin/owner-badge'
+import { InvitationBadge } from '@/components/invitation-badge'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireSuperAdmin } from '@/lib/session'
 import { listCompanies, type CompanySummary } from '@/server/companies/companies'
@@ -27,7 +27,7 @@ function CompanyRow({ company }: { company: CompanySummary }) {
           {owner.status === 'not_invited' ? '—' : owner.email}
         </span>
         <span className="max-lg:row-span-2 max-lg:row-start-1">
-          <OwnerBadge status={owner.status} />
+          <InvitationBadge status={owner.status} />
         </span>
         <ChevronRight className="size-5 max-lg:row-span-2 max-lg:row-start-1" />
       </Link>

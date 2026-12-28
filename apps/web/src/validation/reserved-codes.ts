@@ -5,6 +5,7 @@ export const RESERVED_COMPANY_CODES: ReadonlySet<string> = new Set([
   'api',
   'contact',
   'help',
+  'home',
   'invitations',
   'login',
   'logout',
@@ -16,4 +17,24 @@ export const RESERVED_COMPANY_CODES: ReadonlySet<string> = new Set([
   'settings',
   'signup',
   'terms',
+])
+
+export const RESERVED_STORE_CODES: ReadonlySet<string> = new Set([
+  'account',
+  'activity',
+  'admin',
+  'api',
+  'billing',
+  'bookmarks',
+  'categories',
+  'help',
+  'invitations',
+  'knowledge',
+  'manage',
+  'members',
+  'new',
+  'profile',
+  'search',
+  'settings',
+  'stores',
 ])

@@ -21,7 +21,7 @@ A web app where restaurant staff find the current, valid version of their store'
   - `components/` and `lib/`: components, and small helpers for the screens.
   - `server/`: business rules and database access, without Next.js or React.
   - `validation/`: rules about input as Zod schemas, and nothing else ([ADR 0011](docs/adr/0011-zod.md)).
-  - Tests sit next to the file they test, with its name: `invitations.ts` and `invitations.test.ts`. Shared helpers are in `apps/web/test/`.
+  - Tests sit next to the file they test, with its name: `invitations.ts` and `invitations.test.ts`. Shared helpers are in `apps/web/test/`, and functions that create test data in `apps/web/test/factories/`.
 - `apps/video-compressor`: an AWS Lambda function that only compresses videos ([ADR 0002](docs/adr/0002-video-compression-on-lambda.md)).
 - `apps/web` and PostgreSQL run on the owner's Mac mini ([ADR 0004](docs/adr/0004-host-on-the-mac-mini.md)).
 - Add `packages/` only when both apps need the same code.
@@ -34,6 +34,7 @@ Do not decide the items under "Open" in docs/product.md and docs/architecture.md
 
 - For browser checks, start your own server on port 4230 with `pnpm start:check`, never on the owner's dev port 4220 (docs/ports.md).
 - Write everything in the repository in English: code, docs, commit messages, pull requests. Talk to the owner in Japanese.
+- Write the props of pages and layouts as plain types, such as `{ params: Promise<{ company: string }> }`. Do not use the global `PageProps` and `LayoutProps` of Next.js, because nothing in the file shows where they come from.
 - Say "knowledge", never "manual". The app was called KnowledgeShare before; Figma file names still use it.
 - Do not write code comments, not even to explain why. Put reasons in the spec or an ADR. The only exceptions are directives that tools read, and a trap that someone would otherwise break.
 - Branches: `<type>/<name>` (`feature`, `bugfix`, `chore`, `docs`, `refactor`, `test`) from `develop`, with pull requests to `develop`. Merging `develop` into `main` deploys to production, and only the owner does it.

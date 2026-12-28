@@ -10,8 +10,8 @@ Restaurant staff find current, valid knowledge quickly, and everyone helps it gr
 
 | Role          | Can do                                                                                                                       |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Super admin   | Everything. The only role that adds stores and sees access logs                                                              |
-| Owner         | Everything a store manager can, in every store of the company                                                                |
+| Super admin   | Everything. The only role that creates companies and sees access logs                                                        |
+| Owner         | Everything a store manager can, in every store of the company. Adds stores and invites their managers                        |
 | Store manager | Manages the store's knowledge, categories, and members; sees the history of a knowledge item and restores an earlier version |
 | Employee      | Searches, reads, bookmarks, adds, and edits knowledge                                                                        |
 

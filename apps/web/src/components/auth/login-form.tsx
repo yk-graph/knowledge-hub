@@ -7,13 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { authClient } from '@/lib/auth-client'
-
-const messageFor = (status: number) => {
-  if (status === 429) return 'Too many attempts. Wait a moment and try again.'
-  if (status === 400 || status === 401) return 'The email or password is wrong.'
-  return 'Something went wrong. Try again.'
-}
+import { signIn } from '@/lib/sign-in'
 
 export function LoginForm() {
   const [error, setError] = useState<string | null>(null)
@@ -25,16 +19,13 @@ export function LoginForm() {
     setPending(true)
     setError(null)
 
-    const result = await authClient.signIn
-      .email({ email: String(form.get('email')), password: String(form.get('password')) })
-      .catch(() => ({ error: { status: 0 } }))
-
-    if (result.error) {
-      setError(messageFor(result.error.status))
+    const message = await signIn(String(form.get('email')), String(form.get('password')))
+    if (message) {
+      setError(message)
       setPending(false)
       return
     }
-    window.location.replace('/admin/companies')
+    window.location.replace('/home')
   }
 
   return (

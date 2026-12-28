@@ -8,8 +8,7 @@ import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { toast } from '@/components/ui/toast'
-import { authClient } from '@/lib/auth-client'
+import { logOut } from '@/lib/log-out'
 
 const items = [
   { href: '/admin/companies', label: 'Companies', icon: Building2 },
@@ -22,15 +21,6 @@ const itemClassName =
 
 export function AdminMenu({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
-
-  const logOut = async () => {
-    const result = await authClient.signOut().catch(() => ({ error: true }))
-    if (result.error) {
-      toast.add({ title: 'Could not log out. Try again.' })
-      return
-    }
-    window.location.replace('/login')
-  }
 
   return (
     <div className="flex h-full flex-col gap-6 px-4 py-5">
