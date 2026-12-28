@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 
 import { checkStoreAction, createStoreAction, type StoreResult } from '@/actions/stores'
-import { PageDialogContent, PageDialogFooter } from '@/components/manage/page-dialog'
+import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'

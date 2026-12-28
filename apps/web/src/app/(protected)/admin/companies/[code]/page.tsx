@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -5,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { InvitationBadge } from '@/components/invitation-badge'
 import { InviteOwnerDialog, ResendInviteButton } from '@/components/admin/owner-invitation'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { buttonVariants } from '@/components/ui/button'
 import { formatDate } from '@/lib/format-date'
 import { initialsOf } from '@/lib/initials'
 import { requireSuperAdmin } from '@/lib/session'
@@ -23,13 +25,14 @@ const ownerDetail = (owner: Exclude<Owner, { status: 'not_invited' }>) => {
   }
 }
 
-const cardClassName = 'flex flex-wrap items-center gap-4 rounded-lg border bg-card p-4'
+const cardClassName =
+  'flex flex-col gap-4 rounded-lg border bg-card p-4 sm:flex-row sm:items-center'
 
 function OwnerCard({ owner, code }: { owner: Owner; code: string }) {
   if (owner.status === 'not_invited')
     return (
       <div className={cardClassName}>
-        <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="font-semibold">No owner yet</p>
           <p className="text-sm text-muted-foreground">
             Invite the owner to get this company started.
@@ -43,15 +46,17 @@ function OwnerCard({ owner, code }: { owner: Owner; code: string }) {
 
   return (
     <div className={cardClassName}>
-      <Avatar>
-        <AvatarFallback>{initialsOf(name)}</AvatarFallback>
-      </Avatar>
-      <div className="flex min-w-0 flex-1 basis-50 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-x-2">
-          <p className="min-w-0 font-semibold break-words">{name}</p>
-          <InvitationBadge status={owner.status} />
+      <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+        <Avatar>
+          <AvatarFallback>{initialsOf(name)}</AvatarFallback>
+        </Avatar>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-x-2">
+            <p className="min-w-0 font-semibold break-words">{name}</p>
+            <InvitationBadge status={owner.status} />
+          </div>
+          <p className="text-sm break-words text-muted-foreground">{ownerDetail(owner)}</p>
         </div>
-        <p className="text-sm break-words text-muted-foreground">{ownerDetail(owner)}</p>
       </div>
       {owner.status !== 'joined' && (
         <ResendInviteButton code={code} expired={owner.status === 'expired'} />
@@ -69,9 +74,12 @@ export default async function CompanyPage({ params }: PageProps<'/admin/companie
     <>
       <Link
         href="/admin/companies"
-        className="flex h-12 items-center gap-2 self-start rounded-md pr-4 text-sm font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
+        className={cn(
+          buttonVariants({ variant: 'link', size: 'lg' }),
+          'self-start has-[>svg]:pl-0',
+        )}
       >
-        <ChevronLeft className="size-5" />
+        <ChevronLeft />
         Companies
       </Link>
       <div className="flex flex-col gap-1">

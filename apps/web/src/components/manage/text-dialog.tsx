@@ -2,7 +2,7 @@
 
 import { useId, useState, useTransition } from 'react'
 
-import { PageDialogContent, PageDialogFooter } from '@/components/manage/page-dialog'
+import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'

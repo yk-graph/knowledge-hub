@@ -2,7 +2,7 @@
 
 ## Background
 
-Everything starts with an invitation: a super admin creates a company and invites its owner, and the owner invites the rest. Nobody can sign in yet, so this feature also adds sign-in. The screens are in Figma, [06_AdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-5), agreed on 2026-12-27.
+Everything starts with an invitation: a super admin creates a company and invites its owner, and the owner invites the rest. Nobody can sign in yet, so this feature also adds sign-in. The screens are in Figma, [06_AdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-5), agreed on 2026-12-27, with the phone screens and button sizes agreed on 2026-12-28.
 
 ## Goals
 
@@ -33,7 +33,10 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ### Admin pages
 
-8. From 1024 px wide, the pages match Figma: a sidebar with Companies, Activity, Admins, and Log out. Below that, the same menu opens from a button in a top bar, and each company in the list takes two lines.
+8. The pages match Figma at 1024 px and at 390 px. From 1024 px wide there is a sidebar with Companies, Activity, Admins, and Log out. Below that, the same menu opens from the right, with a button in the top bar.
+   - Below 1024 px, the list shows the name of each company, with its owner and invitation status under it, and leaves out the code and the number of stores.
+   - Below 640 px, creating a company and inviting an owner fill the page under the top bar instead of opening a dialog.
+   - Buttons under input fields are 48 px high. All others are 40 px high, with a touch area of 48 px.
 9. `/admin/companies` lists companies by name with code, number of stores, owner, and invitation status. Without companies it explains the first step.
 10. "New company" asks for a name and a code. The code follows the rules in [data-model.md](../../data-model.md#ids) and cannot be changed later. Words the app uses in its own addresses are refused ([ADR 0009](../../adr/0009-page-addresses.md)). After creating, the company's page opens.
 11. `/admin/companies/<code>` shows the owner, the invitation, and the stores.
@@ -60,7 +63,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 - [x] Inviting, sending again, expiry, and joining give the status in requirement 12 (test).
 - [x] After a failed email, the stored invitations are unchanged (test).
 - [x] The database never contains the token from the email (test).
-- [x] The screens match Figma at 1024 px, and work at 390 px without scrolling sideways (browser check).
+- [x] The screens match Figma at 1024 px and at 390 px, without scrolling sideways (browser check).
 
 ## Edge cases
 

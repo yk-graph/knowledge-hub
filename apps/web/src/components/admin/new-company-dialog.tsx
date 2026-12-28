@@ -4,17 +4,9 @@ import { Plus } from 'lucide-react'
 import { useActionState } from 'react'
 
 import { createCompanyAction, type CompanyFormState } from '@/actions/companies'
+import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
+import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -25,7 +17,7 @@ function NewCompanyForm() {
   const [{ values, errors }, action, pending] = useActionState(createCompanyAction, emptyForm)
 
   return (
-    <form action={action} noValidate className="flex flex-col gap-6">
+    <form action={action} noValidate className="flex flex-col gap-5 sm:gap-6">
       <Field>
         <Label htmlFor="company-name">Company name</Label>
         <Input
@@ -56,12 +48,12 @@ function NewCompanyForm() {
           change it later.
         </FieldDescription>
       </Field>
-      <DialogFooter>
+      <PageDialogFooter>
         <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
         <Button type="submit" disabled={pending}>
           Create company
         </Button>
-      </DialogFooter>
+      </PageDialogFooter>
     </form>
   )
 }
@@ -69,17 +61,16 @@ function NewCompanyForm() {
 export function NewCompanyDialog({ first = false }: { first?: boolean }) {
   return (
     <Dialog>
-      <DialogTrigger render={<Button className={first ? 'w-full' : undefined} />}>
+      <DialogTrigger render={<Button size="lg" className={first ? 'w-full' : undefined} />}>
         {!first && <Plus />}
         New company
       </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>New company</DialogTitle>
-          <DialogDescription>You can invite the owner on the next page.</DialogDescription>
-        </DialogHeader>
+      <PageDialogContent
+        title="New company"
+        description="You can invite the owner on the next page."
+      >
         <NewCompanyForm />
-      </DialogContent>
+      </PageDialogContent>
     </Dialog>
   )
 }
