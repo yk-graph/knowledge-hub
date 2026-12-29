@@ -2,11 +2,11 @@
 
 import { cn } from 'cn'
 import { BookOpen, LogOut, Menu, Store, X } from 'lucide-react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
 import { LogOutTrigger } from '@/components/auth/log-out-button'
-import { PageLink } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
@@ -35,7 +35,7 @@ export function ManageSidebar({ company }: { company: Company }) {
       </div>
       <nav className="flex flex-1 flex-col gap-1">
         {useItems(company).map(({ href, label, icon: Icon, active }) => (
-          <PageLink
+          <Link
             key={href}
             href={href}
             aria-current={active ? 'page' : undefined}
@@ -43,7 +43,7 @@ export function ManageSidebar({ company }: { company: Company }) {
           >
             <Icon className={cn(!active && 'text-muted-foreground')} />
             {label}
-          </PageLink>
+          </Link>
         ))}
       </nav>
       <LogOutTrigger className={sidebarItem}>
@@ -86,7 +86,7 @@ export function ManageHeader({ company }: { company: Company }) {
           </div>
           <nav>
             {items.map(({ href, label, active }) => (
-              <PageLink
+              <Link
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
@@ -94,7 +94,7 @@ export function ManageHeader({ company }: { company: Company }) {
                 className={sheetItem}
               >
                 {label}
-              </PageLink>
+              </Link>
             ))}
             <LogOutTrigger className={sheetItem}>Log out</LogOutTrigger>
           </nav>

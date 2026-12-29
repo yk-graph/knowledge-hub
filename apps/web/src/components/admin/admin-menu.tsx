@@ -2,11 +2,11 @@
 
 import { cn } from 'cn'
 import { Activity, Building2, LogOut, Menu, Shield, X } from 'lucide-react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
 import { LogOutTrigger } from '@/components/auth/log-out-button'
-import { PageLink } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
@@ -32,7 +32,7 @@ export function AdminSidebar() {
         {items.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href)
           return (
-            <PageLink
+            <Link
               key={href}
               href={href}
               aria-current={active ? 'page' : undefined}
@@ -40,7 +40,7 @@ export function AdminSidebar() {
             >
               <Icon className={cn(!active && 'text-muted-foreground')} />
               {label}
-            </PageLink>
+            </Link>
           )
         })}
       </nav>
@@ -84,7 +84,7 @@ export function AdminHeader() {
           </div>
           <nav>
             {items.map(({ href, label }) => (
-              <PageLink
+              <Link
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
@@ -92,7 +92,7 @@ export function AdminHeader() {
                 className={sheetItem}
               >
                 {label}
-              </PageLink>
+              </Link>
             ))}
             <LogOutTrigger className={sheetItem}>Log out</LogOutTrigger>
           </nav>

@@ -1,9 +1,8 @@
 'use client'
 
 import { cn } from 'cn'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-
-import { PageLink } from '@/components/navigation'
 
 const tabs = [
   { page: 'members', label: 'Members' },
@@ -19,7 +18,7 @@ export function StoreTabs({ company, store }: { company: string; store: string }
         const href = `/manage/${company}/${store}/${page}`
         const active = pathname === href
         return (
-          <PageLink
+          <Link
             key={page}
             href={href}
             aria-current={active ? 'page' : undefined}
@@ -29,7 +28,7 @@ export function StoreTabs({ company, store }: { company: string; store: string }
             )}
           >
             {label}
-          </PageLink>
+          </Link>
         )
       })}
     </nav>

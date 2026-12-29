@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
 import { Figtree } from 'next/font/google'
 
-import { NavigationProvider } from '@/components/navigation'
-
 import './globals.css'
 
 const figtree = Figtree({ subsets: ['latin', 'latin-ext'], variable: '--font-figtree' })
@@ -15,9 +13,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${figtree.variable} antialiased`}>
-      <body className="min-h-dvh">
-        <NavigationProvider>{children}</NavigationProvider>
-      </body>
+      <body className="min-h-dvh">{children}</body>
     </html>
   )
 }
