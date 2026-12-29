@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react'
 import { useTransition } from 'react'
 
 import { inviteMemberAction, removeMemberAction, resendInvitationAction } from '@/actions/members'
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { ConfirmDialog } from '@/components/manage/confirm-dialog'
 import { TextDialog } from '@/components/manage/text-dialog'
 import { Button } from '@/components/ui/button'
@@ -58,15 +59,18 @@ export function ResendButton({ place, id, email }: { place: Place; id: string; e
     })
 
   return (
-    <Button
-      variant="secondary"
-      size="sm"
-      aria-label={`Resend the invite to ${email}`}
-      disabled={pending}
-      onClick={resend}
-    >
-      Resend
-    </Button>
+    <>
+      <Button
+        variant="secondary"
+        size="sm"
+        aria-label={`Resend the invite to ${email}`}
+        disabled={pending}
+        onClick={resend}
+      >
+        Resend
+      </Button>
+      {pending && <LoadingOverlay />}
+    </>
   )
 }
 

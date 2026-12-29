@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 
 import { checkStoreAction, createStoreAction, type StoreResult } from '@/actions/stores'
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -52,9 +53,11 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
         setConfirming(false)
         return
       }
-      onAdded()
       toast.add({ title: `${result.name} added` })
-      router.push(`/manage/${company}/${result.code}/members`)
+      startTransition(() => {
+        onAdded()
+        router.push(`/manage/${company}/${result.code}/members`)
+      })
     })
 
   if (confirming)
@@ -78,6 +81,7 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
             Add store
           </Button>
         </PageDialogFooter>
+        {pending && <LoadingOverlay />}
       </PageDialogContent>
     )
 
@@ -140,6 +144,7 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
             Next
           </Button>
         </PageDialogFooter>
+        {pending && <LoadingOverlay />}
       </form>
     </PageDialogContent>
   )

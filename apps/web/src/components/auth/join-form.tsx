@@ -3,11 +3,13 @@
 import { useState, useTransition } from 'react'
 
 import { acceptInvitationAction, createAccountAction, type JoinResult } from '@/actions/invitations'
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { leaveTo } from '@/lib/leave-to'
 import { signIn } from '@/lib/sign-in'
 
 const failed: JoinResult = { ok: false, message: 'Something went wrong. Try again.' }
@@ -50,7 +52,7 @@ export function JoinForm({
       const next = hasAccount
         ? await joinWithPassword(token, email, password)
         : await createAccount(token, email, String(form.get('name')), password)
-      if (next.ok) window.location.replace(next.href)
+      if (next.ok) await leaveTo(next.href)
       else setResult(next)
     })
   }
@@ -104,6 +106,7 @@ export function JoinForm({
       <Button type="submit" disabled={pending}>
         {submitLabel}
       </Button>
+      {pending && <LoadingOverlay />}
     </form>
   )
 }

@@ -1,31 +1,29 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { leaveTo } from '@/lib/leave-to'
 import { signIn } from '@/lib/sign-in'
 
 export function LoginForm() {
   const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
+  const [pending, startTransition] = useTransition()
 
-  const logIn = async (event: React.SubmitEvent<HTMLFormElement>) => {
+  const logIn = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
-    setPending(true)
     setError(null)
-
-    const message = await signIn(String(form.get('email')), String(form.get('password')))
-    if (message) {
-      setError(message)
-      setPending(false)
-      return
-    }
-    window.location.replace('/home')
+    startTransition(async () => {
+      const message = await signIn(String(form.get('email')), String(form.get('password')))
+      if (message) setError(message)
+      else await leaveTo('/home')
+    })
   }
 
   return (
@@ -52,6 +50,7 @@ export function LoginForm() {
       <Button type="submit" disabled={pending}>
         Log in
       </Button>
+      {pending && <LoadingOverlay />}
     </form>
   )
 }

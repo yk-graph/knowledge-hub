@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react'
 import { useActionState, useState } from 'react'
 
 import { createCompanyAction, type CompanyFormState } from '@/actions/companies'
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -58,6 +59,7 @@ function NewCompanyForm() {
           Create company
         </Button>
       </PageDialogFooter>
+      {pending && <LoadingOverlay />}
     </form>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useId, useState, useTransition } from 'react'
 
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -66,6 +67,7 @@ function TextForm({
           {submitLabel}
         </Button>
       </PageDialogFooter>
+      {pending && <LoadingOverlay />}
     </form>
   )
 }

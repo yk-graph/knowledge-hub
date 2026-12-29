@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react'
 
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -54,6 +55,7 @@ export function ConfirmDialog({
             {label}
           </Button>
         </PageDialogFooter>
+        {pending && <LoadingOverlay />}
       </PageDialogContent>
     </Dialog>
   )

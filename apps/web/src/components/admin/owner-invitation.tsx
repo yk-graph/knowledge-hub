@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react'
 
 import { inviteOwnerAction, resendOwnerInvitationAction } from '@/actions/companies'
+import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -49,6 +50,7 @@ function InviteOwnerForm({ code, onSent }: { code: string; onSent: (email: strin
           Send invite
         </Button>
       </PageDialogFooter>
+      {pending && <LoadingOverlay />}
     </form>
   )
 }
@@ -86,8 +88,16 @@ export function ResendInviteButton({ code, expired }: { code: string; expired: b
     })
 
   return (
-    <Button size="lg" variant={expired ? 'default' : 'outline'} disabled={pending} onClick={resend}>
-      Resend invite
-    </Button>
+    <>
+      <Button
+        size="lg"
+        variant={expired ? 'default' : 'outline'}
+        disabled={pending}
+        onClick={resend}
+      >
+        Resend invite
+      </Button>
+      {pending && <LoadingOverlay />}
+    </>
   )
 }
