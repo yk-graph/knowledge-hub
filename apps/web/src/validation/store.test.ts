@@ -19,6 +19,10 @@ test('refuses a code the app uses in its own addresses', () => {
   expect(errorsFor({ code: 'settings' })).toEqual({ code: 'reserved' })
 })
 
+test('refuses a name with two spaces in a row', () => {
+  expect(errorsFor({ name: 'Main  Street' })).toEqual({ name: 'spaces' })
+})
+
 test('reports every field at once', () => {
   expect(errorsFor({ name: '', code: 'Main Street', timezone: 'Mars/Base' })).toEqual({
     name: 'missing',

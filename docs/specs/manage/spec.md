@@ -40,7 +40,7 @@ A super admin creates a company and invites its owner ([super admin spec](../sup
 ### Stores
 
 11. `/manage/<company>` lists stores by name with code, managers, and the status of the manager invitation. Managers see only their own stores.
-12. Only the owner sees "Add a store". It asks for a name, a code, and a time zone, Vancouver by default. The code is filled in from the name until the person edits it.
+12. Only the owner sees "Add a store". It asks for a name, a code, and a time zone, Vancouver by default. The code is filled in from the name until the person edits it ([code from the name](../code-from-name/spec.md)).
 13. The code follows the rules in [data-model.md](../../data-model.md#ids). A code that is taken in the company, or that the app uses in its own addresses ([ADR 0009](../../adr/0009-page-addresses.md)), is refused with a message next to the field, and again by the server when the store is added.
 14. Before the store is added, a second step shows the code and says that it cannot be changed later.
 15. A new store starts with the categories from [product.md](../../product.md#rules). Its members page opens.

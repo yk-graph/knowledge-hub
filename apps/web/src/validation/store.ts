@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { codeSchema } from './code'
+import { nameSchema, type NameError } from './name'
 import { RESERVED_STORE_CODES } from './reserved-codes'
 
 export const STORE_TIME_ZONES = [
@@ -14,14 +15,14 @@ export const STORE_TIME_ZONES = [
 ] as const
 
 export const storeSchema = z.object({
-  name: z.string().trim().min(1, 'missing').max(80, 'too_long'),
+  name: nameSchema,
   code: codeSchema(RESERVED_STORE_CODES),
   timezone: z.enum(STORE_TIME_ZONES, 'unknown'),
 })
 
 export type StoreInput = { name: string; code: string; timezone: string }
 export type StoreErrors = {
-  name?: 'missing' | 'too_long'
+  name?: NameError
   code?: 'format' | 'reserved'
   timezone?: 'unknown'
 }
