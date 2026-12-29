@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from 'react'
 
-import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/shared/page-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
+import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { FieldError } from '@/components/ui/field'
 import { toast } from '@/components/ui/toast'
 
@@ -42,19 +42,21 @@ export function ConfirmDialog({
     })
 
   return (
-    <Dialog open={open} onOpenChange={change}>
+    <PageDialog open={open} onOpenChange={change}>
       <DialogTrigger render={<Button variant="secondary" size="sm" aria-label={triggerLabel} />}>
         {label}
       </DialogTrigger>
       <PageDialogContent title={title} description={description}>
         <FieldError>{error}</FieldError>
-        <PageDialogFooter>
-          <DialogClose render={<Button variant="outline" size="lg" />}>Cancel</DialogClose>
-          <Button variant="destructive" size="lg" disabled={pending} onClick={confirm}>
+        <PageDialogFooter pending={pending}>
+          <DialogClose disabled={pending} render={<Button variant="outline" size="lg" />}>
+            Cancel
+          </DialogClose>
+          <Button variant="destructive" size="lg" loading={pending} onClick={confirm}>
             {label}
           </Button>
         </PageDialogFooter>
       </PageDialogContent>
-    </Dialog>
+    </PageDialog>
   )
 }

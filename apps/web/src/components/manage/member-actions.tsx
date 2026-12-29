@@ -62,7 +62,7 @@ export function ResendButton({ place, id, email }: { place: Place; id: string; e
       variant="secondary"
       size="sm"
       aria-label={`Resend the invite to ${email}`}
-      disabled={pending}
+      loading={pending}
       onClick={resend}
     >
       Resend

@@ -1,12 +1,17 @@
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 
-export const instant = false
+type Params = Promise<{ company: string; store: string }>
 
-export default async function StorePage({
-  params,
-}: {
-  params: Promise<{ company: string; store: string }>
-}) {
+async function OpenMembers({ params }: { params: Params }): Promise<never> {
   const { company, store } = await params
   redirect(`/manage/${company}/${store}/members`)
+}
+
+export default function StorePage({ params }: { params: Params }) {
+  return (
+    <Suspense>
+      <OpenMembers params={params} />
+    </Suspense>
+  )
 }

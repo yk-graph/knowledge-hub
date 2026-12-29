@@ -1,10 +1,33 @@
+'use client'
+
+import { createContext, use, useLayoutEffect, useState } from 'react'
+
 import {
+  Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+
+const BusyContext = createContext<(busy: boolean) => void>(() => {})
+
+export function PageDialog({ onOpenChange, ...props }: React.ComponentProps<typeof Dialog>) {
+  const [busy, setBusy] = useState(false)
+
+  return (
+    <BusyContext value={setBusy}>
+      <Dialog
+        {...props}
+        onOpenChange={(open, details) => {
+          if (busy) details.cancel()
+          else onOpenChange?.(open, details)
+        }}
+      />
+    </BusyContext>
+  )
+}
 
 export function PageDialogContent({
   title,
@@ -33,6 +56,19 @@ export function PageDialogContent({
   )
 }
 
-export function PageDialogFooter({ children }: { children: React.ReactNode }) {
+export function PageDialogFooter({
+  pending,
+  children,
+}: {
+  pending: boolean
+  children: React.ReactNode
+}) {
+  const setBusy = use(BusyContext)
+
+  useLayoutEffect(() => {
+    setBusy(pending)
+    return () => setBusy(false)
+  }, [pending, setBusy])
+
   return <DialogFooter className="max-sm:flex-col-reverse max-sm:gap-3">{children}</DialogFooter>
 }

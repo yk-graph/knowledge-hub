@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react'
 
 import { inviteOwnerAction, resendOwnerInvitationAction } from '@/actions/companies'
-import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/shared/page-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
+import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -43,9 +43,11 @@ function InviteOwnerForm({ code, onSent }: { code: string; onSent: (email: strin
         />
         <FieldError id="owner-email-error">{error}</FieldError>
       </Field>
-      <PageDialogFooter>
-        <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-        <Button type="submit" disabled={pending}>
+      <PageDialogFooter pending={pending}>
+        <DialogClose disabled={pending} render={<Button variant="outline" />}>
+          Cancel
+        </DialogClose>
+        <Button type="submit" loading={pending}>
           Send invite
         </Button>
       </PageDialogFooter>
@@ -57,7 +59,7 @@ export function InviteOwnerDialog({ code }: { code: string }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <PageDialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={<Button size="lg" />}>Invite owner</DialogTrigger>
       <PageDialogContent
         title="Invite owner"
@@ -71,7 +73,7 @@ export function InviteOwnerDialog({ code }: { code: string }) {
           }}
         />
       </PageDialogContent>
-    </Dialog>
+    </PageDialog>
   )
 }
 
@@ -86,7 +88,7 @@ export function ResendInviteButton({ code, expired }: { code: string; expired: b
     })
 
   return (
-    <Button size="lg" variant={expired ? 'default' : 'outline'} disabled={pending} onClick={resend}>
+    <Button size="lg" variant={expired ? 'default' : 'outline'} loading={pending} onClick={resend}>
       Resend invite
     </Button>
   )

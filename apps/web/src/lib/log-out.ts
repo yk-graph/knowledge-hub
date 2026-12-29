@@ -1,5 +1,6 @@
 import { toast } from '@/components/ui/toast'
 import { authClient } from '@/lib/auth-client'
+import { leaveTo } from '@/lib/leave-to'
 
 export const logOut = async () => {
   const result = await authClient.signOut().catch(() => ({ error: true }))
@@ -7,5 +8,5 @@ export const logOut = async () => {
     toast.add({ title: 'Could not log out. Try again.' })
     return
   }
-  window.location.replace('/login')
+  await leaveTo('/login')
 }

@@ -10,6 +10,7 @@ paths:
 - Add a component with `pnpm dlx shadcn@latest add <name>` in `apps/web`, together with the first screen that uses it. Then match its sizes, colors, and states to Figma, move new dependencies to the catalog, and remove the variants and `dark:` classes the design does not have.
 - Buttons under input fields use the default size (48 px). All other buttons use `lg` (40 px), apart from icon buttons and the small ones inside knowledge (`sm`).
 - Anything that can be pressed has a touch area at least 48 px high. Text in inputs is at least 16 px, because iPhones zoom in on smaller text.
+- Do not use `export const instant`. Wrap what waits for data in `<Suspense>` with a skeleton from `components/shared/skeletons.tsx`, and set `loading` on the pressed `Button` while an action is pending. Forms in a dialog use `PageDialog`, which stays open meanwhile ([ADR 0012](../../docs/adr/0012-loading-states.md)).
 - Employee screens are designed for a phone browser first. Size full-height layouts to the visible area without the address bar (`dvh`), not `vh`.
 - Manager and owner screens must work on phone, tablet, and laptop.
 - The UI is in English. Keep UI text easy to extract, because more languages come in phase 2: no sentences assembled from fragments.

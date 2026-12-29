@@ -2,9 +2,9 @@
 
 import { useId, useState, useTransition } from 'react'
 
-import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/shared/page-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
+import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -60,9 +60,11 @@ function TextForm({
         <FieldError id={`${id}-error`}>{error}</FieldError>
         {help && <FieldDescription id={`${id}-help`}>{help}</FieldDescription>}
       </Field>
-      <PageDialogFooter>
-        <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-        <Button type="submit" disabled={pending}>
+      <PageDialogFooter pending={pending}>
+        <DialogClose disabled={pending} render={<Button variant="outline" />}>
+          Cancel
+        </DialogClose>
+        <Button type="submit" loading={pending}>
           {submitLabel}
         </Button>
       </PageDialogFooter>
@@ -85,7 +87,7 @@ export function TextDialog({
   const [open, setOpen] = useState(false)
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <PageDialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger}>{triggerLabel}</DialogTrigger>
       <PageDialogContent title={title} description={description}>
         <TextForm
@@ -96,6 +98,6 @@ export function TextDialog({
           }}
         />
       </PageDialogContent>
-    </Dialog>
+    </PageDialog>
   )
 }

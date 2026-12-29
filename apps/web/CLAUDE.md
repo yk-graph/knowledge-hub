@@ -13,6 +13,7 @@ The whole app except video compression: the screens and the API, in one deployme
 | `src/server/lib/`           | Clients for outside services: LLM gateway, R2, Lambda, mail                                   |
 | `src/components/ui/`        | shadcn/ui components only                                                                     |
 | `src/components/<feature>/` | Components of one feature                                                                     |
+| `src/components/shared/`    | Components that several features use. No file sits directly in `src/components/`              |
 | `src/app/`                  | Routes, pages, and Server Actions. They read the request, call `src/server/`, and respond     |
 
 ## Boundary between screens and rules

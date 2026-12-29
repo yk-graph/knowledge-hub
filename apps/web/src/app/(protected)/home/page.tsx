@@ -2,18 +2,17 @@ import { ChevronRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 
-import { AuthPage } from '@/components/auth/auth-page'
+import { AuthPage, AuthPageSkeleton } from '@/components/auth/auth-page'
 import { LogOutButton } from '@/components/auth/log-out-button'
 import { Toaster } from '@/components/ui/toast'
 import { requireUser } from '@/lib/session'
 import { listManagedCompanies } from '@/server/stores/access'
 
-export const instant = false
-
 export const metadata: Metadata = { title: 'KnowledgeHub' }
 
-export default async function HomePage() {
+async function Home() {
   const user = await requireUser()
   if (user.isSuperAdmin) redirect('/admin/companies')
 
@@ -49,5 +48,13 @@ export default async function HomePage() {
       <LogOutButton />
       <Toaster />
     </AuthPage>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<AuthPageSkeleton />}>
+      <Home />
+    </Suspense>
   )
 }

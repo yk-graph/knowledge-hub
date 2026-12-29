@@ -1,20 +1,16 @@
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { InviteDialog } from '@/components/manage/member-actions'
 import { MemberList } from '@/components/manage/member-list'
-import { Section } from '@/components/manage/section'
+import { Section } from '@/components/shared/section'
+import { RowListSkeleton } from '@/components/shared/skeletons'
 import { requireStore } from '@/lib/session'
 import { listMembers } from '@/server/members/members'
 
-export const instant = false
-
 const emptyClassName = 'rounded-lg border bg-card p-4 text-sm text-muted-foreground'
 
-export default async function MembersPage({
-  params,
-}: {
-  params: Promise<{ company: string; store: string }>
-}) {
+async function Members({ params }: { params: Promise<{ company: string; store: string }> }) {
   const codes = await params
   const { user, company, store } = await requireStore(codes.company, codes.store)
   const members = await listMembers(user, company.code, store.code)
@@ -69,5 +65,28 @@ export default async function MembersPage({
         )}
       </Section>
     </>
+  )
+}
+
+export default function MembersPage({
+  params,
+}: {
+  params: Promise<{ company: string; store: string }>
+}) {
+  return (
+    <Suspense
+      fallback={
+        <>
+          <Section title="Managers">
+            <RowListSkeleton avatar />
+          </Section>
+          <Section title="Staff">
+            <RowListSkeleton avatar />
+          </Section>
+        </>
+      }
+    >
+      <Members params={params} />
+    </Suspense>
   )
 }
