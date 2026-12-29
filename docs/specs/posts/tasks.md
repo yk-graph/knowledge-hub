@@ -8,4 +8,4 @@ Design the screens in Figma and add the tables to the ER diagram before starting
 - [ ] 4. Checking, pinning, and pinned posts on the top page
 - [ ] 5. Photos and videos
 - [ ] 6. Link previews, sharing through WhatsApp, and returning to the post after logging in
-- [ ] 7. Voice input
+- [ ] 7. Voice input with Whisper, which must be installed on the LLM gateway first

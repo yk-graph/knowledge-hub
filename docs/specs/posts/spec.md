@@ -28,7 +28,7 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 
 1. Employees, store managers, owners, and super admins can post in the stores they can open. A post belongs to one store.
 2. Text is required. Photos and videos are optional. The limits for media in [product.md](../../product.md#rules) apply.
-3. Text is typed or spoken.
+3. Text is typed or spoken. Speech is recorded for up to 1 minute and turned into text with Whisper, as in creating knowledge, because posts can get long. The recording is deleted once the text exists.
 4. AI always improves the text before it is published. From it, AI also writes a title and a description of up to 80 characters, and suggests a category.
 5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge (proposal).
 6. The form asks authors to leave out names and other personal details, and says that the title and description can be seen without signing in.
@@ -95,6 +95,5 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 
 ## Open questions
 
-- Speech: the browser's Web Speech API, as in Ask, or Whisper, as in creating knowledge. The proposal is the Web Speech API: posts are short, the text appears while speaking, and AI improves it anyway.
 - How many photos and videos a post can have.
 - The screens are not designed yet, including where pinned posts go on the top page, where Ask comes first.
