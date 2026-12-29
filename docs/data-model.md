@@ -10,7 +10,7 @@ The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/De
 | Media                     | `media_assets`, `knowledge_media`                                           |
 | Personal state            | `bookmarks`                                                                 |
 | Search                    | `search_chunks`                                                             |
-| Posts                     | `posts`, `post_checks`, `post_media`                                        |
+| Posts                     | `posts`, `post_checks`, `post_media`, `post_knowledge_links`                |
 
 The view `knowledge_list` joins items with the title of their valid version. `access_logs` is in the diagram too. The tables for posts are a proposal and not in the diagram yet. `knowledge_translations` is a candidate for later and is not created in the MVP.
 
@@ -23,7 +23,7 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 - Media links are in `knowledge_media`, never as URLs in the text. The app carries them over to a new version.
 - `knowledge_sections.section_key` identifies a section across versions, even when its heading changes. It is used to detect two people editing the same section, and to show the history of a section.
 - A restored version records where it came from in `knowledge_versions.restored_from_version_id`.
-- `posts` holds the title, description, text, category, author, `status`, share token, and when and by whom it was pinned. It has no versions, and no table for sections: the text is one column, `body`. `post_checks` has one row per post and person who checked it. `post_media` links to `media_assets`.
+- `posts` holds the title, description, text, category, author, `status`, share token, and when and by whom it was pinned. It has no versions, and no table for sections: the text is one column, `body`. `post_checks` has one row per post and person who checked it. `post_media` links to `media_assets`. `post_knowledge_links` links a post to `knowledge_items`, not to a version, with a position.
 - There are no tables for links between knowledge, and no start date.
 - A person is a row in `users`, and other tables point to it with `user_id`. `accounts` holds the ways to sign in, such as the password, as Better Auth defines it ([ADR 0007](adr/0007-better-auth.md)).
 - `users`, `accounts`, `sessions`, and `verifications` follow Better Auth's official schema. `users` and `sessions` also have our own columns: `is_super_admin`, `preferred_locale`, `avatar_key` (Better Auth's `image`), and `current_membership_id`.

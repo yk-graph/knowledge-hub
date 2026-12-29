@@ -27,7 +27,7 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 ### Writing
 
 1. Employees, store managers, owners, and super admins can post in the stores they can open. A post belongs to one store.
-2. Text is required. Photos and videos are optional, up to 5 in total per post. The limits for media in [product.md](../../product.md#rules) apply. The text is one field, not divided into sections like knowledge. It is plain text with line breaks, without Markdown, and is shown as it was entered (proposal).
+2. Text is required. Photos and videos are optional, up to 10 in total per post, because posts in WhatsApp often have 5 or 6 photos. The limits for media in [product.md](../../product.md#rules) apply. The text is one field, not divided into sections like knowledge. It is plain text with line breaks, without Markdown, and is shown as it was entered.
 3. Text is typed or spoken. Speech is recorded for up to 1 minute and turned into text with Whisper, as in creating knowledge, because posts can get long. The recording is deleted once the text exists.
 4. AI always improves the text before it is published. From it, AI also writes a title and a description of up to 80 characters, and suggests a category.
 5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge (proposal).
@@ -35,43 +35,51 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 7. When the AI does not answer, the author can publish the text as written, with a title they type (proposal). Urgent news must not wait for the AI.
 8. Each post has one category, Uncategorized when none is chosen (proposal). Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only.
 
+### Links to knowledge
+
+9. When writing or editing, the author can add links to knowledge that helps, as many as needed. They are shown under the text as references, never inside it.
+10. The author finds the knowledge by name, among the `active` knowledge of the same store (proposal).
+11. A link points to the knowledge item, so it always opens the valid version. Knowledge that was archived later stays in the list, marked as archived, as with bookmarks (proposal).
+
 ### Status
 
-9. A post is a `draft`, `active`, or `archived`, with the same meaning as for knowledge. It is never deleted from the database.
-10. Only the author sees a draft.
-11. The author can edit a post (proposal). The author, store managers, and higher can archive it (proposal). Editing does not create versions, and keeps the checks (proposal).
-12. An archived post leaves the list and the pinned posts on the top page.
+12. A post is a `draft`, `active`, or `archived`, with the same meaning as for knowledge. It is never deleted from the database.
+13. Only the author sees a draft.
+14. The author can edit a post (proposal). The author, store managers, and higher can archive it (proposal). Editing does not create versions, and keeps the checks (proposal).
+15. An archived post leaves the list and the pinned posts on the top page.
 
 ### List and page
 
-13. The list always opens with pictures. A button switches to a plain list. The choice is not remembered, but stays while moving through pages of the same list.
-14. A post without a photo or video shows the start of its text in the view with pictures (proposal).
-15. Filters: category, first and last date of posting, and keyword. The keyword is matched with SQL `ILIKE` against the title and text. Dates follow the store's time zone.
-16. There are 20 posts per page, newest first. The only other order is oldest first.
-17. Filters, order, page, and view are URL query parameters, as in Browse.
-18. A post the person has not checked is marked as such (proposal).
+16. The list always opens with pictures. A button switches to a plain list. The choice is not remembered, but stays while moving through pages of the same list.
+17. A post without a photo or video shows the start of its text in the view with pictures (proposal).
+18. Filters: category, first and last date of posting, and keyword. The keyword is matched with SQL `ILIKE` against the title and text. Dates follow the store's time zone.
+19. There are 20 posts per page, newest first. The only other order is oldest first.
+20. Filters, order, page, and view are URL query parameters, as in Browse.
+21. A post the person has not checked is marked as such (proposal).
 
 ### Checking and pinning
 
-19. Each published post has a button to say "I have checked this". Opening the post does not count as checking it.
-20. Only store managers and higher see who has checked a post, and who has not. Employees do not, even for their own posts.
-21. Store managers and higher can pin a post. It stays on the store's top page for everyone until one of them unpins it, also after a person has checked it.
+22. Each published post has a button to say "I have checked this". Opening the post does not count as checking it.
+23. Only store managers and higher see who has checked a post, and who has not. Employees do not, even for their own posts.
+24. Store managers and higher can pin a post. It stays on the store's top page for everyone until one of them unpins it, also after a person has checked it.
 
 ### Link preview
 
-22. A published post has a link to share, `/share/<token>`, with a token that is hard to guess. A button shares it through WhatsApp.
-23. The link gives its title, description, and image without signing in, and nothing else ([ADR 0013](../../adr/0013-public-link-previews.md)). Text, photos, videos, author, and checks need sign-in and access to the store.
-24. The image is made by the app from a fixed design with the title, category, and store name. It never contains a photo from the post.
-25. A signed-in person with access to the store who opens the link arrives at the post. Someone who is signed out can log in and then arrives at the post.
-26. The link of an archived post shows a general message without its title, description, or image. Search engines are told not to list any of these links.
+25. A published post has a link to share, `/share/<token>`, with a token that is hard to guess. A button shares it through WhatsApp.
+26. The link gives its title, description, and image without signing in, and nothing else ([ADR 0013](../../adr/0013-public-link-previews.md)). Text, photos, videos, links to knowledge, author, and checks need sign-in and access to the store.
+27. The image is made by the app from a fixed design with the title, category, and store name. It never contains a photo from the post.
+28. A signed-in person with access to the store who opens the link arrives at the post. Someone who is signed out can log in and then arrives at the post.
+29. The link of an archived post shows a general message without its title, description, or image. Search engines are told not to list any of these links.
 
 ## Acceptance criteria
 
 - [ ] Each of the four roles can post. A signed-out visitor, a member of another store, and a disabled member can neither read nor change anything (tests).
-- [ ] A post without text, or with more than 5 photos and videos, is refused (test).
+- [ ] A post without text, or with more than 10 photos and videos, is refused (test).
 - [ ] With the AI unavailable, a post can still be published (test, browser check).
 - [ ] Another person cannot open a draft, whatever their role (test).
 - [ ] An employee gets no data about who checked a post, also as its author, in any response from the server (test).
+- [ ] A post keeps several links to knowledge in their order, refuses the same one twice, and refuses drafts and knowledge of another store (test).
+- [ ] After the knowledge is updated, the link opens the new version (test).
 - [ ] An employee cannot pin or unpin, or archive someone else's post (test).
 - [ ] Filters by category, date, and keyword work together, and `%` and `_` in a keyword are searched as they are (test).
 - [ ] A post made at 23:30 in the store's time zone is found under that date (test).
