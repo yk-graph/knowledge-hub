@@ -1,8 +1,8 @@
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
 
 import { StoreTabs } from '@/components/manage/store-tabs'
+import { PageLink } from '@/components/navigation'
 import { buttonVariants } from '@/components/ui/button'
 import { requireStore } from '@/lib/session'
 import { timeZoneDetail } from '@/lib/time-zones'
@@ -21,7 +21,7 @@ export default async function StoreLayout({
 
   return (
     <>
-      <Link
+      <PageLink
         href={`/manage/${company.code}`}
         className={cn(
           buttonVariants({ variant: 'link', size: 'lg' }),
@@ -30,7 +30,7 @@ export default async function StoreLayout({
       >
         <ChevronLeft />
         Stores
-      </Link>
+      </PageLink>
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold break-words">{store.name}</h1>
         <p className="text-sm text-muted-foreground">

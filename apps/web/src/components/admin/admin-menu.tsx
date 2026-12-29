@@ -2,13 +2,13 @@
 
 import { cn } from 'cn'
 import { Activity, Building2, LogOut, Menu, Shield, X } from 'lucide-react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
+import { LogOutTrigger } from '@/components/auth/log-out-button'
+import { PageLink } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { logOut } from '@/lib/log-out'
 
 const items = [
   { href: '/admin/companies', label: 'Companies', icon: Building2 },
@@ -32,7 +32,7 @@ export function AdminSidebar() {
         {items.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href)
           return (
-            <Link
+            <PageLink
               key={href}
               href={href}
               aria-current={active ? 'page' : undefined}
@@ -40,14 +40,14 @@ export function AdminSidebar() {
             >
               <Icon className={cn(!active && 'text-muted-foreground')} />
               {label}
-            </Link>
+            </PageLink>
           )
         })}
       </nav>
-      <button type="button" onClick={logOut} className={sidebarItem}>
+      <LogOutTrigger className={sidebarItem}>
         <LogOut className="text-muted-foreground" />
         Log out
-      </button>
+      </LogOutTrigger>
     </div>
   )
 }
@@ -84,7 +84,7 @@ export function AdminHeader() {
           </div>
           <nav>
             {items.map(({ href, label }) => (
-              <Link
+              <PageLink
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
@@ -92,11 +92,9 @@ export function AdminHeader() {
                 className={sheetItem}
               >
                 {label}
-              </Link>
+              </PageLink>
             ))}
-            <button type="button" onClick={logOut} className={sheetItem}>
-              Log out
-            </button>
+            <LogOutTrigger className={sheetItem}>Log out</LogOutTrigger>
           </nav>
         </SheetContent>
       </Sheet>

@@ -1,9 +1,9 @@
 import { ChevronRight, Store } from 'lucide-react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { InvitationBadge } from '@/components/invitation-badge'
 import { AddStoreDialog } from '@/components/manage/add-store-dialog'
+import { PageLink } from '@/components/navigation'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireCompany } from '@/lib/session'
 import { listStores, type StoreManager, type StoreSummary } from '@/server/stores/stores'
@@ -36,7 +36,7 @@ function StoreRow({ company, store }: { company: string; store: StoreSummary }) 
   const { code, name, manager } = store
   return (
     <li>
-      <Link
+      <PageLink
         href={`/manage/${company}/${code}/members`}
         className={`${columns} flex items-center gap-3 p-3 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset max-lg:rounded-md lg:min-h-16 lg:border-b lg:py-2`}
       >
@@ -52,7 +52,7 @@ function StoreRow({ company, store }: { company: string; store: StoreSummary }) 
           <InvitationBadge status={manager.status} />
         </span>
         <ChevronRight className="size-5 shrink-0 max-lg:text-muted-foreground" />
-      </Link>
+      </PageLink>
     </li>
   )
 }

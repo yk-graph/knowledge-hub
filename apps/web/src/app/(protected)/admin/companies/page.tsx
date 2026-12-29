@@ -1,8 +1,8 @@
 import { Building2, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
 
 import { NewCompanyDialog } from '@/components/admin/new-company-dialog'
 import { InvitationBadge } from '@/components/invitation-badge'
+import { PageLink } from '@/components/navigation'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireSuperAdmin } from '@/lib/session'
 import { listCompanies, type CompanySummary, type Owner } from '@/server/companies/companies'
@@ -29,7 +29,7 @@ function CompanyRow({ company }: { company: CompanySummary }) {
   const { code, name, storeCount, owner } = company
   return (
     <li>
-      <Link
+      <PageLink
         href={`/admin/companies/${code}`}
         className={`${columns} flex items-center gap-3 p-3 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset max-lg:rounded-md lg:min-h-16 lg:border-b lg:py-2`}
       >
@@ -48,7 +48,7 @@ function CompanyRow({ company }: { company: CompanySummary }) {
           <InvitationBadge status={owner.status} />
         </span>
         <ChevronRight className="size-5 shrink-0 max-lg:text-muted-foreground" />
-      </Link>
+      </PageLink>
     </li>
   )
 }

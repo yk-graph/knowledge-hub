@@ -1,10 +1,10 @@
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { InvitationBadge } from '@/components/invitation-badge'
 import { InviteOwnerDialog, ResendInviteButton } from '@/components/admin/owner-invitation'
+import { PageLink } from '@/components/navigation'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { buttonVariants } from '@/components/ui/button'
 import { formatDate } from '@/lib/format-date'
@@ -72,7 +72,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ code: 
 
   return (
     <>
-      <Link
+      <PageLink
         href="/admin/companies"
         className={cn(
           buttonVariants({ variant: 'link', size: 'lg' }),
@@ -81,7 +81,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ code: 
       >
         <ChevronLeft />
         Companies
-      </Link>
+      </PageLink>
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold break-words">{company.name}</h1>
         <p className="text-sm text-muted-foreground">Code: {company.code}</p>

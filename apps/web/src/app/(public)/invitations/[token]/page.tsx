@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { connection } from 'next/server'
 
 import { AuthPage } from '@/components/auth/auth-page'
 import { JoinForm } from '@/components/auth/join-form'
+import { PageLink } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { findInvitation, type OpenInvitation } from '@/server/invitations/accept'
 
@@ -50,7 +50,12 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
         title="This link does not work"
         description="It has expired, or a newer invitation was sent. Ask the person who invited you to send it again."
       >
-        <Button variant="outline" size="lg" nativeButton={false} render={<Link href="/login" />}>
+        <Button
+          variant="outline"
+          size="lg"
+          nativeButton={false}
+          render={<PageLink href="/login" />}
+        >
           Go to log in
         </Button>
       </AuthPage>
