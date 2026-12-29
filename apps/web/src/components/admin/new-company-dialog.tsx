@@ -5,9 +5,9 @@ import { useActionState, useState } from 'react'
 
 import { createCompanyAction, type CompanyFormState } from '@/actions/companies'
 import { LoadingOverlay } from '@/components/loading-overlay'
-import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
+import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -53,8 +53,10 @@ function NewCompanyForm() {
           hyphens, up to 16. You cannot change it later.
         </FieldDescription>
       </Field>
-      <PageDialogFooter>
-        <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+      <PageDialogFooter pending={pending}>
+        <DialogClose disabled={pending} render={<Button variant="outline" />}>
+          Cancel
+        </DialogClose>
         <Button type="submit" disabled={pending}>
           Create company
         </Button>
@@ -66,7 +68,7 @@ function NewCompanyForm() {
 
 export function NewCompanyDialog({ first = false }: { first?: boolean }) {
   return (
-    <Dialog>
+    <PageDialog>
       <DialogTrigger render={<Button size="lg" className={first ? 'w-full' : undefined} />}>
         {!first && <Plus />}
         New company
@@ -77,6 +79,6 @@ export function NewCompanyDialog({ first = false }: { first?: boolean }) {
       >
         <NewCompanyForm />
       </PageDialogContent>
-    </Dialog>
+    </PageDialog>
   )
 }

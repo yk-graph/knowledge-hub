@@ -6,9 +6,9 @@ import { useState, useTransition } from 'react'
 
 import { checkStoreAction, createStoreAction, type StoreResult } from '@/actions/stores'
 import { LoadingOverlay } from '@/components/loading-overlay'
-import { PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogTrigger } from '@/components/ui/dialog'
+import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -73,8 +73,13 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
         <p className="text-sm break-words text-muted-foreground">
           {`It is used in page addresses and in the number of each knowledge, like ${company}_${store.code}_0001.`}
         </p>
-        <PageDialogFooter>
-          <Button variant="outline" size="lg" onClick={() => setConfirming(false)}>
+        <PageDialogFooter pending={pending}>
+          <Button
+            variant="outline"
+            size="lg"
+            disabled={pending}
+            onClick={() => setConfirming(false)}
+          >
             Back
           </Button>
           <Button size="lg" disabled={pending} onClick={add}>
@@ -138,8 +143,10 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           <FieldError id="store-time-zone-error">{errors.timezone}</FieldError>
         </Field>
         <FieldError>{errors.form}</FieldError>
-        <PageDialogFooter>
-          <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+        <PageDialogFooter pending={pending}>
+          <DialogClose disabled={pending} render={<Button variant="outline" />}>
+            Cancel
+          </DialogClose>
           <Button type="submit" disabled={pending}>
             Next
           </Button>
@@ -160,12 +167,12 @@ export function AddStoreDialog({ company, first = false }: { company: string; fi
   }
 
   return (
-    <Dialog open={open} onOpenChange={change}>
+    <PageDialog open={open} onOpenChange={change}>
       <DialogTrigger render={<Button size="lg" className={first ? 'w-full' : undefined} />}>
         {!first && <Plus />}
         Add a store
       </DialogTrigger>
       <AddStoreSteps key={round} company={company} onAdded={() => setOpen(false)} />
-    </Dialog>
+    </PageDialog>
   )
 }
