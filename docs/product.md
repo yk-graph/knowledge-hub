@@ -35,7 +35,7 @@ One person has one account with a membership per store (one per company for owne
 - **Media**: videos and voice recordings are up to 1 minute, everywhere. Videos are compressed to 720p with their sound, and stored with photos in Cloudflare R2. The author sees "processing" until compression is done. Videos are not transcribed in the MVP. A weekly job deletes photos and videos that nothing uses.
 - **View counts**: visible to anyone who can see the item, counted by the app's own records. Views by super admins are left out of usage numbers.
 - **Access logs**: who viewed which page and when, and daily totals per page, for super admins only. A day follows the store's local time. Everything is kept in the MVP, with no way to delete it. Google Analytics is not used after sign-in.
-- **Sign-in**: email and password only in the MVP, with stateful sessions. Only the service introduction page is public, with one exception: the title, description, and image in the link preview of a post ([ADR 0013](adr/0013-public-link-previews.md)).
+- **Sign-in**: email and password only in the MVP, with stateful sessions. Only the service introduction, the privacy policy, and what signing in itself needs are public ([spec](specs/public-pages/spec.md)), with one exception: the title, description, and image in the link preview of a post ([ADR 0013](adr/0013-public-link-previews.md)).
 - **Language**: the UI and knowledge are in English first. Only Ask accepts questions in other languages in the MVP. Phase 2 may add Korean, Japanese, and Spanish, so the structure must allow it.
 
 ## Finding knowledge
