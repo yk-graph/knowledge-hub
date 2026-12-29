@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
 import { createSuperAdmin } from '../users/create-super-admin'
-import { cookieOf, newAddress, post, signIn } from '../../../test/sign-in'
+import { cookieOf, newAddress, post, signIn } from '../../../utils/tests/sign-in'
 import { db } from './db'
 
 const { User } = db.orm.public

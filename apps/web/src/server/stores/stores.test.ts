@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
-import { endLink, newCompany } from '../../../test/factories/company'
+import { endLink, newCompany } from '../../../utils/tests/company'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
 import { checkStore, createStore, FIRST_CATEGORIES, listStores } from './stores'

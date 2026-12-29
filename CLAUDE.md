@@ -21,7 +21,7 @@ A web app where restaurant staff find the current, valid version of their store'
   - `components/` and `lib/`: components, and small helpers for the screens.
   - `server/`: business rules and database access, without Next.js or React.
   - `validation/`: rules about input as Zod schemas, and nothing else ([ADR 0011](docs/adr/0011-zod.md)).
-  - Tests sit next to the file they test, with its name: `invitations.ts` and `invitations.test.ts`. Shared helpers are in `apps/web/test/`, and functions that create test data in `apps/web/test/factories/`.
+  - Tests sit next to the file they test, with its name: `invitations.ts` and `invitations.test.ts`. What several tests share is in `apps/web/utils/tests/`.
 - `apps/video-compressor`: an AWS Lambda function that only compresses videos ([ADR 0002](docs/adr/0002-video-compression-on-lambda.md)).
 - `apps/web` and PostgreSQL run on the owner's Mac mini ([ADR 0004](docs/adr/0004-host-on-the-mac-mini.md)).
 - Add `packages/` only when both apps need the same code.

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
-import { newCompany, newUser } from '../../../test/factories/company'
+import { newCompany, newUser } from '../../../utils/tests/company'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
 import {
