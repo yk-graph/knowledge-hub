@@ -12,7 +12,7 @@ The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/De
 | Search                    | `search_chunks`                                                             |
 | Posts                     | `posts`, `post_checks`, `post_media`, `post_knowledge_links`                |
 
-The view `knowledge_list` joins items with the title of their valid version. `access_logs` is in the diagram too. The tables for posts are a proposal and not in the diagram yet. `knowledge_translations` is a candidate for later and is not created in the MVP.
+The view `knowledge_list` joins items with the title of their valid version. `access_logs` is in the diagram too. The tables for posts are not in the diagram yet. `knowledge_translations` is a candidate for later and is not created in the MVP.
 
 ## Rules
 

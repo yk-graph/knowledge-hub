@@ -68,7 +68,7 @@ The MVP also includes [posts](specs/posts/spec.md), password reset, restoring ar
 
 ## Open
 
-- Posts: the open questions and proposals in their [spec](specs/posts/spec.md#open-questions).
+- Posts: the open questions in their [spec](specs/posts/spec.md#open-questions).
 - The screen for creating knowledge: authors never write Markdown, and AI and the input screen shape it (proposal). Whether the LLM gateway's model can read text in photos is not tested yet.
 - Drafts: they are stored only when the author saves (proposal).
 - What the weekly job counts as unused: it leaves alone files less than a day old, and files attached to a saved draft or an old version (proposals).

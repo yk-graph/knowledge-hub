@@ -6,8 +6,6 @@ Managers and staff send short news to a WhatsApp group, such as something that h
 
 A post is news for now, listed by date. [Knowledge](../../product.md#rules) is how to do something, valid until it changes. Posts were agreed with the owner on 2026-12-29 and are part of the MVP.
 
-Items marked "(proposal)" were suggested to the owner and not confirmed one by one.
-
 ## Goals
 
 - Everyone in a store can post news in a few moments, by typing or speaking.
@@ -18,8 +16,8 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 ## Non-goals
 
 - A weekly summary written by AI. A store has about 5 to 10 posts a week, so people can read them all.
-- RAG search. Ask does not search posts (proposal).
-- Checking for similar posts, replies, and notifications (proposal).
+- RAG search. Ask does not search posts.
+- Checking for similar posts, replies, and notifications.
 - Pictures drawn by AI for the link preview.
 
 ## Requirements
@@ -30,10 +28,10 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 2. Text is required. Photos and videos are optional, up to 10 in total per post, because posts in WhatsApp often have 5 or 6 photos. The limits for media in [product.md](../../product.md#rules) apply. The text is one field, not divided into sections like knowledge. It is plain text with line breaks, without Markdown, and is shown as it was entered.
 3. Text is typed or spoken. Speech is recorded for up to 1 minute and turned into text with Whisper, as in creating knowledge, because posts can get long. The recording is deleted once the text exists.
 4. AI always improves the text before it is published. From it, AI also writes a title and a description of up to 80 characters, and suggests a category.
-5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge (proposal).
+5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge.
 6. The form asks authors to leave out names and other personal details, and says that the title and description can be seen without signing in.
-7. When the AI does not answer, the author can publish the text as written, with a title they type (proposal). Urgent news must not wait for the AI.
-8. Each post has one category, Uncategorized when none is chosen (proposal). Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only.
+7. When the AI does not answer, the author can publish the text as written, with a title they type. Urgent news must not wait for the AI.
+8. Each post has one category, Uncategorized when none is chosen. Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only.
 
 ### Links to knowledge
 
@@ -45,17 +43,17 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 
 12. A post is a `draft`, `active`, or `archived`, with the same meaning as for knowledge. It is never deleted from the database.
 13. Only the author sees a draft.
-14. The author can edit a post (proposal). The author, store managers, and higher can archive it (proposal). Editing does not create versions, and keeps the checks (proposal).
+14. The author can edit a post. The author, store managers, and higher can archive it. Editing does not create versions, and keeps the checks.
 15. An archived post leaves the list and the pinned posts on the top page.
 
 ### List and page
 
 16. The list always opens with pictures. A button switches to a plain list. The choice is not remembered, but stays while moving through pages of the same list.
-17. A post without a photo or video shows the start of its text in the view with pictures (proposal).
+17. In the view with pictures, every post shows its link preview image, whether it has photos or not. Its photos and videos are on the page of the post.
 18. Filters: category, first and last date of posting, and keyword. The keyword is matched with SQL `ILIKE` against the title and text. Dates follow the store's time zone.
 19. There are 20 posts per page, newest first. The only other order is oldest first.
 20. Filters, order, page, and view are URL query parameters, as in Browse.
-21. A post the person has not checked is marked as such (proposal).
+21. A post the person has not checked is marked as such.
 
 ### Checking and pinning
 
@@ -85,6 +83,7 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 - [ ] A post made at 23:30 in the store's time zone is found under that date (test).
 - [ ] 21 posts fill two pages, without one missing or shown twice, in both orders (test).
 - [ ] The list opens with pictures again after leaving it in the plain view (browser check).
+- [ ] The view with pictures shows the link preview image of every post, with and without photos (browser check).
 - [ ] An archived post is gone from the list and the top page (test).
 - [ ] Deleting a category moves its posts to Uncategorized (test).
 - [ ] `curl` with a WhatsApp user agent and no cookie gets `og:title`, `og:description`, `og:url`, and `og:image` inside `<head>`, and no text of the post (command).
