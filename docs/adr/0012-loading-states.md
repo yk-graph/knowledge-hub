@@ -1,4 +1,4 @@
-# 0012. Skeletons for pages, a layer over the screen for actions
+# 0012. Skeletons for pages, spinners in buttons
 
 - Status: Accepted
 - Date: 2026-12-29
@@ -11,17 +11,18 @@ The owner wants to avoid `instant` on the admin, manage, and employee pages, and
 
 ## Decision
 
-- **Opening a page**: the page itself is not async. It shows its title at once and wraps the part that waits in `<Suspense>`, with a skeleton as the fallback. The skeletons are in `apps/web/src/components/skeletons.tsx`.
+- **Opening a page**: the page itself is not async. It shows its title at once and wraps the part that waits in `<Suspense>`, with a skeleton as the fallback. The skeletons are in `apps/web/src/components/shared/skeletons.tsx`.
 - **Layouts**: only the menu and the heading wait, each in its own `<Suspense>`. The content of the page never waits for the layout.
-- **Saving, sending, logging in, and logging out**: `LoadingOverlay` covers the screen with a half-transparent black layer and a spinner. It is a native `<dialog>` opened with `showModal()`, so the browser blocks the mouse, touch, and the keyboard, also over an open dialog. It becomes visible after 150 ms, so it does not flash.
+- **Saving, sending, logging in, and logging out**: the pressed button shows a spinner instead of its text and cannot be pressed again (`loading` on `Button`). Its width stays the same.
+- **Dialogs**: while a form in a dialog is being saved or sent, the dialog cannot be closed (`PageDialog`), because closing it would not stop the action and could hide an error.
 - `instant` is not used.
 
 ## Alternatives considered
 
-| Option                                        | Why not chosen                                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------------------------ |
-| The layer over the current page for links too | The current page stays until the next one is ready, which needs `instant = false`    |
-| `loading.tsx`                                 | It also applies to the pages below its folder, and is not visible in the page itself |
+| Option                              | Why not chosen                                                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A black layer over the whole screen | Simpler to see what is loading on the button itself, and the screen does not turn dark on every save. For links, it would also need `instant = false` |
+| `loading.tsx`                       | It also applies to the pages below its folder, and is not visible in the page itself                                                                  |
 
 ## Consequences
 
