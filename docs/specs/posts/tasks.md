@@ -1,6 +1,6 @@
 # Tasks
 
-Design the screens in Figma and add the tables to the ER diagram before starting. Tasks 2, 5, 7, and 8 need parts that are not built yet: calling the LLM gateway, uploading media, the knowledge pages, and voice input.
+Design the screens in Figma and add the tables to the ER diagram before starting. Also add the author and date filters to the Browse screens in Figma, which only have name and category. Tasks 2, 5, 7, and 8 need parts that are not built yet: calling the LLM gateway, uploading media, the knowledge pages, and voice input.
 
 - [ ] 1. Tables, and the functions in `src/server/posts/` with their permission tests
 - [ ] 2. Writing with AI, drafts, editing, and archiving

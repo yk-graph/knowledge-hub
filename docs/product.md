@@ -52,7 +52,7 @@ One person has one account with a membership per store (one per company for owne
 ### Browse
 
 - A list filtered with SQL only, without AI. Conditions are URL query parameters.
-- Filters: name (fuzzy), author, first and last date, and category. Author and dates mean the person and date each row shows (proposal). Linking knowledge to a [post](specs/posts/spec.md) uses the same search. Order: newest update (default), oldest update, or editor name.
+- Filters: name (fuzzy), author, first and last date, and category. Author and dates mean the person who made the valid version and the date it was published, as each row shows. Linking knowledge to a [post](specs/posts/spec.md) uses the same search. Order: newest update (default), oldest update, or editor name.
 - Each row shows the photo and name of the person who made the valid version, and the date it was published. People who left keep their name, with initials instead of the photo.
 
 ### Knowledge page
