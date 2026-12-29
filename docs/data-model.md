@@ -12,7 +12,7 @@ The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/De
 | Search                    | `search_chunks`                                                             |
 | Posts                     | `posts`, `post_checks`, `post_media`, `post_knowledge_links`                |
 
-The view `knowledge_list` joins items with the title of their valid version. `access_logs` is in the diagram too. The tables for posts are not in the diagram yet. `knowledge_translations` is a candidate for later and is not created in the MVP.
+The view `knowledge_list` joins items with the title of their valid version. `access_logs` is in the diagram too. `knowledge_translations` is a candidate for later and is not created in the MVP.
 
 ## Rules
 
@@ -34,13 +34,13 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 
 IDs that people see are short or readable. The rest are UUID version 7, stored as text ([ADR 0007](adr/0007-better-auth.md)).
 
-| Table                                                                        | ID                                             |
-| ---------------------------------------------------------------------------- | ---------------------------------------------- |
-| `users`                                                                      | Nano ID, 8 characters                          |
-| `accounts`, `sessions`, `verifications`, `memberships`, `invitations`        | UUID version 7                                 |
-| `companies`, `stores`                                                        | A number counting up from 1                    |
-| `categories`, `knowledge_versions`, `knowledge_sections` (and `section_key`) | Nano ID, 12 characters                         |
-| `knowledge_items`                                                            | Company code, store code, and a 4-digit number |
+| Table                                                                                 | ID                                             |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| `users`                                                                               | Nano ID, 8 characters                          |
+| `accounts`, `sessions`, `verifications`, `memberships`, `invitations`                 | UUID version 7                                 |
+| `companies`, `stores`                                                                 | A number counting up from 1                    |
+| `categories`, `knowledge_versions`, `knowledge_sections` (and `section_key`), `posts` | Nano ID, 12 characters                         |
+| `knowledge_items`                                                                     | Company code, store code, and a 4-digit number |
 
 - `companies.code` and `stores.code` are chosen freely, such as `cmarket` and `main-st`: up to 16 lowercase letters, numbers, and hyphens. A company code is unique. A store code is unique within its company.
 - A code never changes once it is set, because knowledge IDs and URLs contain it. The app must refuse the change. The database does not.

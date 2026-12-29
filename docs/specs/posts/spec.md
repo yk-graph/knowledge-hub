@@ -31,7 +31,7 @@ A post is news for now, listed by date. [Knowledge](../../product.md#rules) is h
 5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge.
 6. The form asks authors to leave out names and other personal details, and says that the title and description can be seen without signing in.
 7. When the AI does not answer, the author can publish the text as written, with a title they type. Urgent news must not wait for the AI.
-8. Each post has one category, Uncategorized when none is chosen. Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only.
+8. Each post has one category, Uncategorized when none is chosen. Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only. The categories page counts both, and says how many of each move when one is deleted.
 
 ### Links to knowledge
 
@@ -102,4 +102,4 @@ A post is news for now, listed by date. [Knowledge](../../product.md#rules) is h
 
 ## Open questions
 
-- The screens are not designed yet, including where pinned posts go on the top page, where Ask comes first.
+- The screens are drawn in Figma ([posts](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=51-2), rows 9 and 10, and [the shared link](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-4)) and wait for the owner's confirmation. In the proposal, pinned posts are a small box above the microphone in Ask, and Posts is a third tab next to Ask and Browse.
