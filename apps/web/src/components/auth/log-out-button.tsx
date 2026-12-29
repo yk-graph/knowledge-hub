@@ -1,26 +1,36 @@
 'use client'
 
+import { LogOut } from 'lucide-react'
 import { useTransition } from 'react'
 
-import { LoadingOverlay } from '@/components/loading-overlay'
-import { buttonVariants } from '@/components/ui/button'
+import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 import { logOut } from '@/lib/log-out'
 
-export function LogOutTrigger(props: Omit<React.ComponentProps<'button'>, 'type' | 'onClick'>) {
+export function LogOutItem({ className, icon = false }: { className: string; icon?: boolean }) {
   const [pending, startTransition] = useTransition()
 
   return (
-    <>
-      <button type="button" {...props} onClick={() => startTransition(logOut)} />
-      {pending && <LoadingOverlay />}
-    </>
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() => startTransition(logOut)}
+      className={className}
+    >
+      {icon && !pending && <LogOut className="text-muted-foreground" />}
+      {icon && pending && <Spinner />}
+      Log out
+      {!icon && pending && <Spinner className="ml-2" />}
+    </button>
   )
 }
 
 export function LogOutButton() {
+  const [pending, startTransition] = useTransition()
+
   return (
-    <LogOutTrigger className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+    <Button variant="outline" size="lg" loading={pending} onClick={() => startTransition(logOut)}>
       Log out
-    </LogOutTrigger>
+    </Button>
   )
 }

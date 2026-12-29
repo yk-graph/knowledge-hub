@@ -1,12 +1,12 @@
 'use client'
 
 import { cn } from 'cn'
-import { BookOpen, LogOut, Menu, Store, X } from 'lucide-react'
+import { BookOpen, Menu, Store, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
-import { LogOutTrigger } from '@/components/auth/log-out-button'
+import { LogOutItem } from '@/components/auth/log-out-button'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 
@@ -46,10 +46,7 @@ export function ManageSidebar({ company }: { company: Company }) {
           </Link>
         ))}
       </nav>
-      <LogOutTrigger className={sidebarItem}>
-        <LogOut className="text-muted-foreground" />
-        Log out
-      </LogOutTrigger>
+      <LogOutItem className={sidebarItem} icon />
     </div>
   )
 }
@@ -96,7 +93,7 @@ export function ManageHeader({ company }: { company: Company }) {
                 {label}
               </Link>
             ))}
-            <LogOutTrigger className={sheetItem}>Log out</LogOutTrigger>
+            <LogOutItem className={sheetItem} />
           </nav>
         </SheetContent>
       </Sheet>
