@@ -1,17 +1,13 @@
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { AddCategoryDialog, CategoryActions } from '@/components/manage/category-actions'
 import { Row, RowList, RowText, Section } from '@/components/manage/section'
+import { RowListSkeleton } from '@/components/skeletons'
 import { requireStore } from '@/lib/session'
 import { listCategories } from '@/server/categories/categories'
 
-export const instant = false
-
-export default async function CategoriesPage({
-  params,
-}: {
-  params: Promise<{ company: string; store: string }>
-}) {
+async function Categories({ params }: { params: Promise<{ company: string; store: string }> }) {
   const codes = await params
   const { user, company, store } = await requireStore(codes.company, codes.store)
   const categories = await listCategories(user, company.code, store.code)
@@ -30,5 +26,23 @@ export default async function CategoriesPage({
         ))}
       </RowList>
     </Section>
+  )
+}
+
+export default function CategoriesPage({
+  params,
+}: {
+  params: Promise<{ company: string; store: string }>
+}) {
+  return (
+    <Suspense
+      fallback={
+        <Section title="Categories">
+          <RowListSkeleton />
+        </Section>
+      }
+    >
+      <Categories params={params} />
+    </Suspense>
   )
 }

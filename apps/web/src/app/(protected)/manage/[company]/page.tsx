@@ -1,14 +1,14 @@
 import { ChevronRight, Store } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { InvitationBadge } from '@/components/invitation-badge'
 import { AddStoreDialog } from '@/components/manage/add-store-dialog'
+import { TableSkeleton } from '@/components/skeletons'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireCompany } from '@/lib/session'
 import { listStores, type StoreManager, type StoreSummary } from '@/server/stores/stores'
-
-export const instant = false
 
 const columns =
   'lg:grid lg:grid-cols-[10rem_6.875rem_minmax(0,1fr)_5.625rem_1.25rem] lg:gap-x-4 lg:px-4'
@@ -57,7 +57,7 @@ function StoreRow({ company, store }: { company: string; store: StoreSummary }) 
   )
 }
 
-export default async function StoresPage({ params }: { params: Promise<{ company: string }> }) {
+async function Stores({ params }: { params: Promise<{ company: string }> }) {
   const { user, company } = await requireCompany((await params).company)
   const result = await listStores(user, company.code)
   if (!result) notFound()
@@ -106,5 +106,20 @@ export default async function StoresPage({ params }: { params: Promise<{ company
         </ul>
       </div>
     </>
+  )
+}
+
+export default function StoresPage({ params }: { params: Promise<{ company: string }> }) {
+  return (
+    <Suspense
+      fallback={
+        <>
+          <h1 className="flex min-h-10 items-center text-2xl font-bold">Stores</h1>
+          <TableSkeleton />
+        </>
+      }
+    >
+      <Stores params={params} />
+    </Suspense>
   )
 }

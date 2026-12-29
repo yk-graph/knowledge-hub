@@ -1,21 +1,18 @@
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
 import { StoreTabs } from '@/components/manage/store-tabs'
+import { Loading, TextSkeleton } from '@/components/skeletons'
 import { buttonVariants } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { requireStore } from '@/lib/session'
 import { timeZoneDetail } from '@/lib/time-zones'
 
-export const instant = false
+type Params = Promise<{ company: string; store: string }>
 
-export default async function StoreLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode
-  params: Promise<{ company: string; store: string }>
-}) {
+async function StoreHeading({ params }: { params: Params }) {
   const codes = await params
   const { company, store } = await requireStore(codes.company, codes.store)
 
@@ -38,6 +35,32 @@ export default async function StoreLayout({
         </p>
       </div>
       <StoreTabs company={company.code} store={store.code} />
+    </>
+  )
+}
+
+function StoreHeadingSkeleton() {
+  return (
+    <Loading className="flex flex-col gap-5 lg:gap-6">
+      <Skeleton className="my-3 h-4 w-20" />
+      <TextSkeleton />
+      <Skeleton className="h-12 w-full max-w-87.5 rounded-lg" />
+    </Loading>
+  )
+}
+
+export default function StoreLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode
+  params: Params
+}) {
+  return (
+    <>
+      <Suspense fallback={<StoreHeadingSkeleton />}>
+        <StoreHeading params={params} />
+      </Suspense>
       {children}
     </>
   )
