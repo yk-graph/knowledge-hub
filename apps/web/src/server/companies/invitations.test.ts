@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
+import { endLink, newCompany, newUser } from '../../../utils/tests/company'
 import { hashToken } from '../invitations/link'
 import { db } from '../lib/db'
 import { ForbiddenError } from '../lib/errors'
@@ -13,18 +14,11 @@ vi.mock('../lib/mail', async (importOriginal) => ({
   sendMail: vi.fn(),
 }))
 
-const { User, Company, Membership, Invitation } = db.orm.public
+const { Membership, Invitation } = db.orm.public
 const DAY_MS = 24 * 60 * 60 * 1000
 
 let superAdmin: SignedInUser
 let owner: SignedInUser
-let companyNumber = 0
-
-const newCompany = async () => {
-  const code = `invited-${++companyNumber}`
-  const { id } = await Company.create({ name: `Invited ${companyNumber}`, code })
-  return { id, code }
-}
 
 const invitationsOf = (companyId: number) => Invitation.where({ companyId }).all()
 
@@ -39,12 +33,8 @@ const tokenIn = (mail: Mail) => {
 }
 
 beforeAll(async () => {
-  const create = async (name: string, isSuperAdmin: boolean) => {
-    const user = await User.create({ name, email: `${name}@invitations.example`, isSuperAdmin })
-    return { id: user.id, name, email: user.email, isSuperAdmin }
-  }
-  superAdmin = await create('admin', true)
-  owner = await create('owner', false)
+  superAdmin = await newUser('admin', true)
+  owner = await newUser('owner')
 })
 
 beforeEach(() => {
@@ -55,8 +45,8 @@ beforeEach(() => {
 afterAll(() => db.close())
 
 test('refuses signed-out visitors and users who are not super admins, even an owner', async () => {
-  const { id, code } = await newCompany()
-  await Membership.create({ userId: owner.id, companyId: id, role: 'owner' })
+  const { code, join } = await newCompany('no-invites')
+  await join(owner, 'owner')
 
   for (const user of [null, owner]) {
     await expect(inviteOwner(user, code, 'a@example.com')).rejects.toThrow(ForbiddenError)
@@ -73,7 +63,7 @@ test('invites nobody to an unknown company', async () => {
 })
 
 test('invites an owner for 7 days and stores only the hash of the token', async () => {
-  const { id, code } = await newCompany()
+  const { id, code } = await newCompany('first-invite')
 
   expect(await inviteOwner(superAdmin, code, ' Owner@Example.com ')).toEqual({
     ok: true,
@@ -94,7 +84,7 @@ test('invites an owner for 7 days and stores only the hash of the token', async 
 })
 
 test('refuses something that is not an email address', async () => {
-  const { id, code } = await newCompany()
+  const { id, code } = await newCompany('bad-email')
 
   expect(await inviteOwner(superAdmin, code, 'owner')).toEqual({
     ok: false,
@@ -104,9 +94,10 @@ test('refuses something that is not an email address', async () => {
 })
 
 test('replaces the link when sending an expired invitation again', async () => {
-  const { id, code } = await newCompany()
+  const { id, code } = await newCompany('expired-invite')
   await inviteOwner(superAdmin, code, 'owner@example.com')
-  await Invitation.where({ companyId: id }).updateFirst({ expiresAt: new Date(Date.now() - 1) })
+  const [invitation] = await invitationsOf(id)
+  await endLink(invitation.id)
   expect(await ownerOf(code)).toMatchObject({ status: 'expired' })
 
   expect(await resendOwnerInvitation(superAdmin, code)).toEqual({
@@ -121,13 +112,13 @@ test('replaces the link when sending an expired invitation again', async () => {
 })
 
 test('has nothing to send again before the first invitation', async () => {
-  const { code } = await newCompany()
+  const { code } = await newCompany('never-invited')
 
   expect(await resendOwnerInvitation(superAdmin, code)).toEqual({ ok: false, error: 'not_invited' })
 })
 
 test('changes nothing when the email cannot be sent', async () => {
-  const { id, code } = await newCompany()
+  const { id, code } = await newCompany('mail-failed')
   const failed = { ok: false, error: 'mail_failed' }
 
   vi.mocked(sendMail).mockRejectedValueOnce(new MailError('refused'))
@@ -142,8 +133,8 @@ test('changes nothing when the email cannot be sent', async () => {
 })
 
 test('shows an owner who joined, until the membership is disabled', async () => {
-  const { id, code } = await newCompany()
-  const membership = await Membership.create({ userId: owner.id, companyId: id, role: 'owner' })
+  const { code, join } = await newCompany('owner-joined')
+  const membership = await join(owner, 'owner')
 
   expect(await ownerOf(code)).toMatchObject({ status: 'joined', name: 'owner', email: owner.email })
   const refused = { ok: false, error: 'already_joined' }

@@ -14,6 +14,6 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve(import.meta.dirname, 'src') } },
   test: {
     include: ['src/**/*.test.ts', 'eslint-rules/**/*.test.mjs'],
-    globalSetup: './test/database.ts',
+    globalSetup: './utils/tests/database.ts',
   },
 })
