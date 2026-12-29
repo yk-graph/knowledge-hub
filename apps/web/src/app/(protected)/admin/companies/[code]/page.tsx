@@ -2,17 +2,17 @@ import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { InvitationBadge } from '@/components/invitation-badge'
 import { InviteOwnerDialog, ResendInviteButton } from '@/components/admin/owner-invitation'
+import { CardSkeleton, Loading, TextSkeleton } from '@/components/skeletons'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { buttonVariants } from '@/components/ui/button'
 import { formatDate } from '@/lib/format-date'
 import { initialsOf } from '@/lib/initials'
 import { requireSuperAdmin } from '@/lib/session'
 import { getCompany, type Owner } from '@/server/companies/companies'
-
-export const instant = false
 
 const ownerDetail = (owner: Exclude<Owner, { status: 'not_invited' }>) => {
   switch (owner.status) {
@@ -65,23 +65,13 @@ function OwnerCard({ owner, code }: { owner: Owner; code: string }) {
   )
 }
 
-export default async function CompanyPage({ params }: { params: Promise<{ code: string }> }) {
+async function CompanyDetail({ params }: { params: Promise<{ code: string }> }) {
   const user = await requireSuperAdmin()
   const company = await getCompany(user, (await params).code)
   if (!company) notFound()
 
   return (
     <>
-      <Link
-        href="/admin/companies"
-        className={cn(
-          buttonVariants({ variant: 'link', size: 'lg' }),
-          'self-start has-[>svg]:pl-0',
-        )}
-      >
-        <ChevronLeft />
-        Companies
-      </Link>
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold break-words">{company.name}</h1>
         <p className="text-sm text-muted-foreground">Code: {company.code}</p>
@@ -109,6 +99,44 @@ export default async function CompanyPage({ params }: { params: Promise<{ code: 
           </ul>
         )}
       </section>
+    </>
+  )
+}
+
+function CompanySkeleton() {
+  return (
+    <>
+      <Loading>
+        <TextSkeleton />
+      </Loading>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl/7 font-semibold">Owner</h2>
+        <CardSkeleton />
+      </section>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl/7 font-semibold">Stores</h2>
+        <CardSkeleton />
+      </section>
+    </>
+  )
+}
+
+export default function CompanyPage({ params }: { params: Promise<{ code: string }> }) {
+  return (
+    <>
+      <Link
+        href="/admin/companies"
+        className={cn(
+          buttonVariants({ variant: 'link', size: 'lg' }),
+          'self-start has-[>svg]:pl-0',
+        )}
+      >
+        <ChevronLeft />
+        Companies
+      </Link>
+      <Suspense fallback={<CompanySkeleton />}>
+        <CompanyDetail params={params} />
+      </Suspense>
     </>
   )
 }

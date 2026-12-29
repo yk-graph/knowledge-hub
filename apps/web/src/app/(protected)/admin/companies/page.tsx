@@ -1,13 +1,13 @@
 import { Building2, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
 import { NewCompanyDialog } from '@/components/admin/new-company-dialog'
 import { InvitationBadge } from '@/components/invitation-badge'
+import { TableSkeleton } from '@/components/skeletons'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { requireSuperAdmin } from '@/lib/session'
 import { listCompanies, type CompanySummary, type Owner } from '@/server/companies/companies'
-
-export const instant = false
 
 const columns =
   'lg:grid lg:grid-cols-[10rem_6.875rem_3.125rem_minmax(0,1fr)_5.625rem_1.25rem] lg:gap-x-4 lg:px-4'
@@ -53,7 +53,7 @@ function CompanyRow({ company }: { company: CompanySummary }) {
   )
 }
 
-export default async function CompaniesPage() {
+async function Companies() {
   const companies = await listCompanies(await requireSuperAdmin())
 
   if (companies.length === 0)
@@ -100,5 +100,20 @@ export default async function CompaniesPage() {
         </ul>
       </div>
     </>
+  )
+}
+
+export default function CompaniesPage() {
+  return (
+    <Suspense
+      fallback={
+        <>
+          <h1 className="flex min-h-10 items-center text-2xl font-bold">Companies</h1>
+          <TableSkeleton />
+        </>
+      }
+    >
+      <Companies />
+    </Suspense>
   )
 }
