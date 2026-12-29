@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
 import { AddCategoryDialog, CategoryActions } from '@/components/manage/category-actions'
-import { Row, RowList, RowText, Section } from '@/components/manage/section'
-import { RowListSkeleton } from '@/components/skeletons'
+import { Row, RowList, RowText, Section } from '@/components/shared/section'
+import { RowListSkeleton } from '@/components/shared/skeletons'
 import { requireStore } from '@/lib/session'
 import { listCategories } from '@/server/categories/categories'
 

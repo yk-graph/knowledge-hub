@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import { AdminHeader, AdminSidebar } from '@/components/admin/admin-menu'
-import { MenuSkeleton } from '@/components/skeletons'
+import { MenuSkeleton } from '@/components/shared/skeletons'
 import { Toaster } from '@/components/ui/toast'
 import { requireSuperAdmin } from '@/lib/session'
 

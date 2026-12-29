@@ -1,7 +1,7 @@
 import { BookOpen } from 'lucide-react'
 import { Suspense } from 'react'
 
-import { ComingSoon } from '@/components/coming-soon'
+import { ComingSoon } from '@/components/shared/coming-soon'
 import { requireCompany } from '@/lib/session'
 
 async function KnowledgeContent({ params }: { params: Promise<{ company: string }> }) {

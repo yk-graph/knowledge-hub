@@ -3,8 +3,8 @@ import { Suspense } from 'react'
 
 import { InviteDialog } from '@/components/manage/member-actions'
 import { MemberList } from '@/components/manage/member-list'
-import { Section } from '@/components/manage/section'
-import { RowListSkeleton } from '@/components/skeletons'
+import { Section } from '@/components/shared/section'
+import { RowListSkeleton } from '@/components/shared/skeletons'
 import { requireStore } from '@/lib/session'
 import { listMembers } from '@/server/members/members'
 

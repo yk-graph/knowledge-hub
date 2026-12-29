@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 
-import { Row, RowList } from '@/components/manage/section'
+import { Row, RowList } from '@/components/shared/section'
 import { Skeleton } from '@/components/ui/skeleton'
 
 const threeRows = [1, 2, 3]

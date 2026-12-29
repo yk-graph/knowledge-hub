@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react'
 
 import { inviteOwnerAction, resendOwnerInvitationAction } from '@/actions/companies'
-import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
+import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/shared/page-dialog'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldError } from '@/components/ui/field'

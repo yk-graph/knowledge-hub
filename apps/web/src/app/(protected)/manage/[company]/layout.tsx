@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
 import { ManageHeader, ManageSidebar } from '@/components/manage/manage-menu'
-import { MenuSkeleton } from '@/components/skeletons'
+import { MenuSkeleton } from '@/components/shared/skeletons'
 import { Toaster } from '@/components/ui/toast'
 import { requireCompany } from '@/lib/session'
 

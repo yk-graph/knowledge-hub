@@ -1,4 +1,4 @@
-import { Loading, TextSkeleton } from '@/components/skeletons'
+import { Loading, TextSkeleton } from '@/components/shared/skeletons'
 import { Skeleton } from '@/components/ui/skeleton'
 
 const pageClassName =

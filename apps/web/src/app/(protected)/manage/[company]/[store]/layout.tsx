@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 
 import { StoreTabs } from '@/components/manage/store-tabs'
-import { Loading, TextSkeleton } from '@/components/skeletons'
+import { Loading, TextSkeleton } from '@/components/shared/skeletons'
 import { buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { requireStore } from '@/lib/session'

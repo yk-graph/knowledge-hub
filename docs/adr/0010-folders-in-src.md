@@ -15,7 +15,7 @@ In `apps/web/src/`:
 | ------------- | --------------------------------------------------------------------------------------------------------- |
 | `app/`        | Screens (`.tsx`), and the route handlers in `api/`                                                        |
 | `actions/`    | Server Actions, which connect the screens to `server/`                                                    |
-| `components/` | Components                                                                                                |
+| `components/` | Components, in a folder per feature. `ui/` holds shadcn/ui, and `shared/` what several features use       |
 | `lib/`        | Small helpers for the screens, such as `session.ts`, which redirects people who may not enter             |
 | `server/`     | Business rules and database access, without Next.js or React ([ADR 0001](0001-web-and-api-in-one-app.md)) |
 | `validation/` | Rules about input ([ADR 0011](0011-zod.md))                                                               |

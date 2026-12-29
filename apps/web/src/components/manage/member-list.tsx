@@ -1,5 +1,5 @@
 import { RemoveDialog, ResendButton } from '@/components/manage/member-actions'
-import { Row, RowList, RowText } from '@/components/manage/section'
+import { Row, RowList, RowText } from '@/components/shared/section'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { formatDate, formatShortDate } from '@/lib/format-date'
