@@ -1,13 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { connection } from 'next/server'
+import { Suspense } from 'react'
 
-import { AuthPage } from '@/components/auth/auth-page'
+import { AuthPage, AuthPageSkeleton } from '@/components/auth/auth-page'
 import { JoinForm } from '@/components/auth/join-form'
 import { Button } from '@/components/ui/button'
 import { findInvitation, type OpenInvitation } from '@/server/invitations/accept'
-
-export const instant = false
 
 export const metadata: Metadata = {
   title: 'Invitation | KnowledgeHub',
@@ -39,7 +38,7 @@ const textsFor = ({ role, companyName, storeName, hasAccount }: OpenInvitation) 
   }
 }
 
-export default async function InvitationPage({ params }: { params: Promise<{ token: string }> }) {
+async function Invitation({ params }: { params: Promise<{ token: string }> }) {
   await connection()
   const { token } = await params
   const invitation = await findInvitation(token)
@@ -66,5 +65,13 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
         submitLabel={submitLabel}
       />
     </AuthPage>
+  )
+}
+
+export default function InvitationPage({ params }: { params: Promise<{ token: string }> }) {
+  return (
+    <Suspense fallback={<AuthPageSkeleton />}>
+      <Invitation params={params} />
+    </Suspense>
   )
 }
