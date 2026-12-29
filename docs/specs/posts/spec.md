@@ -38,8 +38,8 @@ Items marked "(proposal)" were suggested to the owner and not confirmed one by o
 ### Links to knowledge
 
 9. When writing or editing, the author can add links to knowledge that helps, as many as needed. They are shown under the text as references, never inside it.
-10. The author finds the knowledge by name, among the `active` knowledge of the same store (proposal).
-11. A link points to the knowledge item, so it always opens the valid version. Knowledge that was archived later stays in the list, marked as archived, as with bookmarks (proposal).
+10. The author finds the knowledge with the same filters as [Browse](../../product.md#browse): name, author, dates, and category, among the `active` knowledge of the same store. The search is the one Browse uses, built into the form, not a second one.
+11. A link points to the knowledge item, so it always opens the valid version. Knowledge that was archived later stays in the list, marked as archived, as with bookmarks.
 
 ### Status
 
