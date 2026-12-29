@@ -1,0 +1,100 @@
+# Posts
+
+## Background
+
+Managers and staff send short news to a WhatsApp group, such as something that happened in the kitchen, or milk that is running low. People who work every day keep up. Someone who works once a week has to scroll through everything, and news gets buried. Managers used to write a weekly summary by hand, but it was too much work and stopped.
+
+A post is news for now, listed by date. [Knowledge](../../product.md#rules) is how to do something, valid until it changes. Posts were agreed with the owner on 2026-12-29 and are part of the MVP.
+
+Items marked "(proposal)" were suggested to the owner and not confirmed one by one.
+
+## Goals
+
+- Everyone in a store can post news in a few moments, by typing or speaking.
+- Someone who was away finds what they have not read yet.
+- Store managers see who has checked a post.
+- A link to a post in WhatsApp shows what it is about.
+
+## Non-goals
+
+- A weekly summary written by AI. A store has about 5 to 10 posts a week, so people can read them all.
+- RAG search. Ask does not search posts (proposal).
+- Checking for similar posts, replies, and notifications (proposal).
+- Pictures drawn by AI for the link preview.
+
+## Requirements
+
+### Writing
+
+1. Employees, store managers, owners, and super admins can post in the stores they can open. A post belongs to one store.
+2. Text is required. Photos and videos are optional. The limits for media in [product.md](../../product.md#rules) apply.
+3. Text is typed or spoken.
+4. AI always improves the text before it is published. From it, AI also writes a title and a description of up to 80 characters, and suggests a category.
+5. The author sees the text, title, description, and link preview, and can change any of the words before publishing. The result is in English, like knowledge (proposal).
+6. The form asks authors to leave out names and other personal details, and says that the title and description can be seen without signing in.
+7. When the AI does not answer, the author can publish the text as written, with a title they type (proposal). Urgent news must not wait for the AI.
+8. Each post has one category, Uncategorized when none is chosen (proposal). Categories are the store's own and shared with knowledge. There are none for posts only or knowledge only.
+
+### Status
+
+9. A post is a `draft`, `active`, or `archived`, with the same meaning as for knowledge. It is never deleted from the database.
+10. Only the author sees a draft.
+11. The author can edit a post (proposal). The author, store managers, and higher can archive it (proposal). Editing does not create versions, and keeps the checks (proposal).
+12. An archived post leaves the list and the pinned posts on the top page.
+
+### List and page
+
+13. The list always opens with pictures. A button switches to a plain list. The choice is not remembered, but stays while moving through pages of the same list.
+14. A post without a photo or video shows the start of its text in the view with pictures (proposal).
+15. Filters: category, first and last date of posting, and keyword. The keyword is matched with SQL `ILIKE` against the title and text. Dates follow the store's time zone.
+16. There are 20 posts per page, newest first. The only other order is oldest first.
+17. Filters, order, page, and view are URL query parameters, as in Browse.
+18. A post the person has not checked is marked as such (proposal).
+
+### Checking and pinning
+
+19. Each published post has a button to say "I have checked this". Opening the post does not count as checking it.
+20. Only store managers and higher see who has checked a post, and who has not. Employees do not, even for their own posts.
+21. Store managers and higher can pin a post. It stays on the store's top page for everyone until one of them unpins it, also after a person has checked it.
+
+### Link preview
+
+22. A published post has a link to share, `/share/<token>`, with a token that is hard to guess. A button shares it through WhatsApp.
+23. The link gives its title, description, and image without signing in, and nothing else ([ADR 0013](../../adr/0013-public-link-previews.md)). Text, photos, videos, author, and checks need sign-in and access to the store.
+24. The image is made by the app from a fixed design with the title, category, and store name. It never contains a photo from the post.
+25. A signed-in person with access to the store who opens the link arrives at the post. Someone who is signed out can log in and then arrives at the post.
+26. The link of an archived post shows a general message without its title, description, or image. Search engines are told not to list any of these links.
+
+## Acceptance criteria
+
+- [ ] Each of the four roles can post. A signed-out visitor, a member of another store, and a disabled member can neither read nor change anything (tests).
+- [ ] A post without text is refused (test).
+- [ ] With the AI unavailable, a post can still be published (test, browser check).
+- [ ] Another person cannot open a draft, whatever their role (test).
+- [ ] An employee gets no data about who checked a post, also as its author, in any response from the server (test).
+- [ ] An employee cannot pin or unpin, or archive someone else's post (test).
+- [ ] Filters by category, date, and keyword work together, and `%` and `_` in a keyword are searched as they are (test).
+- [ ] A post made at 23:30 in the store's time zone is found under that date (test).
+- [ ] 21 posts fill two pages, without one missing or shown twice, in both orders (test).
+- [ ] The list opens with pictures again after leaving it in the plain view (browser check).
+- [ ] An archived post is gone from the list and the top page (test).
+- [ ] Deleting a category moves its posts to Uncategorized (test).
+- [ ] `curl` with a WhatsApp user agent and no cookie gets `og:title`, `og:description`, `og:url`, and `og:image` inside `<head>`, and no text of the post (command).
+- [ ] The preview image is at least 300 px wide and under 600 KB (command).
+- [ ] The link of an archived post contains nothing from the post (test).
+- [ ] After logging in from a link, the post opens. An address outside the app is refused as the page to return to (test).
+- [ ] The preview appears in WhatsApp on a real iPhone and a real Android phone (check by the owner).
+
+## Edge cases
+
+- The title or description is changed after the link was sent: messages already sent may keep the old preview, because WhatsApp made it when the link was sent.
+- A link is forwarded outside the store: people there see the three public parts, but not the post.
+- A pinned post is archived: it is unpinned.
+- A video is still being compressed: the post shows "processing" in its place.
+- Someone leaves the store: their posts stay, and the name is shown as for knowledge.
+
+## Open questions
+
+- Speech: the browser's Web Speech API, as in Ask, or Whisper, as in creating knowledge. The proposal is the Web Speech API: posts are short, the text appears while speaking, and AI improves it anyway.
+- How many photos and videos a post can have.
+- The screens are not designed yet, including where pinned posts go on the top page, where Ask comes first.

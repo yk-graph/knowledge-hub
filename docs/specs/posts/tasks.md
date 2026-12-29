@@ -1,0 +1,11 @@
+# Tasks
+
+Design the screens in Figma and add the tables to the ER diagram before starting. Tasks 2, 5, and 7 need parts that are not built yet: calling the LLM gateway, uploading media, and voice input.
+
+- [ ] 1. Tables, and the functions in `src/server/posts/` with their permission tests
+- [ ] 2. Writing with AI, drafts, editing, and archiving
+- [ ] 3. The list with both views, filters, order, and pages, and the page of a post
+- [ ] 4. Checking, pinning, and pinned posts on the top page
+- [ ] 5. Photos and videos
+- [ ] 6. Link previews, sharing through WhatsApp, and returning to the post after logging in
+- [ ] 7. Voice input
