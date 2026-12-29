@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from 'react'
 
-import { LoadingOverlay } from '@/components/loading-overlay'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -47,10 +46,9 @@ export function LoginForm() {
           required
         />
       </Field>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" loading={pending}>
         Log in
       </Button>
-      {pending && <LoadingOverlay />}
     </form>
   )
 }

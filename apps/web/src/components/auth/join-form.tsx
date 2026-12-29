@@ -3,7 +3,6 @@
 import { useState, useTransition } from 'react'
 
 import { acceptInvitationAction, createAccountAction, type JoinResult } from '@/actions/invitations'
-import { LoadingOverlay } from '@/components/loading-overlay'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
@@ -103,10 +102,9 @@ export function JoinForm({
           <FieldDescription id="password-help">At least 8 characters.</FieldDescription>
         )}
       </Field>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" loading={pending}>
         {submitLabel}
       </Button>
-      {pending && <LoadingOverlay />}
     </form>
   )
 }

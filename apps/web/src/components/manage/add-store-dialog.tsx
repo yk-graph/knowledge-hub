@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { useState, useTransition } from 'react'
 
 import { checkStoreAction, createStoreAction, type StoreResult } from '@/actions/stores'
-import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -82,11 +81,10 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           >
             Back
           </Button>
-          <Button size="lg" disabled={pending} onClick={add}>
+          <Button size="lg" loading={pending} onClick={add}>
             Add store
           </Button>
         </PageDialogFooter>
-        {pending && <LoadingOverlay />}
       </PageDialogContent>
     )
 
@@ -147,11 +145,10 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
           <DialogClose disabled={pending} render={<Button variant="outline" />}>
             Cancel
           </DialogClose>
-          <Button type="submit" disabled={pending}>
+          <Button type="submit" loading={pending}>
             Next
           </Button>
         </PageDialogFooter>
-        {pending && <LoadingOverlay />}
       </form>
     </PageDialogContent>
   )

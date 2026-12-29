@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from 'react'
 
-import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -53,11 +52,10 @@ export function ConfirmDialog({
           <DialogClose disabled={pending} render={<Button variant="outline" size="lg" />}>
             Cancel
           </DialogClose>
-          <Button variant="destructive" size="lg" disabled={pending} onClick={confirm}>
+          <Button variant="destructive" size="lg" loading={pending} onClick={confirm}>
             {label}
           </Button>
         </PageDialogFooter>
-        {pending && <LoadingOverlay />}
       </PageDialogContent>
     </PageDialog>
   )

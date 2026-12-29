@@ -4,7 +4,6 @@ import { Plus } from 'lucide-react'
 import { useActionState, useState } from 'react'
 
 import { createCompanyAction, type CompanyFormState } from '@/actions/companies'
-import { LoadingOverlay } from '@/components/loading-overlay'
 import { PageDialog, PageDialogContent, PageDialogFooter } from '@/components/page-dialog'
 import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
@@ -57,11 +56,10 @@ function NewCompanyForm() {
         <DialogClose disabled={pending} render={<Button variant="outline" />}>
           Cancel
         </DialogClose>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" loading={pending}>
           Create company
         </Button>
       </PageDialogFooter>
-      {pending && <LoadingOverlay />}
     </form>
   )
 }
