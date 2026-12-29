@@ -22,6 +22,8 @@ Addresses follow what a page is for, not the role of the person who opens it.
 - In `apps/web/src/app/`, pages that open without signing in are in the route group `(public)`, and all others in `(protected)`. Route groups do not change addresses. `api/` is in neither, because it has no pages.
 - `<company>` and `<store>` are the codes from [data-model.md](../data-model.md#ids).
 
+Added on 2026-12-29: `/share/<token>` is public and shows the link preview of a post ([ADR 0013](0013-public-link-previews.md)). The posts themselves are under `/<company>/<store>/posts`.
+
 ## Alternatives considered
 
 | Option                                             | Why not chosen                                                                                            |
