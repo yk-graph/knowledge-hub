@@ -87,7 +87,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 25. The message is emailed to `CONTACT_EMAIL`, and a reply goes to the sender. Nothing is stored in the database, and no email is sent to the sender, so that nobody can use the form to send email to others.
 26. After sending, `/contact/thanks/<topic>` opens. Search engines are told not to list it.
 27. A visitor can send 3 messages in 10 minutes, and all visitors together 30 a day, so that enough of the 100 emails a day of [Resend](../../adr/0008-resend.md) are left for invitations (proposal). The counts are kept in memory and start again when the app restarts. A field that people do not see catches simple bots.
-28. Once the top of the page is out of sight, a square button of 40 px at the bottom right scrolls back up smoothly. It never covers the footer.
+28. Once the top of the page is out of sight, a round button of 40 px at the bottom right scrolls back up smoothly. It never covers the footer.
 
 ## Acceptance criteria
 
