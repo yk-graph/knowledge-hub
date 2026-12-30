@@ -175,7 +175,7 @@ export function Abilities() {
       title="What you can do with it."
       description="Tell everyone what is new, and build your know-how together."
     >
-      <Tabs defaultValue="posts" className="flex flex-col gap-6 md:gap-8 lg:gap-10">
+      <Tabs defaultValue="posts" className="flex flex-col gap-6 md:gap-8">
         <TabsList aria-labelledby="abilities" className="shrink-0 gap-3 md:w-full md:gap-4">
           {abilities.map(({ photo, button }) => (
             <PhotoTab key={photo} value={photo} photo={photo} {...button} />
