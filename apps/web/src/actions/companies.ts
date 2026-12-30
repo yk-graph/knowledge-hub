@@ -3,10 +3,10 @@
 import { refresh } from 'next/cache'
 import { redirect } from 'next/navigation'
 
+import { codeFormatError, mailFailedError, nameErrors, ownerEmailError } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { createCompany } from '@/server/companies/companies'
 import { inviteOwner, resendOwnerInvitation } from '@/server/companies/invitations'
-import { codeFormatError, mailFailedError, nameErrors, ownerEmailError } from '@/lib/error-messages'
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name)

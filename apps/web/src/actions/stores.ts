@@ -1,9 +1,9 @@
 'use server'
 
+import { codeFormatError, nameErrors } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { checkStore, createStore } from '@/server/stores/stores'
 import type { StoreInput } from '@/validation/store'
-import { codeFormatError, nameErrors } from '@/lib/error-messages'
 
 const storeNameErrors = { missing: 'Enter the store name.', ...nameErrors }
 

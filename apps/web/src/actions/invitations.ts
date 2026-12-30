@@ -1,8 +1,8 @@
 'use server'
 
+import { personNameErrors } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { acceptInvitation, createInvitedAccount, type Joined } from '@/server/invitations/accept'
-import { personNameErrors } from '@/lib/error-messages'
 
 const accountErrors = {
   name: personNameErrors,

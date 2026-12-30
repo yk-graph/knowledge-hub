@@ -14,9 +14,9 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import { toast } from '@/components/ui/toast'
 import { withName } from '@/lib/code-from-name'
+import { unexpectedError } from '@/lib/error-messages'
 import { timeZoneTexts } from '@/lib/time-zones'
 import { STORE_TIME_ZONES } from '@/validation/store'
-import { unexpectedError } from '@/lib/error-messages'
 
 type Errors = Extract<StoreResult, { ok: false }>['errors'] & { form?: string }
 

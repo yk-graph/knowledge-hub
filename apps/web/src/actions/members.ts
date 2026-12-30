@@ -2,10 +2,10 @@
 
 import { refresh } from 'next/cache'
 
+import { listChangedError, mailFailedError } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { inviteMember, resendInvitation } from '@/server/members/invitations'
 import { removeMember } from '@/server/members/members'
-import { listChangedError, mailFailedError } from '@/lib/error-messages'
 
 const errors = {
   email_invalid: 'Enter an email address, such as name@example.com.',

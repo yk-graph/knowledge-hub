@@ -3,8 +3,8 @@
 import { headers } from 'next/headers'
 
 import { contactEmail } from '@/lib/contact-email'
-import { sendContactMessage } from '@/server/contact/messages'
 import { ownerEmailError, personNameErrors } from '@/lib/error-messages'
+import { sendContactMessage } from '@/server/contact/messages'
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name)
