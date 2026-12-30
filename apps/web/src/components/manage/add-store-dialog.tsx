@@ -16,12 +16,13 @@ import { toast } from '@/components/ui/toast'
 import { withName } from '@/lib/code-from-name'
 import { timeZoneTexts } from '@/lib/time-zones'
 import { STORE_TIME_ZONES } from '@/validation/store'
+import { unexpectedError } from '@/lib/error-messages'
 
 type Errors = Extract<StoreResult, { ok: false }>['errors'] & { form?: string }
 
 const failed: { ok: false; errors: Errors } = {
   ok: false,
-  errors: { form: 'Something went wrong. Reload the page and try again.' },
+  errors: { form: unexpectedError.reload },
 }
 
 const emptyStore = { name: '', code: '', timezone: STORE_TIME_ZONES[0] as string }

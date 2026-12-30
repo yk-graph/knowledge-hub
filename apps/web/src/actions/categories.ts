@@ -4,12 +4,13 @@ import { refresh } from 'next/cache'
 
 import { currentUser } from '@/lib/session'
 import { addCategory, deleteCategory, renameCategory } from '@/server/categories/categories'
+import { listChangedError } from '@/lib/error-messages'
 
 const errors = {
   missing: 'Enter a name.',
   too_long: 'Use up to 40 characters.',
   taken: 'This store already has a category with this name.',
-  not_found: 'This list has changed. Reload the page and try again.',
+  not_found: listChangedError,
 }
 
 export type CategoryResult = { ok: true; done: string } | { ok: false; message: string }

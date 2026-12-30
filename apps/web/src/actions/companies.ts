@@ -3,10 +3,10 @@
 import { refresh } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-import { nameErrors } from '@/lib/name-errors'
 import { currentUser } from '@/lib/session'
 import { createCompany } from '@/server/companies/companies'
 import { inviteOwner, resendOwnerInvitation } from '@/server/companies/invitations'
+import { codeFormatError, mailFailedError, nameErrors, ownerEmailError } from '@/lib/error-messages'
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name)
@@ -16,7 +16,7 @@ const text = (form: FormData, name: string) => {
 const companyErrors = {
   name: { missing: 'Enter the company name.', ...nameErrors },
   code: {
-    format: 'Use lowercase letters, numbers, and single hyphens between them, up to 16 characters.',
+    format: codeFormatError,
     reserved: 'The app uses this word in its own addresses. Choose another code.',
     taken: 'Another company already uses this code.',
   },
@@ -46,11 +46,11 @@ export const createCompanyAction = async (
 }
 
 const invitationErrors = {
-  email_invalid: 'Enter an email address, such as owner@example.com.',
+  email_invalid: ownerEmailError,
   company_not_found: 'This company no longer exists.',
   already_joined: 'This company already has an owner. Reload the page to see them.',
   not_invited: 'There is no invitation to send again. Reload the page.',
-  mail_failed: 'The email could not be sent, so nothing was changed. Try again.',
+  mail_failed: mailFailedError,
 }
 
 export type InvitationResult = { ok: true; email: string } | { ok: false; message: string }

@@ -10,8 +10,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { leaveTo } from '@/lib/leave-to'
 import { signIn } from '@/lib/sign-in'
+import { unexpectedError } from '@/lib/error-messages'
 
-const failed: JoinResult = { ok: false, message: 'Something went wrong. Try again.' }
+const failed: JoinResult = { ok: false, message: unexpectedError.tryAgain }
 
 const createAccount = async (token: string, email: string, name: string, password: string) => {
   const result = await createAccountAction(token, name, password).catch(() => failed)

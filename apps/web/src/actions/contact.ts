@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 
 import { contactEmail } from '@/lib/contact-email'
 import { sendContactMessage } from '@/server/contact/messages'
+import { ownerEmailError, personNameErrors } from '@/lib/error-messages'
 
 const text = (form: FormData, name: string) => {
   const value = form.get(name)
@@ -11,8 +12,8 @@ const text = (form: FormData, name: string) => {
 }
 
 const fieldErrors = {
-  name: { missing: 'Enter your name.', too_long: 'Use up to 80 characters.' },
-  email: { email_invalid: 'Enter an email address, such as owner@example.com.' },
+  name: personNameErrors,
+  email: { email_invalid: ownerEmailError },
   topic: { unknown: 'Choose what it is about.' },
   message: { missing: 'Write a message.', too_long: 'Use up to 400 characters.' },
 }

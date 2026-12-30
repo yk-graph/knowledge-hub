@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { FieldError } from '@/components/ui/field'
 import { toast } from '@/components/ui/toast'
+import { unexpectedError } from '@/lib/error-messages'
 
 type Result = { ok: true; done: string } | { ok: false; message: string }
 
@@ -38,7 +39,7 @@ export function ConfirmDialog({
       if (result?.ok) {
         change(false)
         toast.add({ title: result.done })
-      } else setError(result?.message ?? 'Something went wrong. Reload the page and try again.')
+      } else setError(result?.message ?? unexpectedError.reload)
     })
 
   return (
