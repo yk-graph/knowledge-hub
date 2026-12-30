@@ -17,6 +17,7 @@
   --muted-foreground: var(--color-stone-600);
   --accent: var(--color-amber-100);
   --accent-foreground: var(--color-amber-900);
+  --warm: var(--color-amber-50);
   --destructive: var(--color-red-600);
   --border: var(--color-stone-200);
   --input: var(--color-stone-300);
@@ -42,6 +43,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-warm: var(--warm);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -55,6 +57,18 @@
 
   --text-2xs: 0.625rem;
   --text-2xs--line-height: 0.875rem;
+  --text-heading-sm: 1.75rem;
+  --text-heading-sm--line-height: 2.125rem;
+  --text-heading-sm--letter-spacing: -0.025rem;
+  --text-heading: 2.375rem;
+  --text-heading--line-height: 2.75rem;
+  --text-heading--letter-spacing: -0.05rem;
+  --text-display-sm: 2.375rem;
+  --text-display-sm--line-height: 2.625rem;
+  --text-display-sm--letter-spacing: -0.05rem;
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.75rem;
+  --text-display--letter-spacing: -0.09375rem;
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
