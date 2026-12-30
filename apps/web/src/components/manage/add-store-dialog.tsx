@@ -11,7 +11,13 @@ import { DialogClose, DialogTrigger } from '@/components/ui/dialog'
 import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { toast } from '@/components/ui/toast'
 import { withName } from '@/lib/code-from-name'
 import { unexpectedError } from '@/lib/error-messages'
@@ -24,6 +30,11 @@ const failed: { ok: false; errors: Errors } = {
   ok: false,
   errors: { form: unexpectedError.reload },
 }
+
+const timeZones = STORE_TIME_ZONES.map((value) => ({
+  value: value as string,
+  label: timeZoneTexts[value].option,
+}))
 
 const emptyStore = { name: '', code: '', timezone: STORE_TIME_ZONES[0] as string }
 
@@ -126,19 +137,26 @@ function AddStoreSteps({ company, onAdded }: { company: string; onAdded: () => v
         </Field>
         <Field>
           <Label htmlFor="store-time-zone">Time zone</Label>
-          <NativeSelect
-            id="store-time-zone"
+          <Select
+            items={timeZones}
             value={store.timezone}
-            onChange={({ target }) => setStore({ ...store, timezone: target.value })}
-            aria-invalid={Boolean(errors.timezone)}
-            aria-describedby="store-time-zone-error"
+            onValueChange={(timezone) => timezone && setStore({ ...store, timezone })}
           >
-            {STORE_TIME_ZONES.map((timeZone) => (
-              <NativeSelectOption key={timeZone} value={timeZone}>
-                {timeZoneTexts[timeZone].option}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            <SelectTrigger
+              id="store-time-zone"
+              aria-invalid={Boolean(errors.timezone)}
+              aria-describedby="store-time-zone-error"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {timeZones.map(({ value, label }) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <FieldError id="store-time-zone-error">{errors.timezone}</FieldError>
         </Field>
         <FieldError>{errors.form}</FieldError>
