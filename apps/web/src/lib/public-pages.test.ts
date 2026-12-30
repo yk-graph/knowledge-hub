@@ -3,6 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, expect, test, vi } from 'vitest'
 
 vi.mock('server-only', () => ({}))
+vi.mock('next/navigation', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('next/navigation')>()),
+  useRouter: () => ({ push: () => {} }),
+}))
 
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -22,6 +26,7 @@ test('shows the service introduction without a session or the database', async (
   expect(html).toContain('built by everyone.')
   expect(html).toContain('href="mailto:hello@example.com"')
   expect(html).toContain('href="/login"')
+  expect(html).toContain('href="#contact"')
 })
 
 test('gives the service introduction a preview for links', async () => {
@@ -39,10 +44,13 @@ test('gives the service introduction a preview for links', async () => {
   expect(robots).toBeUndefined()
 })
 
-test('keeps logging in and invitations out of search engines', async () => {
+test('keeps logging in, invitations, and the thanks page out of search engines', async () => {
   const { metadata: login } = await import('@/app/(public)/login/page')
   const { metadata: invitation } = await import('@/app/(public)/invitations/[token]/page')
 
+  const { metadata: thanks } = await import('@/app/(public)/contact/thanks/[topic]/page')
+
+  expect(thanks.robots).toEqual({ index: false })
   expect(login.robots).toEqual({ index: false })
   expect(invitation.robots).toEqual({ index: false })
 })

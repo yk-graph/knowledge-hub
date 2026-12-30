@@ -5,10 +5,7 @@ import { contactEmail } from '@/lib/contact-email'
 
 export function ContactButton() {
   return (
-    <a
-      href={`mailto:${contactEmail()}`}
-      className={cn(buttonVariants({ size: 'lg' }), 'max-md:h-12 max-md:px-4')}
-    >
+    <a href="#contact" className={cn(buttonVariants({ size: 'lg' }), 'max-md:h-12 max-md:px-4')}>
       Contact us
     </a>
   )

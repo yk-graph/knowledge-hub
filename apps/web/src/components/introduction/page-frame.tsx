@@ -8,10 +8,13 @@ import { buttonVariants } from '@/components/ui/button'
 
 function Name() {
   return (
-    <p className="flex items-center gap-2 text-lg/7 font-semibold">
+    <Link
+      href="/"
+      className="relative flex w-fit items-center gap-2 rounded-sm text-lg/7 font-semibold outline-none after:absolute after:inset-x-0 after:-inset-y-2.5 focus-visible:ring-3 focus-visible:ring-ring"
+    >
       <BookOpen className="size-5.5 text-primary" />
       KnowledgeHub
-    </p>
+    </Link>
   )
 }
 
