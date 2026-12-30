@@ -104,8 +104,8 @@ const abilities = [
     button: {
       label: 'Knowledge',
       title: 'Build know-how',
-      description: 'Write down how you do things, and improve it together.',
-      shortDescription: 'Write it down, and improve it together.',
+      description: 'Write down how your store works, and improve it together.',
+      shortDescription: 'Write down how your store works.',
     },
     title: 'Know-how that stays with your store.',
     description: 'Anyone on the team can improve a page, so it stays up to date.',
