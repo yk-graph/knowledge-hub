@@ -39,8 +39,8 @@ Agreed with the owner on 2026-12-29: the page is for owners and store managers, 
 
 2. The page describes a feature only once it works in the app (proposal). Parts about later features are added with them.
 3. It never promises a weekly summary, notifications, or an app from an app store, because the MVP has none.
-4. Pictures of the app use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from Unsplash.
-5. The contact address is a link that opens an email. The address is a setting, `CONTACT_EMAIL`, so that it can change without changing the code.
+4. Pictures of the app are shown inside the frame of a phone, and use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from Unsplash.
+5. The contact address is a link that opens an email. The address is a setting, `CONTACT_EMAIL`, so that it can change without changing the code. The owner chose the first one on 2026-12-30, and it is in Figma.
 6. The top bar has the name and "Log in". The footer has "Privacy" and the contact address.
 7. The tabs of the features can be used with a keyboard. On phones, the third tab is shortened to "Improve".
 8. A link to `/` shows a title, a description, and an image in WhatsApp. They are the same for everyone, and separate from the previews of posts ([ADR 0013](../../adr/0013-public-link-previews.md)).
@@ -98,8 +98,7 @@ Agreed with the owner on 2026-12-29: the page is for owners and store managers, 
 
 ## Open questions
 
-- The contact address. It appears in public, so an address of the app's own domain is better than a personal one.
 - The name of the person or company responsible, for the privacy policy.
-- The service introduction is designed in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=1-4), and waits for the owner to agree. Password reset and the privacy policy are not designed yet.
+- The service introduction is designed in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeHub?node-id=299-88), agreed on 2026-12-30. Password reset and the privacy policy are not designed yet.
 - Whether the people in the photos agreed to commercial use. The Unsplash license does not cover it, so faces that can be recognized are avoided.
 - How much of the app has to exist before the first deployment, which decides what requirement 2 leaves out.
