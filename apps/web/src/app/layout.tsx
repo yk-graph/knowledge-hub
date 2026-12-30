@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${figtree.variable} antialiased`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )

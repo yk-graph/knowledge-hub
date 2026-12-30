@@ -6,6 +6,7 @@ export const RESERVED_COMPANY_CODES: ReadonlySet<string> = new Set([
   'contact',
   'help',
   'home',
+  'images',
   'invitations',
   'login',
   'logout',

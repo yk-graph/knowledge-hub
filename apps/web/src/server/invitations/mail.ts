@@ -1,12 +1,6 @@
+import { escapeHtml } from '../lib/escape-html'
 import type { Mail } from '../lib/mail'
 import { LINK_DAYS } from './link'
-
-const escapeHtml = (text: string) =>
-  text.replace(
-    /[&<>"']/g,
-    (character) =>
-      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!,
-  )
 
 const invitationMail = (input: {
   to: string

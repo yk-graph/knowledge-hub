@@ -6,7 +6,7 @@ paths:
 
 These rules have no exceptions. Each one needs a test where it applies.
 
-- Only the service introduction and the privacy policy are public, along with what signing in itself needs: sign-in, password reset, and accepting an invitation. Everything else requires a signed-in session, checked on the server.
+- Only the service introduction with its contact form and the privacy policy are public, along with what signing in itself needs: sign-in, password reset, and accepting an invitation. Everything else requires a signed-in session, checked on the server.
 - The endpoint the video compressor reports to has no session. It checks a shared secret instead.
 - Every query for knowledge, categories, media, search, and bookmarks is limited to the stores the user can access. Take the store from the session's active memberships, never trust an ID from the client alone.
 - A disabled membership loses access to that store immediately. Its past authorship stays.

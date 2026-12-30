@@ -8,7 +8,7 @@ flowchart LR
   browser -- uploads originals --> r2[(Cloudflare R2)]
   web --> db[(PostgreSQL on the Mac mini)]
   web --> r2
-  web -- invitations --> resend[Resend]
+  web -- invitations and contact messages --> resend[Resend]
   web --> llm[LLM gateway on the Mac mini]
   web -- location of the video --> lambda[apps/video-compressor on AWS Lambda]
   lambda -- reads original, writes 720p --> r2
@@ -28,7 +28,7 @@ flowchart LR
 - PostgreSQL in Docker, in development and production, with Prisma 8 ([ADR 0005](adr/0005-prisma-8.md)) and pgvector for search.
 - Better Auth for sign-in, with email, password, and sessions in our own database ([ADR 0007](adr/0007-better-auth.md)).
 - Zod for the rules about input ([ADR 0011](adr/0011-zod.md)).
-- Resend for email, starting with invitations ([ADR 0008](adr/0008-resend.md)).
+- Resend for email: invitations, and messages from the contact form ([ADR 0008](adr/0008-resend.md)).
 - Two environments for now, development and production, with no staging ([ADR 0006](adr/0006-no-staging-before-launch.md)).
 - Cloudflare R2 for photos and videos.
 - Questions by voice use the browser's Web Speech API. Voice recordings for creating knowledge use Whisper on the LLM gateway.

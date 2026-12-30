@@ -1,8 +1,54 @@
-export default function HomePage() {
+import type { Metadata } from 'next'
+
+import { Abilities } from '@/components/introduction/abilities'
+import { Audiences } from '@/components/introduction/audiences'
+import { Contact } from '@/components/introduction/contact'
+import { Features } from '@/components/introduction/features'
+import { Footer, TopBar } from '@/components/introduction/page-frame'
+import { Questions } from '@/components/introduction/questions'
+import { ScrollUpButton } from '@/components/introduction/scroll-up-button'
+import { Steps } from '@/components/introduction/steps'
+import { Top } from '@/components/introduction/top'
+
+const title = 'KnowledgeHub: the know-how of your store, built by everyone'
+const description = 'Your team finds the current way to do things, and keeps it up to date.'
+
+export const generateMetadata = (): Metadata => ({
+  metadataBase: new URL(process.env.APP_URL!),
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'KnowledgeHub',
+    title,
+    description,
+    images: [
+      {
+        url: '/images/introduction/link-preview.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'KnowledgeHub: the know-how of your store, built by everyone.',
+      },
+    ],
+  },
+})
+
+export default function IntroductionPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-2 p-6">
-      <h1 className="text-2xl font-bold">KnowledgeHub</h1>
-      <p>Find the current version of your store&apos;s knowledge, and improve it together.</p>
-    </main>
+    <>
+      <TopBar />
+      <main>
+        <Top />
+        <Abilities />
+        <Features />
+        <Audiences />
+        <Steps />
+        <Questions />
+        <Contact />
+        <ScrollUpButton below="top" />
+      </main>
+      <Footer />
+    </>
   )
 }

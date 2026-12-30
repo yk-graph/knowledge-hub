@@ -64,7 +64,7 @@ The header shows the current store. People with several stores switch there.
 
 ## MVP scope
 
-The MVP also includes [posts](specs/posts/spec.md), password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: a button to confirm having read knowledge, transcribing videos, undo right after saving, reminders, native apps, OAuth sign-in, and copying knowledge between stores.
+The MVP also includes [posts](specs/posts/spec.md), a [contact form](specs/public-pages/spec.md), password reset, restoring archived knowledge, suspending companies whose contract ended, and adding super admins. Not in the MVP: a demo that people can ask for, a button to confirm having read knowledge, transcribing videos, undo right after saving, reminders, native apps, OAuth sign-in, and copying knowledge between stores.
 
 ## Open
 
