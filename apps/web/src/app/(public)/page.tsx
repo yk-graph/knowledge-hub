@@ -5,7 +5,6 @@ import { Audiences } from '@/components/introduction/audiences'
 import { Contact } from '@/components/introduction/contact'
 import { Features } from '@/components/introduction/features'
 import { Footer, TopBar } from '@/components/introduction/page-frame'
-import { Problem } from '@/components/introduction/problem'
 import { Questions } from '@/components/introduction/questions'
 import { ScrollUpButton } from '@/components/introduction/scroll-up-button'
 import { Steps } from '@/components/introduction/steps'
@@ -42,7 +41,6 @@ export default function IntroductionPage() {
       <main>
         <Top />
         <Abilities />
-        <Problem />
         <Features />
         <Audiences />
         <Steps />
