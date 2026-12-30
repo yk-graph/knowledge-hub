@@ -11,4 +11,4 @@ The photos in `apps/web/public/images/introduction/` are from Unsplash, under th
 | `posts`   | Matt Hoffman   | https://unsplash.com/photos/a-coffee-shop-with-lots-of-coffee-machines-AYdJM-HiSUM       |
 | `contact` | Lee Campbell   | https://unsplash.com/photos/man-wearing-blue-shirt-pouring-coffee-in-his-cup-31QfYo1h32o |
 
-The pictures that start with `app-` are exported from the phone frames in Figma, at three times their size. `link-preview.jpg` is made from the headline, `hero`, and `app-posts`.
+The pictures that start with `app-` are exported from the phone frames in Figma, at three times their size. `app-post` and `app-knowledge` show screens 9-11 and 4-1 of 08_EmployeeScreens in the same frame. `link-preview.jpg` is made from the headline, `hero`, and `app-posts`.
