@@ -1,34 +1,101 @@
-import { BookOpen, Pin } from 'lucide-react'
+import { cn } from 'cn'
+import { BookOpen, ChevronRight, CircleCheck, Pin } from 'lucide-react'
 
-import { appScreens, PhonePicture } from '@/components/introduction/phone-picture'
-import { CheckList, Section } from '@/components/introduction/section'
+import { PhotoTab } from '@/components/introduction/photo-tab'
+import { Section } from '@/components/introduction/section'
+import { Tabs, TabsContent, TabsList } from '@/components/ui/tabs'
+
+function BuriedNews() {
+  return (
+    <>
+      <p className="w-fit rounded-md bg-background px-2.5 py-2 opacity-45">Burner is 400°F now</p>
+      <p className="w-fit rounded-md bg-background px-2.5 py-2">Cover my Saturday?</p>
+      <p className="w-fit self-end rounded-md bg-added px-2.5 py-2">I can!</p>
+    </>
+  )
+}
+
+function PinnedNews() {
+  return (
+    <div className="flex flex-col gap-2.5 rounded-lg bg-background p-3">
+      <p className="flex gap-2 text-sm font-medium">
+        <Pin className="size-4.5 shrink-0 text-primary" />
+        Burner is 400°F now
+      </p>
+      <div className="h-1.5 rounded-full bg-muted">
+        <div className="h-full w-5/8 rounded-full bg-primary" />
+      </div>
+      <p className="text-xs font-medium text-muted-foreground">5 of 8 checked</p>
+    </div>
+  )
+}
+
+function ManyVersions() {
+  return ['Grill', 'Grill new', 'Grill new 2'].map((name) => (
+    <p key={name} className="flex justify-between rounded-md bg-background px-2.5 py-2">
+      {name}
+      <span className="font-medium text-muted-foreground">?</span>
+    </p>
+  ))
+}
+
+function OneVersion() {
+  return (
+    <div className="flex flex-col gap-2.5 rounded-lg bg-background p-3">
+      <p className="flex gap-2 text-sm font-medium">
+        <BookOpen className="size-4.5 shrink-0 text-primary" />
+        How to light the grill
+      </p>
+      <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <CircleCheck className="size-4 shrink-0 text-primary" />
+        Updated by Maya
+      </p>
+    </div>
+  )
+}
 
 const abilities = [
   {
-    screen: appScreens.post,
-    icon: Pin,
+    photo: 'posts',
+    button: 'Share news',
     label: 'Posts',
-    title: 'Share news that reaches the whole store.',
-    description: 'Write a post, and your staff see it first when they open the app.',
-    points: [
-      'Pin what matters to the first page',
-      'See who has checked it',
-      'Add photos, videos, and links to knowledge',
-    ],
+    title: 'News that reaches the whole store.',
+    description: 'Your staff see it first when they open the app.',
+    before: { picture: <BuriedNews />, caption: 'Buried in the group chat' },
+    after: { picture: <PinnedNews />, caption: 'Pinned, and you see who read it' },
   },
   {
-    screen: appScreens.knowledge,
-    icon: BookOpen,
+    photo: 'improve',
+    button: 'Build know-how',
     label: 'Knowledge',
-    title: 'Build pages that stay up to date.',
-    description: 'Put how you do things on a page. Anyone on the team can improve it.',
-    points: [
-      'Speak, take photos, or type to make a page',
-      'Everyone sees the current version',
-      'Ask a question to find the right page',
-    ],
+    title: 'One page that stays up to date.',
+    description: 'Anyone on the team can improve it, and everyone sees the change.',
+    before: { picture: <ManyVersions />, caption: 'Which one is right?' },
+    after: { picture: <OneVersion />, caption: 'Always the current version' },
   },
-]
+] as const
+
+function Side({
+  title,
+  picture,
+  caption,
+  className,
+}: {
+  title: string
+  picture: React.ReactNode
+  caption: string
+  className: string
+}) {
+  return (
+    <div className={cn('flex flex-1 flex-col gap-3 rounded-xl p-4 sm:min-h-62', className)}>
+      <h4 className="text-xs font-medium">{title}</h4>
+      <div className="flex flex-1 flex-col justify-center gap-2 text-sm text-foreground">
+        {picture}
+      </div>
+      <p className="font-semibold">{caption}</p>
+    </div>
+  )
+}
 
 export function Abilities() {
   return (
@@ -37,24 +104,47 @@ export function Abilities() {
       title="What you can do with it."
       description="Tell everyone what is new, and build your know-how together."
     >
-      <div className="grid gap-6 md:grid-cols-2">
-        {abilities.map(({ screen, icon: Icon, label, title, description, points }) => (
-          <div key={label} className="overflow-hidden rounded-xl border bg-background">
-            <div className="h-80 overflow-hidden bg-accent pt-7 md:h-95 md:pt-9">
-              <PhonePicture screen={screen} className="mx-auto h-auto w-55 md:w-65" />
-            </div>
-            <div className="flex flex-col gap-3.5 px-5 py-6 md:p-8">
-              <p className="flex items-center gap-2 text-sm font-medium text-accent-foreground">
-                <Icon className="size-5 text-primary" />
-                {label}
-              </p>
-              <h3 className="text-2xl font-bold">{title}</h3>
-              <p className="text-muted-foreground">{description}</p>
-              <CheckList points={points} />
-            </div>
-          </div>
-        ))}
-      </div>
+      <Tabs
+        defaultValue="posts"
+        orientation="vertical"
+        className="flex flex-col gap-6 md:gap-8 lg:flex-row lg:items-center lg:gap-10"
+      >
+        <TabsList
+          aria-labelledby="abilities"
+          className="shrink-0 gap-3 md:w-full md:gap-4 lg:w-fit lg:flex-col"
+        >
+          {abilities.map(({ photo, button, label }) => (
+            <PhotoTab key={photo} value={photo} photo={photo} title={button} label={label} />
+          ))}
+        </TabsList>
+        <div className="w-full lg:min-w-0 lg:flex-1">
+          {abilities.map(({ photo, title, description, before, after }) => (
+            <TabsContent
+              key={photo}
+              value={photo}
+              keepMounted
+              className="flex flex-col gap-5 md:gap-6"
+            >
+              <div className="flex flex-col gap-2">
+                <h3 className="text-2xl font-bold">{title}</h3>
+                <p className="text-muted-foreground">{description}</p>
+              </div>
+              <div className="flex flex-col items-stretch gap-2 sm:flex-row">
+                <Side title="Before" {...before} className="bg-border text-muted-foreground" />
+                <ChevronRight
+                  aria-hidden
+                  className="size-6 shrink-0 rotate-90 self-center text-primary sm:rotate-0"
+                />
+                <Side
+                  title="With KnowledgeHub"
+                  {...after}
+                  className="bg-accent text-accent-foreground"
+                />
+              </div>
+            </TabsContent>
+          ))}
+        </div>
+      </Tabs>
     </Section>
   )
 }

@@ -27,6 +27,8 @@ test('shows the service introduction without a session or the database', async (
   expect(html).toContain('href="mailto:hello@example.com"')
   expect(html).toContain('href="/login"')
   expect(html).toContain('href="#contact"')
+  expect(html).toContain('Buried in the group chat')
+  expect(html).toContain('Which one is right?')
 })
 
 test('gives the service introduction a preview for links', async () => {
