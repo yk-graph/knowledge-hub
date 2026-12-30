@@ -3,7 +3,7 @@ import { Section } from '@/components/introduction/section'
 const steps = [
   {
     title: 'Contact us',
-    description: 'Send us an email. We answer your questions and send your invitation.',
+    description: 'Send us a message. We answer your questions and send your invitation.',
   },
   {
     title: 'Add your store',

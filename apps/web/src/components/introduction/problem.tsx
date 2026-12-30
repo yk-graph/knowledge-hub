@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { CircleCheck, Search } from 'lucide-react'
+import { CircleCheck, Search, X } from 'lucide-react'
 
 import { Section } from '@/components/introduction/section'
 
@@ -63,17 +63,62 @@ function InKnowledgeHub() {
   )
 }
 
+const changes = [
+  {
+    before: 'Important news gets buried under daily messages.',
+    after: 'Important news stays pinned on the first page.',
+  },
+  {
+    before: 'Nobody is sure which version is the latest.',
+    after: 'One page for each topic, and always the current version.',
+  },
+  {
+    before: 'After a few days off, catching up takes forever.',
+    after: 'See at a glance what you have not checked yet.',
+  },
+  {
+    before: 'Managers explain the same thing every shift.',
+    after: 'Staff ask the app, and find the answer in seconds.',
+  },
+]
+
+function Changes() {
+  return (
+    <ul className="flex flex-col gap-5 md:gap-4">
+      {changes.map(({ before, after }) => (
+        <li
+          key={before}
+          className="grid overflow-hidden rounded-lg md:grid-cols-2 md:gap-6 md:overflow-visible"
+        >
+          <p className="flex gap-2.5 bg-border px-5 py-4 text-muted-foreground md:rounded-lg">
+            <X className="size-5.5 shrink-0" />
+            <span className="sr-only">Before:</span>
+            {before}
+          </p>
+          <p className="flex gap-2.5 bg-accent px-5 py-4 font-semibold md:rounded-lg">
+            <CircleCheck className="size-5.5 shrink-0 text-primary" />
+            <span className="sr-only">With KnowledgeHub:</span>
+            {after}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function Problem() {
   return (
     <Section
       id="problem"
-      title="It is somewhere in the group chat."
-      description="New ways of working are sent to WhatsApp, and hard to find a few days later."
+      title="Sound familiar?"
+      description="This is how it was, and how it is with KnowledgeHub."
+      className="bg-warm"
     >
       <div className="grid gap-6 md:grid-cols-2">
         <GroupChat />
         <InKnowledgeHub />
       </div>
+      <Changes />
     </Section>
   )
 }

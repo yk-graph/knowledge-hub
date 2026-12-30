@@ -1,6 +1,6 @@
-import { Building2, Check, Store } from 'lucide-react'
+import { Building2, Store } from 'lucide-react'
 
-import { Section } from '@/components/introduction/section'
+import { CheckList, Section } from '@/components/introduction/section'
 
 const audiences = [
   {
@@ -39,14 +39,7 @@ export function Audiences() {
               {label}
             </p>
             <h3 className="text-2xl font-bold">{title}</h3>
-            <ul className="flex flex-col gap-3.5">
-              {points.map((point) => (
-                <li key={point} className="flex gap-2.5">
-                  <Check className="size-5.5 shrink-0 text-primary" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <CheckList points={points} />
           </div>
         ))}
       </div>
