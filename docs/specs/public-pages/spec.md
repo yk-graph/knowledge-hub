@@ -6,6 +6,8 @@
 
 Agreed with the owner on 2026-12-29: the page is for owners and store managers, and contact is an email address only. Items marked "(proposal)" were not confirmed one by one.
 
+The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeHub?node-id=299-88), agreed on 2026-12-30: the service introduction (3), log in and password reset (4), and the privacy policy (5).
+
 ## Goals
 
 - An owner can look again at what KnowledgeHub does and how to start, and get in touch.
@@ -68,7 +70,7 @@ Agreed with the owner on 2026-12-29: the page is for owners and store managers, 
     - which services receive data: Cloudflare, AWS, and Resend, and Google or Apple for speech in Ask, through the browser
     - that the title, description, and image of a shared post can be seen by anyone with the link
     - what happens when someone leaves a store, and how to ask to see, correct, or delete data
-    - who is responsible for privacy, and the contact address
+    - who is responsible for privacy, which is the owner of the app, and the contact address
 19. The join page links to `/privacy` before an account is created.
 20. The policy must match what the app does on the day it goes live. A lawyer or another expert should read it first.
 
@@ -98,7 +100,5 @@ Agreed with the owner on 2026-12-29: the page is for owners and store managers, 
 
 ## Open questions
 
-- The name of the person or company responsible, for the privacy policy.
-- The service introduction is designed in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeHub?node-id=299-88), agreed on 2026-12-30. Log in, password reset, and a draft of the privacy policy are on the same page and wait for the owner to agree.
 - Whether the people in the photos agreed to commercial use. The Unsplash license does not cover it, so faces that can be recognized are avoided.
 - How much of the app has to exist before the first deployment, which decides what requirement 2 leaves out.
