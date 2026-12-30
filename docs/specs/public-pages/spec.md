@@ -31,7 +31,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
    | Part             | For            | What it says                                                                                                  |
    | ---------------- | -------------- | ------------------------------------------------------------------------------------------------------------- |
    | Top              | Both           | "The know-how of your store, built by everyone.", with "Contact us" and a picture of the app over a photo     |
-   | What it does     | Both           | Two things: share news with the whole store in posts, and build knowledge that everyone keeps up to date      |
+   | What it does     | Both           | Two buttons with a photo, for posts and for knowledge. Each one shows a small picture of before and after     |
    | Before and after | Both           | "Sound familiar?" A group chat next to the same question in KnowledgeHub, then four problems and what changes |
    | Features         | Both           | Four tabs, each with a picture of the app: Ask, Create, Improve together, and Posts                           |
    | For owners       | Owners         | Start with one store and add others later. Each store has its own knowledge. Only invited people can sign in  |
