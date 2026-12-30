@@ -24,7 +24,10 @@ export function ScrollUpButton({ below }: { below: string }) {
         size="lg"
         aria-label="Back to the top"
         inert={!visible}
-        onClick={() => window.scrollTo({ top: 0 })}
+        onClick={() => {
+          window.history.replaceState(null, '', '/')
+          window.scrollTo({ top: 0 })
+        }}
         className="pointer-events-auto w-10 rounded-full px-0 shadow-md transition-[opacity,background-color] duration-200 after:-inset-x-1 inert:opacity-0 has-[>svg]:px-0 [&_svg:not([class*='size-'])]:size-5"
       >
         <ArrowUp />
