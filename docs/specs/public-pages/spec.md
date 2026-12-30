@@ -44,7 +44,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 4. Pictures of the app are shown inside the frame of a phone, and use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from [Unsplash](photos.md).
 5. The email address is a link that opens an email. It is a setting, `CONTACT_EMAIL`, so that it can change without changing the code. The messages of the contact form go to it too. The owner chose the first one on 2026-12-30, and it is in Figma.
 6. The top bar has the name and "Log in". The footer has "Privacy" and the contact address.
-7. The tabs of the features can be used with a keyboard. On phones, the third tab is shortened to "Improve".
+7. The two photo buttons and the tabs of the features can be used with a keyboard. On phones, the photo buttons have a shorter text, and the third tab is shortened to "Improve". The texts of the two photo buttons are about the same length, because their height follows the text.
 8. A link to `/` shows a title, a description, and an image in WhatsApp. They are the same for everyone, and separate from the previews of posts ([ADR 0013](../../adr/0013-public-link-previews.md)).
 9. Search engines may list `/` and `/privacy`, and are told not to list any other public page.
 
@@ -95,9 +95,9 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 - [ ] `/` names no feature that does not work in the app (check by the owner before each release).
 - [ ] `curl` without a cookie gets `og:title`, `og:description`, and `og:image` for `/` inside `<head>` (command).
 - [ ] `/login`, `/reset-password`, and `/invitations/<token>` tell search engines not to list them (test).
-- [ ] A contact message is refused without a name, a valid email, a known topic, or a message of up to 400 characters (test).
-- [ ] What a visitor writes is escaped in the email (test).
-- [ ] The fourth message of a visitor within 10 minutes is refused (test).
+- [x] A contact message is refused without a name, a valid email, a known topic, or a message of up to 400 characters (test).
+- [x] What a visitor writes is escaped in the email (test).
+- [x] The fourth message of a visitor within 10 minutes is refused (test).
 - [ ] The reset page gives the same answer for an address with and without an account (test).
 - [ ] A reset link is refused when expired, used, or replaced (test).
 - [ ] After a reset, the earlier sessions and the old password no longer work (test).
