@@ -5,7 +5,7 @@ import { containerClassName } from '@/components/introduction/section'
 
 export function Top() {
   return (
-    <section className="bg-warm pt-8 pb-10 md:pt-16 md:pb-18">
+    <section id="top" className="bg-warm pt-8 pb-10 md:pt-16 md:pb-18">
       <div className={`${containerClassName} flex flex-col items-center gap-8 md:gap-12`}>
         <div className="flex flex-col items-center gap-4 text-center md:gap-5">
           <h1 className="max-w-190 text-display-sm font-bold text-balance md:text-display md:text-wrap">

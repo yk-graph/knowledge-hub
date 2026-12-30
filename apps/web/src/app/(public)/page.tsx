@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 
+import { Abilities } from '@/components/introduction/abilities'
 import { Audiences } from '@/components/introduction/audiences'
 import { Contact } from '@/components/introduction/contact'
 import { Features } from '@/components/introduction/features'
 import { Footer, TopBar } from '@/components/introduction/page-frame'
 import { Problem } from '@/components/introduction/problem'
 import { Questions } from '@/components/introduction/questions'
+import { ScrollUpButton } from '@/components/introduction/scroll-up-button'
 import { Steps } from '@/components/introduction/steps'
 import { Top } from '@/components/introduction/top'
 
@@ -39,12 +41,14 @@ export default function IntroductionPage() {
       <TopBar />
       <main>
         <Top />
+        <Abilities />
         <Problem />
         <Features />
         <Audiences />
         <Steps />
         <Questions />
         <Contact />
+        <ScrollUpButton below="top" />
       </main>
       <Footer />
     </>
