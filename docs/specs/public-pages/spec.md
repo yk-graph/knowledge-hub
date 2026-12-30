@@ -41,7 +41,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 
 2. The page describes a feature only once it works in the app (proposal). Parts about later features are added with them.
 3. It never promises a weekly summary, notifications, or an app from an app store, because the MVP has none.
-4. Pictures of the app are shown inside the frame of a phone, and use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from Unsplash.
+4. Pictures of the app are shown inside the frame of a phone, and use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from [Unsplash](photos.md).
 5. The contact address is a link that opens an email. The address is a setting, `CONTACT_EMAIL`, so that it can change without changing the code. The owner chose the first one on 2026-12-30, and it is in Figma.
 6. The top bar has the name and "Log in". The footer has "Privacy" and the contact address.
 7. The tabs of the features can be used with a keyboard. On phones, the third tab is shortened to "Improve".
