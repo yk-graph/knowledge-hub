@@ -9,7 +9,7 @@ function Message({ from, faded, text }: { from?: string; faded?: boolean; text: 
   return (
     <div
       className={cn(
-        'flex w-fit flex-col gap-0.5 rounded-md px-2.5 py-2',
+        'flex w-fit max-w-72 flex-col gap-0.5 rounded-md px-2.5 py-2',
         from ? 'bg-background' : 'self-end bg-added',
         faded && 'opacity-45',
       )}
@@ -23,7 +23,11 @@ function Message({ from, faded, text }: { from?: string; faded?: boolean; text: 
 function BuriedNews() {
   return (
     <>
-      <Message from="Maya" text="Burner is 400°F now" faded />
+      <Message
+        from="Maya"
+        text="From tomorrow, 10% off from open to 10 AM! Keep it in mind, everyone."
+        faded
+      />
       <Message from="Sofia" text="Cover my Saturday?" />
       <Message text="I can!" />
     </>
@@ -35,8 +39,9 @@ function PinnedNews() {
     <div className="flex flex-col gap-2.5 rounded-lg bg-background p-3">
       <p className="flex gap-2 font-medium">
         <Pin className="size-4.5 shrink-0 text-primary" />
-        Burner is 400°F now
+        10% off until 10 AM
       </p>
+      <p>From tomorrow, from open to 10 AM.</p>
       <div className="h-1.5 rounded-full bg-muted">
         <div className="h-full w-5/8 rounded-full bg-primary" />
       </div>
@@ -147,7 +152,7 @@ function Side({
       )}
     >
       <h4 className="text-sm font-medium">{title}</h4>
-      <div className="flex flex-col justify-center gap-2 text-sm text-foreground sm:min-h-44">
+      <div className="flex flex-col justify-center gap-2 text-sm text-foreground sm:min-h-48">
         {picture}
       </div>
       <p className="font-semibold md:text-lg">{caption}</p>
