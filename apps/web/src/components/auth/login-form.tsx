@@ -46,9 +46,14 @@ export function LoginForm() {
           required
         />
       </Field>
-      <Button type="submit" loading={pending}>
-        Log in
-      </Button>
+      <div className="flex flex-col gap-2">
+        <Button type="submit" loading={pending}>
+          Log in
+        </Button>
+        <p className="text-center text-sm text-muted-foreground">
+          New here? Start from the link in your invitation email.
+        </p>
+      </div>
     </form>
   )
 }
