@@ -7,24 +7,30 @@ import { Photo, type PhotoName } from '@/components/introduction/photo'
 export function PhotoTab({
   value,
   photo,
-  title,
   label,
+  title,
+  description,
+  shortDescription,
 }: {
   value: string
   photo: PhotoName
-  title: string
   label: string
+  title: string
+  description: string
+  shortDescription: string
 }) {
   return (
     <TabsPrimitive.Tab
       value={value}
-      className="group relative aspect-video flex-1 cursor-pointer overflow-hidden rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 lg:w-95 lg:flex-none"
+      className="group relative aspect-video min-h-24 min-w-0 flex-1 cursor-pointer overflow-hidden rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
-      <Photo name={photo} sizes="(min-width: 48rem) 380px, 50vw" />
-      <span className="absolute inset-0 rounded-xl border-4 border-transparent bg-foreground/60 transition-colors group-hover:bg-foreground/50 group-data-active:border-primary group-data-active:bg-foreground/40" />
-      <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-1 text-center text-background">
+      <Photo name={photo} sizes="(min-width: 48rem) 460px, 50vw" />
+      <span className="absolute inset-0 rounded-xl border-4 border-transparent bg-foreground/65 transition-colors group-hover:bg-foreground/55 group-data-active:border-primary group-data-active:bg-foreground/50" />
+      <span className="absolute inset-0 flex flex-col items-center justify-center gap-0.5 px-2 text-center text-background md:gap-2">
+        <span className="text-sm font-medium max-md:hidden">{label}</span>
         <span className="font-semibold md:text-2xl md:font-bold">{title}</span>
-        <span className="text-sm font-medium">{label}</span>
+        <span className="text-xs font-medium text-balance md:hidden">{shortDescription}</span>
+        <span className="max-w-80 text-balance max-md:hidden">{description}</span>
       </span>
     </TabsPrimitive.Tab>
   )

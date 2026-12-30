@@ -57,8 +57,12 @@ function OneVersion() {
 const abilities = [
   {
     photo: 'posts',
-    button: 'Share news',
-    label: 'Posts',
+    button: {
+      label: 'Posts',
+      title: 'Share news',
+      description: 'Tell everyone what changed today, and see who has read it.',
+      shortDescription: 'Tell everyone what changed today.',
+    },
     title: 'News that reaches the whole store.',
     description: 'Your staff see it first when they open the app.',
     before: { picture: <BuriedNews />, caption: 'Buried in the group chat' },
@@ -66,8 +70,12 @@ const abilities = [
   },
   {
     photo: 'improve',
-    button: 'Build know-how',
-    label: 'Knowledge',
+    button: {
+      label: 'Knowledge',
+      title: 'Build know-how',
+      description: 'Write down how you do things, and improve it together.',
+      shortDescription: 'Write it down, and improve it together.',
+    },
     title: 'One page that stays up to date.',
     description: 'Anyone on the team can improve it, and everyone sees the change.',
     before: { picture: <ManyVersions />, caption: 'Which one is right?' },
@@ -104,46 +112,37 @@ export function Abilities() {
       title="What you can do with it."
       description="Tell everyone what is new, and build your know-how together."
     >
-      <Tabs
-        defaultValue="posts"
-        orientation="vertical"
-        className="flex flex-col gap-6 md:gap-8 lg:flex-row lg:items-center lg:gap-10"
-      >
-        <TabsList
-          aria-labelledby="abilities"
-          className="shrink-0 gap-3 md:w-full md:gap-4 lg:w-fit lg:flex-col"
-        >
-          {abilities.map(({ photo, button, label }) => (
-            <PhotoTab key={photo} value={photo} photo={photo} title={button} label={label} />
+      <Tabs defaultValue="posts" className="flex flex-col gap-6 md:gap-8 lg:gap-10">
+        <TabsList aria-labelledby="abilities" className="shrink-0 gap-3 md:w-full md:gap-4">
+          {abilities.map(({ photo, button }) => (
+            <PhotoTab key={photo} value={photo} photo={photo} {...button} />
           ))}
         </TabsList>
-        <div className="w-full lg:min-w-0 lg:flex-1">
-          {abilities.map(({ photo, title, description, before, after }) => (
-            <TabsContent
-              key={photo}
-              value={photo}
-              keepMounted
-              className="flex flex-col gap-5 md:gap-6"
-            >
-              <div className="flex flex-col gap-2">
-                <h3 className="text-2xl font-bold">{title}</h3>
-                <p className="text-muted-foreground">{description}</p>
-              </div>
-              <div className="flex flex-col items-stretch gap-2 sm:flex-row">
-                <Side title="Before" {...before} className="bg-border text-muted-foreground" />
-                <ChevronRight
-                  aria-hidden
-                  className="size-6 shrink-0 rotate-90 self-center text-primary sm:rotate-0"
-                />
-                <Side
-                  title="With KnowledgeHub"
-                  {...after}
-                  className="bg-accent text-accent-foreground"
-                />
-              </div>
-            </TabsContent>
-          ))}
-        </div>
+        {abilities.map(({ photo, title, description, before, after }) => (
+          <TabsContent
+            key={photo}
+            value={photo}
+            keepMounted
+            className="flex flex-col gap-5 md:gap-6"
+          >
+            <div className="flex flex-col gap-2 md:text-center">
+              <h3 className="text-2xl font-bold">{title}</h3>
+              <p className="text-muted-foreground">{description}</p>
+            </div>
+            <div className="flex flex-col items-stretch gap-2 sm:flex-row">
+              <Side title="Before" {...before} className="bg-border text-muted-foreground" />
+              <ChevronRight
+                aria-hidden
+                className="size-6 shrink-0 rotate-90 self-center text-primary sm:rotate-0"
+              />
+              <Side
+                title="With KnowledgeHub"
+                {...after}
+                className="bg-accent text-accent-foreground"
+              />
+            </div>
+          </TabsContent>
+        ))}
       </Tabs>
     </Section>
   )
