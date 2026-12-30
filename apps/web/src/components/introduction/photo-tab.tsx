@@ -26,7 +26,7 @@ export function PhotoTab({
     >
       <Photo name={photo} sizes="(min-width: 48rem) 460px, 50vw" />
       <span className="absolute inset-0 rounded-xl border-4 border-transparent bg-foreground/65 transition-colors group-hover:bg-foreground/55 group-data-active:border-primary group-data-active:bg-foreground/50" />
-      <span className="relative flex flex-col items-center px-2 py-5 text-center text-background md:gap-2 md:px-6 md:py-12">
+      <span className="relative flex flex-col items-center px-2 py-5 text-center text-background md:gap-2 md:p-6">
         <span className="text-sm font-medium max-md:hidden">{label}</span>
         <span className="text-lg font-bold max-md:leading-6 md:text-2xl">{title}</span>
         <span className="text-2xs font-medium text-balance md:hidden">{shortDescription}</span>
