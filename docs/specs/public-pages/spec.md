@@ -99,6 +99,6 @@ Agreed with the owner on 2026-12-29: the page is for owners and store managers, 
 ## Open questions
 
 - The name of the person or company responsible, for the privacy policy.
-- The service introduction is designed in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeHub?node-id=299-88), agreed on 2026-12-30. Password reset and the privacy policy are not designed yet.
+- The service introduction is designed in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeHub?node-id=299-88), agreed on 2026-12-30. Log in, password reset, and a draft of the privacy policy are on the same page and wait for the owner to agree.
 - Whether the people in the photos agreed to commercial use. The Unsplash license does not cover it, so faces that can be recognized are avoided.
 - How much of the app has to exist before the first deployment, which decides what requirement 2 leaves out.
