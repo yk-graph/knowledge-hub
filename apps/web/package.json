@@ -29,6 +29,7 @@
     "lucide-react": "catalog:",
     "next": "catalog:",
     "pg": "catalog:",
+    "prisma": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "temporal-polyfill": "catalog:",
@@ -42,7 +43,6 @@
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
-    "prisma": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
