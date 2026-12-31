@@ -1,7 +1,7 @@
 'use client'
 
 import { cn } from 'cn'
-import { Activity, Building2, Menu, Shield, X } from 'lucide-react'
+import { Activity, Building2, Mail, Menu, Shield, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
@@ -12,6 +12,7 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/com
 
 const items = [
   { href: '/admin/companies', label: 'Companies', icon: Building2 },
+  { href: '/admin/inquiries', label: 'Inquiries', icon: Mail },
   { href: '/admin/activity', label: 'Activity', icon: Activity },
   { href: '/admin/admins', label: 'Admins', icon: Shield },
 ] as const
