@@ -28,7 +28,7 @@ A super admin creates a company and invites its owner ([super admin spec](../sup
 
 ### First page after logging in
 
-6. `/home` sends a super admin to `/admin/companies`, and a person who manages one company to `/manage/<company>`. With several companies it asks which one. For everyone else it says that knowledge is coming soon.
+6. `/home` sends a person who manages one company to `/manage/<company>`. Super admins never see it, because `src/proxy.ts` sends them to `/admin/companies` first. With several companies it asks which one. For everyone else it says that knowledge is coming soon.
 
 ### Access
 

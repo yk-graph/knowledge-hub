@@ -51,7 +51,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 ### Logging in
 
 10. `/login` has "Forgot your password?" and says that new accounts start with an invitation email.
-11. A signed-in person who opens `/login` is sent to `/home` (proposal).
+11. A signed-in person who opens `/login` is sent to `/home`, and a super admin to `/admin/companies`, before anything of the login page is shown. `src/proxy.ts` decides this, because the page itself is prefetched and would appear before its own check is done.
 
 ### Password reset
 
