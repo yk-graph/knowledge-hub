@@ -25,7 +25,7 @@ After correcting Claude twice on the same thing, add a line to `CLAUDE.md` or a 
 | `develop`       | Everything finished so far, checked by running it locally      |
 | `main`          | Production. Merging `develop` into `main` deploys it           |
 
-There is no `staging` branch or environment until the app is about to be used by a store ([ADR 0006](adr/0006-no-staging-before-launch.md)). Automatic deployment starts once the deploy workflow exists.
+There is no `staging` branch or environment until the app is about to be used by a store ([ADR 0006](adr/0006-no-staging-before-launch.md)). How production is deployed: [deployment.md](deployment.md).
 
 ## Order of work
 
@@ -78,7 +78,8 @@ Each check can miss something, so they are used together. Tests are what protect
 - [x] Add the `lint`, `typecheck`, and `test` scripts to the root `package.json`. The hook and CI pick them up.
 - [x] Add ESLint rules for the boundary in `apps/web/CLAUDE.md`.
 - [x] Add `docker/compose.dev.yml` with PostgreSQL and pgvector, and start the same database in CI.
-- [ ] Before the first deployment: Dockerfile, `docker/compose.prod.yml`, a workflow that deploys `main`, and the tunnel hostname.
+- [x] Add the Dockerfile, `docker/compose.prod.yml`, and a workflow that deploys `main`.
+- [ ] Owner: the [first deployment](deployment.md#first-deployment).
 - [ ] Before a store starts using the app: the staging branch and environment, and the daily backup with an off-site copy.
 - [x] Set up shadcn/ui with the colors, text sizes, and radius from Figma, and add the basic components.
 - [ ] Add the shadcn/ui skill with `npx skills add shadcn/ui`.

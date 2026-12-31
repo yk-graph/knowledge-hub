@@ -6,6 +6,7 @@
 | [architecture.md](architecture.md) | Technical assumptions and open technical decisions    |
 | [data-model.md](data-model.md)     | Tables and the rules about them                       |
 | [ports.md](ports.md)               | Port numbers for every environment                    |
+| [deployment.md](deployment.md)     | How production is set up, deployed, and rolled back   |
 | [workflow.md](workflow.md)         | How to build a feature, and what is left to set up    |
 | [adr/](adr/README.md)              | Why technical decisions were made                     |
 | [specs/](specs/README.md)          | Feature specs, written before implementation          |
