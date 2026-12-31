@@ -16,6 +16,10 @@
       "model": "Company",
       "namespace": "public"
     },
+    "inquiries": {
+      "model": "Inquiry",
+      "namespace": "public"
+    },
     "invitations": {
       "model": "Invitation",
       "namespace": "public"
@@ -57,6 +61,27 @@
     "namespaces": {
       "public": {
         "enum": {
+          "InquiryTopic": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "start",
+                "value": "start"
+              },
+              {
+                "name": "question",
+                "value": "question"
+              },
+              {
+                "name": "problem",
+                "value": "problem"
+              },
+              {
+                "name": "other",
+                "value": "other"
+              }
+            ]
+          },
           "InvitationRole": {
             "codecId": "pg/text@1",
             "members": [
@@ -556,6 +581,112 @@
               },
               "namespaceId": "public",
               "table": "companies"
+            }
+          },
+          "Inquiry": {
+            "fields": {
+              "answeredAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "email": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "message": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "topic": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "InquiryTopic",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "updatedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "answeredAt": {
+                  "column": "answered_at"
+                },
+                "createdAt": {
+                  "column": "created_at"
+                },
+                "email": {
+                  "column": "email"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "message": {
+                  "column": "message"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "topic": {
+                  "column": "topic"
+                },
+                "updatedAt": {
+                  "column": "updated_at"
+                }
+              },
+              "namespaceId": "public",
+              "table": "inquiries"
             }
           },
           "Invitation": {
@@ -2405,6 +2536,101 @@
                 }
               ]
             },
+            "inquiries": {
+              "checks": [
+                {
+                  "expression": "\"topic\" IN ('start', 'question', 'problem', 'other')",
+                  "name": "inquiries_topic_check_5ee9200c",
+                  "prefix": "inquiries_topic_check"
+                }
+              ],
+              "columns": {
+                "answered_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "created_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "email": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "message": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "topic": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "InquiryTopic",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "updated_at": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "email"
+                  ],
+                  "name": "inquiries_email_idx_46df9cad",
+                  "prefix": "inquiries_email_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "invitations": {
               "checks": [
                 {
@@ -3880,6 +4106,15 @@
             }
           },
           "valueSet": {
+            "InquiryTopic": {
+              "kind": "valueSet",
+              "values": [
+                "start",
+                "question",
+                "problem",
+                "other"
+              ]
+            },
             "InvitationRole": {
               "kind": "valueSet",
               "values": [
@@ -3925,10 +4160,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "08cd4bffe76046029ea570316333f5bd2517a656c4c6d44aabf1c1a466fcf460"
+    "storageHash": "a6a59e609d0222b6302cb46a7a7be95f6a5f66e21405cbfcb3f33aba1ed72ecc"
   },
   "execution": {
-    "executionHash": "6e251a9a6808f7f7c36948b9a52ee75192099b873ccc96bad3fc1ceba8e05682",
+    "executionHash": "953b87a9d3bd3c4ebe3516e3127b482c10a27a1fb7ec2093c3150a93cfb0f29e",
     "mutations": {
       "defaults": [
         {
@@ -3994,6 +4229,20 @@
           },
           "ref": {
             "entry": "companies",
+            "field": "updated_at",
+            "namespace": "public"
+          }
+        },
+        {
+          "onUpdate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "inquiries",
             "field": "updated_at",
             "namespace": "public"
           }
