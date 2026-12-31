@@ -1,12 +1,13 @@
 # Data model
 
-The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract/` describes what is built: the first three groups below. The media, personal state, and search tables, `access_logs`, and `knowledge_list` come with the features that need them.
+The [ER diagram in Figma](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-2) is the source of truth for columns ([explanation](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=9-363)). `apps/web/prisma/contract/` describes what is built: the first three groups below, and `inquiries`. The media, personal state, and search tables, `access_logs`, and `knowledge_list` come with the features that need them.
 
 | Group                     | Tables                                                                      |
 | ------------------------- | --------------------------------------------------------------------------- |
 | Users and sign-in         | `users`, `accounts`, `sessions`, `verifications`                            |
 | Companies and memberships | `companies`, `stores`, `memberships`, `invitations`                         |
 | Knowledge                 | `knowledge_items`, `knowledge_versions`, `knowledge_sections`, `categories` |
+| Contact form              | `inquiries`                                                                 |
 | Media                     | `media_assets`, `knowledge_media`                                           |
 | Personal state            | `bookmarks`                                                                 |
 | Search                    | `search_chunks`                                                             |
@@ -28,6 +29,7 @@ The view `knowledge_list` joins items with the title of their valid version. `ac
 - A person is a row in `users`, and other tables point to it with `user_id`. `accounts` holds the ways to sign in, such as the password, as Better Auth defines it ([ADR 0007](adr/0007-better-auth.md)).
 - `users`, `accounts`, `sessions`, and `verifications` follow Better Auth's official schema. `users` and `sessions` also have our own columns: `is_super_admin`, `preferred_locale`, `avatar_key` (Better Auth's `image`), and `current_membership_id`.
 - `accounts` also has the six columns Better Auth needs for sign-in with other services, empty in the MVP: `access_token`, `refresh_token`, `id_token`, `access_token_expires_at`, `refresh_token_expires_at`, and `scope`.
+- `inquiries` holds what visitors send with the contact form. It points to no other table, because the sender may have no account. `answered_at` is empty while an inquiry is new.
 - People who leave are soft-deleted by disabling the membership.
 
 ## IDs
@@ -38,7 +40,7 @@ IDs that people see are short or readable. The rest are UUID version 7, stored a
 | ---------------------------------------------------------------------------- | ---------------------------------------------- |
 | `users`                                                                      | Nano ID, 8 characters                          |
 | `accounts`, `sessions`, `verifications`, `memberships`, `invitations`        | UUID version 7                                 |
-| `companies`, `stores`                                                        | A number counting up from 1                    |
+| `companies`, `stores`, `inquiries`                                           | A number counting up from 1                    |
 | `categories`, `knowledge_versions`, `knowledge_sections` (and `section_key`) | Nano ID, 12 characters                         |
 | `knowledge_items`                                                            | Company code, store code, and a 4-digit number |
 

@@ -85,7 +85,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 24. The topics are: start using KnowledgeHub, question about the service, trouble with the app or login, and something else. The example text in the message field and the thanks page change with the topic.
 25. The message is emailed to `CONTACT_EMAIL`, and an answer to that email goes to the sender. Storing the message and an automatic reply to the sender are in the [inquiries](../inquiries/spec.md) spec.
 26. After sending, `/contact/thanks/<topic>` opens. Search engines are told not to list it.
-27. A visitor can send 3 messages in 10 minutes, and all visitors together 30 a day, so that enough of the 100 emails a day of [Resend](../../adr/0008-resend.md) are left for invitations (proposal). The counts are kept in memory and start again when the app restarts. A field that people do not see catches simple bots.
+27. A visitor can send 3 messages in 10 minutes, and all visitors together 20 a day, so that enough of the 100 emails a day of [Resend](../../adr/0008-resend.md) are left for invitations. The counts are kept in memory and start again when the app restarts. A field that people do not see catches simple bots.
 28. Once the top of the page is out of sight, a round button of 40 px at the bottom right scrolls back up smoothly, and sets the address back to `/`, without `#contact` or anything else after it. It never covers the footer.
 
 ## Acceptance criteria
@@ -108,7 +108,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 ## Edge cases
 
 - `CONTACT_EMAIL` is missing: the production build fails, so that the page never goes live without a way to get in touch.
-- A contact message cannot be sent: the form keeps what was typed, and points to the email address.
+- A contact message cannot be stored: the form keeps what was typed, and points to the email address. When only an email fails, the visitor sees the thanks page, and the message is on the [inquiries](../inquiries/spec.md) pages.
 - The reset email cannot be sent: the answer stays the same, and the error is logged on the server without the address.
 - Someone is invited but has not joined yet, and asks for a reset: no email is sent, because there is no account. The page says to look for the invitation email.
 

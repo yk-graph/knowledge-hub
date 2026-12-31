@@ -2,7 +2,7 @@
 
 ## Background
 
-What visitors send with the [contact form](../public-pages/spec.md#contact-form) is only emailed to `CONTACT_EMAIL`. When that email fails or gets lost, nobody knows that someone wrote, and the sender gets no sign that it arrived. The owner asked for two things: the content goes into a table that they can check, and the sender gets an automatic reply. The screens are in Figma, [06_AdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=347-1278), 4-1 to 4-4. Items marked "(proposal)" were not confirmed yet.
+What visitors send with the [contact form](../public-pages/spec.md#contact-form) is only emailed to `CONTACT_EMAIL`. When that email fails or gets lost, nobody knows that someone wrote, and the sender gets no sign that it arrived. The owner asked for two things: the content goes into a table that they can check, and the sender gets an automatic reply. The screens are in Figma, [06_AdminScreens](https://www.figma.com/design/zcZ9w6dReCY359pMxqUQ2r/Design_KnowledgeShare?node-id=347-1278), 4-1 to 4-4. The owner agreed to this spec on 2026-12-31.
 
 ## Goals
 
@@ -12,7 +12,7 @@ What visitors send with the [contact form](../public-pages/spec.md#contact-form)
 
 ## Non-goals
 
-- Writing the answer in the app. The super admin answers from their own mailbox (proposal).
+- Writing the answer in the app. The super admin answers from their own mailbox.
 - Searching and filtering inquiries, and deleting them on the screen.
 - Showing owners or store managers anything about inquiries.
 
@@ -20,14 +20,14 @@ What visitors send with the [contact form](../public-pages/spec.md#contact-form)
 
 ### Storing
 
-1. A message that passes the checks of the contact form is stored in the table `inquiries`: name, email, topic, message, when it was sent, and when it was answered (proposal for the columns).
+1. A message that passes the checks of the contact form is stored in the table `inquiries`: name, email, topic, message, when it was sent, and when it was answered.
 2. It is stored before any email is sent. Once it is stored, the visitor sees the thanks page, whatever happens to the emails.
-3. Inquiries are kept until someone asks to delete theirs, or the owner deletes them (proposal). There is no automatic deletion.
+3. Inquiries are kept until someone asks to delete theirs, or the owner deletes them. There is no automatic deletion.
 
 ### Emails
 
 4. The notification to `CONTACT_EMAIL` stays as it is.
-5. The sender gets one automatic reply in English, with a fixed text (proposal):
+5. The sender gets one automatic reply in English, with a fixed text:
 
    > Subject: We received your message
    >
@@ -39,9 +39,9 @@ What visitors send with the [contact form](../public-pages/spec.md#contact-form)
 
 6. The automatic reply contains nothing that the visitor typed, not even the name, so that nobody can use the form to send their own text to others.
 7. An answer to the automatic reply goes to `CONTACT_EMAIL`.
-8. An address gets at most one automatic reply in 24 hours, so that nobody can fill the mailbox of someone else (proposal). Further messages are still stored and notified.
+8. An address gets at most one automatic reply in 24 hours, so that nobody can fill the mailbox of someone else. Further messages are still stored and notified.
 9. A failed email is logged on the server without the address or the message.
-10. All visitors together can send 20 messages a day instead of 30, because each one now uses up to 2 of the 100 emails a day of [Resend](../../adr/0008-resend.md) (proposal).
+10. All visitors together can send 20 messages a day instead of 30, because each one now uses up to 2 of the 100 emails a day of [Resend](../../adr/0008-resend.md).
 
 ### Admin pages
 
@@ -56,15 +56,15 @@ What visitors send with the [contact form](../public-pages/spec.md#contact-form)
 
 ## Acceptance criteria
 
-- [ ] A valid message is stored with everything the visitor typed, and an invalid or refused one is not (test).
-- [ ] When both emails fail, the message is stored and the visitor sees the thanks page (test).
-- [ ] When storing fails, no email is sent and the form keeps what was typed (test).
-- [ ] The automatic reply contains nothing that the visitor typed (test).
-- [ ] The second message from an address within 24 hours is stored and notified, without an automatic reply (test).
-- [ ] A signed-out visitor, an owner, and a store manager get no inquiry from any page or action (test).
-- [ ] Marking as answered and as new changes the status in the list (test).
-- [ ] Text with HTML in it is shown as text on the admin pages (browser check).
-- [ ] The screens match Figma at 1024 px and at 390 px, without scrolling sideways (browser check).
+- [x] A valid message is stored with everything the visitor typed, and an invalid or refused one is not (test).
+- [x] When both emails fail, the message is stored and the visitor sees the thanks page (test).
+- [x] When storing fails, no email is sent and the form keeps what was typed (test).
+- [x] The automatic reply contains nothing that the visitor typed (test).
+- [x] The second message from an address within 24 hours is stored and notified, without an automatic reply (test).
+- [x] A signed-out visitor, an owner, and a store manager get no inquiry from any page or action (test).
+- [x] Marking as answered and as new changes the status in the list (test).
+- [x] Text with HTML in it is shown as text on the admin pages (browser check).
+- [x] The screens match Figma at 1024 px and at 390 px, without scrolling sideways (browser check).
 
 ## Edge cases
 
