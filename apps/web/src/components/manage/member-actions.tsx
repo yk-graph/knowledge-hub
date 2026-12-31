@@ -8,6 +8,7 @@ import { ConfirmDialog } from '@/components/manage/confirm-dialog'
 import { TextDialog } from '@/components/manage/text-dialog'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
+import { unexpectedError } from '@/lib/error-messages'
 
 type Place = { company: string; store: string }
 
@@ -53,7 +54,7 @@ export function ResendButton({ place, id, email }: { place: Place; id: string; e
       if (result?.ok) toast.add({ title: result.done })
       else
         toast.add({
-          title: result?.message ?? 'Something went wrong. Reload the page and try again.',
+          title: result?.message ?? unexpectedError.reload,
         })
     })
 

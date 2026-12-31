@@ -10,15 +10,18 @@ import { Button } from '@/components/ui/button'
 import { Field, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { contactTopics } from '@/lib/contact-topics'
-import {
-  CONTACT_TOPICS,
-  type ContactTopic,
-  contactTopicSchema,
-  MESSAGE_LENGTH,
-} from '@/validation/contact'
+import { CONTACT_TOPICS, type ContactTopic, MESSAGE_LENGTH } from '@/validation/contact'
+
+const topics = CONTACT_TOPICS.map((value) => ({ value, label: contactTopics[value].label }))
 
 const notSent: ContactResult = {
   ok: false,
@@ -82,20 +85,27 @@ export function ContactForm() {
       </Field>
       <Field>
         <Label htmlFor="contact-topic">What is it about?</Label>
-        <NativeSelect
-          id="contact-topic"
+        <Select
           name="topic"
+          items={topics}
           value={topic}
-          onChange={({ target }) => setTopic(contactTopicSchema.parse(target.value))}
-          aria-invalid={Boolean(errors.topic)}
-          aria-describedby="contact-topic-error"
+          onValueChange={(value) => value && setTopic(value)}
         >
-          {CONTACT_TOPICS.map((value) => (
-            <NativeSelectOption key={value} value={value}>
-              {contactTopics[value].label}
-            </NativeSelectOption>
-          ))}
-        </NativeSelect>
+          <SelectTrigger
+            id="contact-topic"
+            aria-invalid={Boolean(errors.topic)}
+            aria-describedby="contact-topic-error"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {topics.map(({ value, label }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <FieldError id="contact-topic-error">{errors.topic}</FieldError>
       </Field>
       <Field>

@@ -10,8 +10,7 @@ import { Field, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from '@/components/ui/toast'
-
-const FAILED = 'Something went wrong. Reload the page and try again.'
+import { unexpectedError } from '@/lib/error-messages'
 
 const showSent = (email: string) => toast.add({ title: `Invite sent to ${email}` })
 
@@ -25,7 +24,7 @@ function InviteOwnerForm({ code, onSent }: { code: string; onSent: (email: strin
     startTransition(async () => {
       const result = await inviteOwnerAction(code, email).catch(() => null)
       if (result?.ok) onSent(result.email)
-      else setError(result?.message ?? FAILED)
+      else setError(result?.message ?? unexpectedError.reload)
     })
   }
 
@@ -84,7 +83,7 @@ export function ResendInviteButton({ code, expired }: { code: string; expired: b
     startTransition(async () => {
       const result = await resendOwnerInvitationAction(code).catch(() => null)
       if (result?.ok) showSent(result.email)
-      else toast.add({ title: result?.message ?? FAILED })
+      else toast.add({ title: result?.message ?? unexpectedError.reload })
     })
 
   return (

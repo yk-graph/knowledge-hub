@@ -2,6 +2,7 @@
 
 import { refresh } from 'next/cache'
 
+import { listChangedError, mailFailedError } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { inviteMember, resendInvitation } from '@/server/members/invitations'
 import { removeMember } from '@/server/members/members'
@@ -11,8 +12,8 @@ const errors = {
   already_joined: 'This person is already in the store.',
   is_owner: 'This person is the owner, who can already open every store.',
   invited_as_manager: 'The owner already invited this person as a manager.',
-  not_found: 'This list has changed. Reload the page and try again.',
-  mail_failed: 'The email could not be sent, so nothing was changed. Try again.',
+  not_found: listChangedError,
+  mail_failed: mailFailedError,
 }
 
 export type MemberResult = { ok: true; done: string } | { ok: false; message: string }

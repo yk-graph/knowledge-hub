@@ -1,10 +1,11 @@
 'use server'
 
+import { personNameErrors } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { acceptInvitation, createInvitedAccount, type Joined } from '@/server/invitations/accept'
 
 const accountErrors = {
-  name: { missing: 'Enter your name.', too_long: 'Use up to 80 characters.' },
+  name: personNameErrors,
   password: { password_length: 'Use 8 to 128 characters.' },
 }
 

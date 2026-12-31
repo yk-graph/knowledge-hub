@@ -9,6 +9,7 @@ import { Field, FieldDescription, FieldError } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { toast } from '@/components/ui/toast'
+import { unexpectedError } from '@/lib/error-messages'
 
 type Result = { ok: true; done: string } | { ok: false; message: string }
 
@@ -40,7 +41,7 @@ function TextForm({
     startTransition(async () => {
       const result = await onSubmit(value).catch(() => null)
       if (result?.ok) onDone(result.done)
-      else setError(result?.message ?? 'Something went wrong. Reload the page and try again.')
+      else setError(result?.message ?? unexpectedError.reload)
     })
   }
 

@@ -1,6 +1,6 @@
 'use server'
 
-import { nameErrors } from '@/lib/name-errors'
+import { codeFormatError, nameErrors } from '@/lib/error-messages'
 import { currentUser } from '@/lib/session'
 import { checkStore, createStore } from '@/server/stores/stores'
 import type { StoreInput } from '@/validation/store'
@@ -8,8 +8,7 @@ import type { StoreInput } from '@/validation/store'
 const storeNameErrors = { missing: 'Enter the store name.', ...nameErrors }
 
 const codeErrors = {
-  format: () =>
-    'Use lowercase letters, numbers, and single hyphens between them, up to 16 characters.',
+  format: () => codeFormatError,
   reserved: (code: string) =>
     `KnowledgeHub uses “${code}” in its own addresses. Choose another code.`,
   taken: () => 'Another store of your company already uses this code.',
