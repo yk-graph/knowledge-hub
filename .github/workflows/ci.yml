@@ -33,3 +33,51 @@ jobs:
       - run: pnpm db:up
       - run: pnpm test
       - run: pnpm build
+
+  images:
+    name: images
+    runs-on: ubuntu-24.04-arm
+    env:
+      IMAGE_TAG: ci
+      COMPOSE: docker compose -f docker/compose.prod.yml --env-file .env.ci
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build web
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          target: web
+          build-args: |
+            APP_URL=http://127.0.0.1:4200
+            CONTACT_EMAIL=contact@example.com
+          tags: ghcr.io/yk-graph/knowledge-hub-web:ci
+          load: true
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+      - name: Build migrate
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          target: migrate
+          tags: ghcr.io/yk-graph/knowledge-hub-migrate:ci
+          load: true
+          cache-from: type=gha,scope=migrate
+          cache-to: type=gha,scope=migrate,mode=max
+      - name: Write the settings
+        run: |
+          cat > .env.ci <<'ENV'
+          POSTGRES_PASSWORD=ci
+          BETTER_AUTH_SECRET=only-for-ci-not-a-real-secret-0000
+          RESEND_API_KEY=ci
+          MAIL_FROM=KnowledgeHub <noreply@example.com>
+          ENV
+      - name: Migrate
+        run: $COMPOSE run --rm migrate
+      - name: Start
+        run: $COMPOSE up -d --wait --wait-timeout 180
+      - name: Logs
+        if: failure()
+        run: $COMPOSE logs --tail 100 migrate web
