@@ -39,7 +39,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
    | Questions    | Both           | Installing an app, staff who are not confident in English, mistakes, who can see the knowledge, and WhatsApp                                                                                                                                 |
    | Contact      | Both           | The contact form, and the email address                                                                                                                                                                                                      |
 
-2. The page describes a feature only once it works in the app (proposal). Parts about later features are added with them.
+2. The page may describe features of the MVP before they work. The owner decided on 2026-12-30 to publish it as it is.
 3. It never promises a weekly summary, notifications, or an app from an app store, because the MVP has none.
 4. Pictures of the app are shown inside the frame of a phone, and use invented stores and people, never real data. Photos are free for commercial use, and are served by the app itself. The first ones come from [Unsplash](photos.md).
 5. The email address is a link that opens an email. It is a setting, `CONTACT_EMAIL`, so that it can change without changing the code. The messages of the contact form go to it too. The owner chose the first one on 2026-12-30, and it is in Figma.
@@ -72,7 +72,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
     - what happens when someone leaves a store, and how to ask to see, correct, or delete data
     - who is responsible for privacy, which is the owner of the app, and the contact address
 19. The join page links to `/privacy` before an account is created.
-20. The policy must match what the app does on the day it goes live. A lawyer or another expert should read it first.
+20. The policy must match what the app does on the day it goes live. The owner decided on 2026-12-31 to publish it before a lawyer or another expert has read it.
 
 ### Layout
 
@@ -92,7 +92,6 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 
 - [ ] `/` and `/privacy` open without signing in, and their HTML contains no data from the database (test).
 - [ ] Every link and button on `/` leads to a working page or opens an email (browser check).
-- [ ] `/` names no feature that does not work in the app (check by the owner before each release).
 - [ ] `curl` without a cookie gets `og:title`, `og:description`, and `og:image` for `/` inside `<head>` (command).
 - [ ] `/login`, `/reset-password`, and `/invitations/<token>` tell search engines not to list them (test).
 - [x] A contact message is refused without a name, a valid email, a known topic, or a message of up to 400 characters (test).
@@ -115,4 +114,3 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 ## Open questions
 
 - Whether the people in the photos agreed to commercial use. The Unsplash license does not cover it, so faces that can be recognized are avoided.
-- How much of the app has to exist before the first deployment, which decides what requirement 2 leaves out.
