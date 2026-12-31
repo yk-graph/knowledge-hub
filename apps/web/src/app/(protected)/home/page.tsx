@@ -14,8 +14,6 @@ export const metadata: Metadata = { title: 'KnowledgeHub' }
 
 async function Home() {
   const user = await requireUser()
-  if (user.isSuperAdmin) redirect('/admin/companies')
-
   const companies = await listManagedCompanies(user)
   if (companies.length === 1) redirect(`/manage/${companies[0].code}`)
 
