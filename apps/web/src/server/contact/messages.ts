@@ -5,9 +5,10 @@ import {
   type ContactTopic,
 } from '../../validation/contact'
 import { emailSchema } from '../../validation/email'
-import { escapeHtml } from '../lib/escape-html'
+import { db } from '../lib/db'
 import { MailError, sendMail, type Mail } from '../lib/mail'
 import { allowMessage } from './limit'
+import { automaticReply, contactMail } from './mail'
 
 export type ContactInput = { name: string; email: string; topic: string; message: string }
 
@@ -21,30 +22,36 @@ type ContactErrors = {
 type Result =
   | { ok: true; topic: ContactTopic }
   | { ok: false; error: 'input_invalid'; errors: ContactErrors }
-  | { ok: false; error: 'too_many' | 'mail_failed' }
+  | { ok: false; error: 'too_many' | 'not_stored' }
 
-const subjects: Record<ContactTopic, string> = {
-  start: 'Wants to start',
-  question: 'Question',
-  problem: 'Trouble with the app or login',
-  other: 'Something else',
+const { Inquiry } = db.orm.public
+
+const REPLY_WINDOW_MS = 24 * 60 * 60 * 1000
+
+const wroteRecently = (email: string, before: number) =>
+  Inquiry.where({ email })
+    .where((inquiry) => inquiry.id.lt(before))
+    .where((inquiry) => inquiry.createdAt.gt(new Date(Date.now() - REPLY_WINDOW_MS)))
+    .first()
+
+const trySending = async (mail: Mail) => {
+  try {
+    await sendMail(mail)
+  } catch (error) {
+    console.error(error instanceof MailError ? error.message : 'An email could not be sent.')
+  }
 }
 
-const contactMail = (
+const sendMails = async (
   to: string,
-  input: { name: string; email: string; topic: ContactTopic; message: string },
-): Mail => {
-  const { name, email, topic, message } = input
-  return {
-    to,
-    replyTo: email,
-    subject: `[KnowledgeHub] ${subjects[topic]}: ${name}`,
-    text: `${name} <${email}>\n${subjects[topic]}\n\n${message}`,
-    html: [
-      `<p>${escapeHtml(name)} &lt;${escapeHtml(email)}&gt;<br>${subjects[topic]}</p>`,
-      `<p style="white-space: pre-wrap">${escapeHtml(message)}</p>`,
-    ].join('\n'),
+  inquiry: ContactInput & { id: number; topic: ContactTopic },
+) => {
+  const reply = async () => {
+    const answered = await wroteRecently(inquiry.email, inquiry.id).catch(() => true)
+    if (answered) return
+    await trySending(automaticReply(inquiry.email, to))
   }
+  await Promise.all([trySending(contactMail(to, inquiry)), reply()])
 }
 
 export const sendContactMessage = async (
@@ -71,19 +78,24 @@ export const sendContactMessage = async (
 
   if (!allowMessage(visitor)) return { ok: false, error: 'too_many' }
 
-  try {
-    await sendMail(
-      contactMail(to, {
-        name: name.data,
-        email: email.data,
-        topic: topic.data,
-        message: message.data,
-      }),
-    )
-  } catch (error) {
-    if (!(error instanceof MailError)) throw error
-    console.error(error.message)
-    return { ok: false, error: 'mail_failed' }
+  const values = {
+    name: name.data,
+    email: email.data,
+    topic: topic.data,
+    message: message.data,
   }
+
+  let id: number
+  try {
+    id = (await Inquiry.create(values)).id
+  } catch (error) {
+    console.error(
+      'An inquiry could not be stored:',
+      error instanceof Error ? error.name : 'unknown',
+    )
+    return { ok: false, error: 'not_stored' }
+  }
+
+  await sendMails(to, { ...values, id })
   return { ok: true, topic: topic.data }
 }

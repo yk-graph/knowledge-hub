@@ -33,7 +33,7 @@ Everything starts with an invitation: a super admin creates a company and invite
 
 ### Admin pages
 
-8. The pages match Figma at 1024 px and at 390 px. From 1024 px wide there is a sidebar with Companies, Activity, Admins, and Log out. Below that, the same menu opens from the right, with a button in the top bar.
+8. The pages match Figma at 1024 px and at 390 px. From 1024 px wide there is a sidebar with Companies, [Inquiries](../inquiries/spec.md), Activity, Admins, and Log out. Below that, the same menu opens from the right, with a button in the top bar.
    - Below 1024 px, the list shows the name of each company, with its owner and invitation status under it, and leaves out the code and the number of stores.
    - Below 640 px, creating a company and inviting an owner fill the page under the top bar instead of opening a dialog.
    - Buttons under input fields are 48 px high. All others are 40 px high, with a touch area of 48 px.

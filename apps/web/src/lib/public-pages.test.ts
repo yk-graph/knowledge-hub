@@ -11,6 +11,7 @@ vi.mock('next/navigation', async (importOriginal) => ({
 afterEach(() => {
   vi.unstubAllEnvs()
   vi.doUnmock('@/server/lib/db')
+  vi.doUnmock('@/actions/contact')
   vi.resetModules()
 })
 
@@ -19,6 +20,7 @@ test('shows the service introduction without a session or the database', async (
   vi.doMock('@/server/lib/db', () => {
     throw new Error('The service introduction must not use the database.')
   })
+  vi.doMock('@/actions/contact', () => ({ sendContactAction: () => {} }))
   const { default: IntroductionPage } = await import('@/app/(public)/page')
 
   const html = renderToStaticMarkup(createElement(IntroductionPage))

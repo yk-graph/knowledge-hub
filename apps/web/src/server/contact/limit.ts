@@ -1,6 +1,6 @@
 const VISITOR_LIMIT = 3
 const VISITOR_WINDOW_MS = 10 * 60 * 1000
-const TOTAL_LIMIT = 30
+const TOTAL_LIMIT = 20
 const TOTAL_WINDOW_MS = 24 * 60 * 60 * 1000
 
 let sent: { visitor: string; at: number }[] = []

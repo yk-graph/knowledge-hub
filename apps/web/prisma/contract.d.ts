@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'08cd4bffe76046029ea570316333f5bd2517a656c4c6d44aabf1c1a466fcf460'>;
+  StorageHashBase<'a6a59e609d0222b6302cb46a7a7be95f6a5f66e21405cbfcb3f33aba1ed72ecc'>;
 export type ExecutionHash =
-  ExecutionHashBase<'6e251a9a6808f7f7c36948b9a52ee75192099b873ccc96bad3fc1ceba8e05682'>;
+  ExecutionHashBase<'953b87a9d3bd3c4ebe3516e3127b482c10a27a1fb7ec2093c3150a93cfb0f29e'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -308,6 +308,12 @@ type FieldTypeOverrides = {
           readonly input: 'active' | 'suspended';
         };
       };
+      readonly Inquiry: {
+        readonly topic: {
+          readonly output: 'start' | 'question' | 'problem' | 'other';
+          readonly input: 'start' | 'question' | 'problem' | 'other';
+        };
+      };
       readonly Invitation: {
         readonly role: {
           readonly output: 'super_admin' | 'owner' | 'manager' | 'employee';
@@ -367,6 +373,12 @@ type ColumnTypeOverrides = {
       readonly status: {
         readonly output: 'active' | 'suspended';
         readonly input: 'active' | 'suspended';
+      };
+    };
+    readonly inquiries: {
+      readonly topic: {
+        readonly output: 'start' | 'question' | 'problem' | 'other';
+        readonly input: 'start' | 'question' | 'problem' | 'other';
       };
     };
     readonly invitations: {
@@ -461,6 +473,17 @@ export namespace Models {
     memberships: public_Membership[];
     stores: public_Store[];
     readonly [RelationKeys]?: 'memberships' | 'stores';
+  };
+  export type public_Inquiry = {
+    answeredAt: FieldOutputTypes['public']['Inquiry']['answeredAt'];
+    createdAt: FieldOutputTypes['public']['Inquiry']['createdAt'];
+    email: FieldOutputTypes['public']['Inquiry']['email'];
+    id: FieldOutputTypes['public']['Inquiry']['id'];
+    message: FieldOutputTypes['public']['Inquiry']['message'];
+    name: FieldOutputTypes['public']['Inquiry']['name'];
+    topic: FieldOutputTypes['public']['Inquiry']['topic'];
+    updatedAt: FieldOutputTypes['public']['Inquiry']['updatedAt'];
+    readonly [RelationKeys]?: never;
   };
   export type public_Invitation = {
     acceptedAt: FieldOutputTypes['public']['Invitation']['acceptedAt'];
@@ -608,6 +631,7 @@ export declare const models: {
     Account: Models.public_Account;
     Category: Models.public_Category;
     Company: Models.public_Company;
+    Inquiry: Models.public_Inquiry;
     Invitation: Models.public_Invitation;
     KnowledgeItem: Models.public_KnowledgeItem;
     KnowledgeSection: Models.public_KnowledgeSection;
@@ -899,6 +923,78 @@ type ContractBase = Omit<
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['code'] }];
               indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly inquiries: {
+              columns: {
+                readonly answered_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly created_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly message: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly topic: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly updated_at: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'inquiries_email_idx_46df9cad';
+                  readonly prefix: 'inquiries_email_idx';
+                  readonly columns: readonly ['email'];
+                  readonly unique: false;
+                },
+              ];
               foreignKeys: readonly [];
             };
             readonly invitations: {
@@ -1952,6 +2048,10 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
+            readonly InquiryTopic: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['start', 'question', 'problem', 'other'];
+            };
             readonly InvitationRole: {
               readonly kind: 'valueSet';
               readonly values: readonly ['super_admin', 'owner', 'manager', 'employee'];
@@ -1986,6 +2086,7 @@ type ContractBase = Omit<
     readonly accounts: { readonly namespace: 'public' & NamespaceId; readonly model: 'Account' };
     readonly categories: { readonly namespace: 'public' & NamespaceId; readonly model: 'Category' };
     readonly companies: { readonly namespace: 'public' & NamespaceId; readonly model: 'Company' };
+    readonly inquiries: { readonly namespace: 'public' & NamespaceId; readonly model: 'Inquiry' };
     readonly invitations: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Invitation';
@@ -2275,6 +2376,69 @@ type ContractBase = Omit<
                 readonly name: { readonly column: 'name' };
                 readonly status: { readonly column: 'status' };
                 readonly suspendedAt: { readonly column: 'suspended_at' };
+                readonly updatedAt: { readonly column: 'updated_at' };
+              };
+            };
+          };
+          readonly Inquiry: {
+            readonly fields: {
+              readonly answeredAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly message: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly topic: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'inquiries';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly answeredAt: { readonly column: 'answered_at' };
+                readonly createdAt: { readonly column: 'created_at' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly message: { readonly column: 'message' };
+                readonly name: { readonly column: 'name' };
+                readonly topic: { readonly column: 'topic' };
                 readonly updatedAt: { readonly column: 'updated_at' };
               };
             };
@@ -3201,6 +3365,15 @@ type ContractBase = Omit<
           };
         };
         readonly enum: {
+          readonly InquiryTopic: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'start'; readonly value: 'start' },
+              { readonly name: 'question'; readonly value: 'question' },
+              { readonly name: 'problem'; readonly value: 'problem' },
+              { readonly name: 'other'; readonly value: 'other' },
+            ];
+          };
           readonly InvitationRole: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -3242,6 +3415,12 @@ type ContractBase = Omit<
           };
         };
         readonly enumMemberTypes?: {
+          readonly InquiryTopic: readonly [
+            { readonly name: 'start'; readonly value: 'start' },
+            { readonly name: 'question'; readonly value: 'question' },
+            { readonly name: 'problem'; readonly value: 'problem' },
+            { readonly name: 'other'; readonly value: 'other' },
+          ];
           readonly InvitationRole: readonly [
             { readonly name: 'super_admin'; readonly value: 'super_admin' },
             { readonly name: 'owner'; readonly value: 'owner' },
@@ -3376,6 +3555,18 @@ type ContractBase = Omit<
           };
           readonly ref: {
             readonly entry: 'companies';
+            readonly field: 'updated_at';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'inquiries';
             readonly field: 'updated_at';
             readonly namespace: 'public';
           };

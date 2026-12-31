@@ -20,7 +20,7 @@ const fieldErrors = {
 
 const sendErrors = {
   too_many: 'Too many messages. Try again later, or write to the email address on this page.',
-  mail_failed: 'Your message could not be sent. Write to the email address on this page instead.',
+  not_stored: 'Your message could not be sent. Write to the email address on this page instead.',
 }
 
 export type ContactResult =
