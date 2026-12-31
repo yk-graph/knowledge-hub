@@ -1,0 +1,81 @@
+name: knowledge-hub-prod
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: knowledge-hub-db-prod
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:4209:5432'
+    environment:
+      POSTGRES_USER: knowledge_hub
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: knowledge_hub
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U knowledge_hub -d knowledge_hub']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  migrate:
+    image: ghcr.io/yk-graph/knowledge-hub-migrate:${IMAGE_TAG:-latest}
+    container_name: knowledge-hub-migrate-prod
+    restart: 'no'
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://knowledge_hub:${POSTGRES_PASSWORD}@db:5432/knowledge_hub
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in .env.production}
+    mem_limit: 512m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  web:
+    image: ghcr.io/yk-graph/knowledge-hub-web:${IMAGE_TAG:-latest}
+    container_name: knowledge-hub-web-prod
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - '127.0.0.1:4200:3000'
+    environment:
+      DATABASE_URL: postgresql://knowledge_hub:${POSTGRES_PASSWORD}@db:5432/knowledge_hub
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}
+      RESEND_API_KEY: ${RESEND_API_KEY:?Set RESEND_API_KEY in .env.production}
+      MAIL_FROM: ${MAIL_FROM:?Set MAIL_FROM in .env.production}
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'node',
+          '-e',
+          "fetch('http://127.0.0.1:3000/login').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 768m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+volumes:
+  postgres-data:
+    name: knowledge-hub-prod-postgres-data
