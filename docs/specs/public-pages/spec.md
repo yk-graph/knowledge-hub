@@ -65,7 +65,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 ### Privacy policy
 
 18. `/privacy` says in plain English (proposal):
-    - what is stored: name, email, photo, what a person writes and uploads, which posts they checked, which pages they opened and when, and messages sent with the contact form, which are kept as emails
+    - what is stored: name, email, photo, what a person writes and uploads, which posts they checked, which pages they opened and when, and the name, email, and message sent with the contact form
     - why it is stored, and that the record of opened pages is seen only by the people who run KnowledgeHub
     - which services receive data: Cloudflare, AWS, and Resend, and Google or Apple for speech in Ask, through the browser
     - that the title, description, and image of a shared post can be seen by anyone with the link
@@ -83,7 +83,7 @@ The screens are in Figma, [05_PublicScreens](https://www.figma.com/design/zcZ9w6
 22. The form is the last part of `/`. "Contact us" scrolls to it smoothly, or jumps there for people who asked their device for less motion.
 23. It asks for a name, an email address, a topic, and a message of up to 400 characters with a counter. Longer text can be typed, but not sent.
 24. The topics are: start using KnowledgeHub, question about the service, trouble with the app or login, and something else. The example text in the message field and the thanks page change with the topic.
-25. The message is emailed to `CONTACT_EMAIL`, and a reply goes to the sender. Nothing is stored in the database, and no email is sent to the sender, so that nobody can use the form to send email to others.
+25. The message is emailed to `CONTACT_EMAIL`, and an answer to that email goes to the sender. Storing the message and an automatic reply to the sender are in the [inquiries](../inquiries/spec.md) spec.
 26. After sending, `/contact/thanks/<topic>` opens. Search engines are told not to list it.
 27. A visitor can send 3 messages in 10 minutes, and all visitors together 30 a day, so that enough of the 100 emails a day of [Resend](../../adr/0008-resend.md) are left for invitations (proposal). The counts are kept in memory and start again when the app restarts. A field that people do not see catches simple bots.
 28. Once the top of the page is out of sight, a round button of 40 px at the bottom right scrolls back up smoothly, and sets the address back to `/`, without `#contact` or anything else after it. It never covers the footer.
